@@ -1,2 +1,2 @@
-gcp_project_id  = "edgify-ai"
-gcs_bucket_name = "edgify-ai-mlops-models"
+gcp_project_id  = "tmp"
+gcs_bucket_name = "tmp"

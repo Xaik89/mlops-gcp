@@ -47,7 +47,7 @@ This project provides a complete, production-ready skeleton for deploying and se
 
 In your GitHub repository, go to `Settings` > `Secrets and variables` > `Actions` and add the following repository secrets:
 
-- `GCP_PROJECT_ID`: Your GCP project ID (e.g., `edgify-ai`).
+- `GCP_PROJECT_ID`: Your GCP project ID
 - `GCP_ZONE`: The GCP zone, e.g., `us-central1-c`.
 - `GCP_REGION`: The GCP region, e.g., `us-central1`.
 - `GKE_CLUSTER_NAME`: A name for your GKE cluster, e.g., `mlops-e2e-cluster`.
