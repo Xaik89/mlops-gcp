@@ -6,25 +6,21 @@ variable "gcp_project_id" {
 variable "gcp_region" {
   description = "The GCP region to deploy resources into."
   type        = string
-  default     = "us-central1"
 }
 
 variable "gcp_zone" {
   description = "The GCP zone to deploy resources into."
   type        = string
-  default     = "us-central1-c"
 }
 
 variable "cluster_name" {
   description = "The name for the GKE cluster."
   type        = string
-  default     = "mlops-e2e-cluster"
 }
 
 variable "artifact_registry_repo_name" {
   description = "The name for the Artifact Registry repository."
   type        = string
-  default     = "mlops-e2e-repo"
 }
 
 variable "gcs_bucket_name" {
