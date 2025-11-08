@@ -38,11 +38,11 @@ This project provides a complete, production-ready skeleton for deploying and se
 
 ### 1. Configure Your Local Environment
 
-First, create a `.env` file from the provided example:
+First, create a `env` file from the provided example:
 ```bash
-cp .env.example .env
+cp env.example env
 ```
-Now, open the `.env` file and customize the variables for your GCP project, desired region, cluster name, etc.
+Now, open the `env` file and customize the variables for your GCP project, desired region, cluster name, etc.
 
 ### 2. Configure GCP Authentication
 
@@ -54,7 +54,7 @@ Now, open the `.env` file and customize the variables for your GCP project, desi
 
 ### 3. Set up GitHub Repository Secrets
 
-For the CI/CD pipeline to work, you must add the variables from your `.env` file as secrets to your GitHub repository.
+For the CI/CD pipeline to work, you must add the variables from your `env` file as secrets to your GitHub repository.
 
 In your GitHub repository, go to `Settings` > `Secrets and variables` > `Actions` and add the following repository secrets:
 - `GCP_PROJECT_ID`: The ID of your GCP project.
@@ -68,9 +68,9 @@ In your GitHub repository, go to `Settings` > `Secrets and variables` > `Actions
 
 ### 4. Provision Infrastructure with Terraform
 
-Load the environment variables from your `.env` file into your current shell session:
+Load the environment variables from your `env` file into your current shell session:
 ```bash
-source .env
+source env
 ```
 
 Navigate to the Terraform directory and initialize it:
@@ -96,9 +96,9 @@ Run the conversion script. This requires a local NVIDIA GPU with CUDA and Tensor
 python models/convert_to_trt.py
 ```
 
-Upload the generated model files to your GCS bucket. Make sure you have sourced your `.env` file first.
+Upload the generated model files to your GCS bucket. Make sure you have sourced your `env` file first.
 ```bash
-# The GCS_BUCKET_NAME variable is loaded from your .env file
+# The GCS_BUCKET_NAME variable is loaded from your env file
 gsutil -m cp -r models/yolov8n gs://$GCS_BUCKET_NAME/
 ```
 
