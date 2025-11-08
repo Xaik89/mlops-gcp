@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "triton.fullname" . }}
+  labels:
+    {{- include "triton.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "triton.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "triton.selectorLabels" . | nindent 8 }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "{{ .Values.service.metricsPort }}"
+    spec:
+      volumes:
+        - name: model-repository
+          emptyDir: {}
+        - name: gcs-sa-key-volume
+          secret:
+            secretName: {{ .Values.gcsAuthSecret }}
+      initContainers:
+        - name: model-downloader
+          image: "google/cloud-sdk:slim"
+          command:
+            - "/bin/bash"
+            - "-c"
+            - |
+              echo "Activating service account..."
+              gcloud auth activate-service-account --key-file=/var/secrets/google/gcp-credentials.json
+              echo "Copying models from GCS..."
+              gsutil -m cp -r gs://{{ .Values.modelRepository.gcsBucket }}/* /models/
+              echo "Model download complete."
+          volumeMounts:
+            - name: model-repository
+              mountPath: /models
+            - name: gcs-sa-key-volume
+              mountPath: "/var/secrets/google"
+              readOnly: true
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["tritonserver"]
+          args:
+            - "--model-repository=/models"
+            - "--strict-model-config=false"
+            - "--log-verbose=1"
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.httpPort }}
+              protocol: TCP
+            - name: grpc
+              containerPort: {{ .Values.service.grpcPort }}
+              protocol: TCP
+            - name: metrics
+              containerPort: {{ .Values.service.metricsPort }}
+              protocol: TCP
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: model-repository
+              mountPath: /models
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

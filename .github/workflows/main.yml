@@ -1,0 +1,60 @@
+name: Build and Deploy to GKE
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Authenticate to Google Cloud
+        uses: 'google-github-actions/auth@v1'
+        with:
+          credentials_json: '${{ secrets.GCP_KEY_FILE }}'
+
+      - name: Set up Cloud SDK
+        uses: 'google-github-actions/setup-gcloud@v1'
+
+      - name: Configure kubectl
+        run: |-
+          gcloud container clusters get-credentials ${{ secrets.GKE_CLUSTER_NAME }} --zone ${{ secrets.GCP_ZONE }}
+          
+      - name: Configure Docker
+        run: |-
+          gcloud auth configure-docker ${{ secrets.GCP_REGION }}-docker.pkg.dev
+
+      - name: Build and Push Backend Docker Image
+        run: |-
+          export IMAGE_TAG=${{ github.sha }}
+          export IMAGE_NAME="${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/${{ secrets.BACKEND_IMAGE_NAME }}:${IMAGE_TAG}"
+          docker build -t $IMAGE_NAME ./backend
+          docker push $IMAGE_NAME
+
+      - name: Deploy to GKE
+        run: |-
+          # Create the secret for the GCP service account if it doesn't exist.
+          kubectl get secret gcs-sa-key || \
+          kubectl create secret generic gcs-sa-key --from-file=gcp-credentials.json <(echo '${{ secrets.GCP_KEY_FILE }}')
+
+          # Install/upgrade Triton
+          helm upgrade --install triton ./infrastructure/kubernetes/triton \
+              --set modelRepository.gcsBucket=${{ secrets.GCS_BUCKET_NAME }} \
+              --set gcsAuthSecret=gcs-sa-key
+
+          # Install/upgrade Backend
+          helm upgrade --install backend ./infrastructure/kubernetes/backend \
+              --set image.repository=${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/${{ secrets.BACKEND_IMAGE_NAME }} \
+              --set image.tag=${{ github.sha }} \
+              --set tritonReleaseName=triton
+              
+          # Install/upgrade Monitoring
+          helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+          helm repo add grafana https://grafana.github.io/helm-charts
+          helm repo update
+          helm upgrade --install monitoring ./infrastructure/kubernetes/monitoring --namespace monitoring --create-namespace
