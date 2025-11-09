@@ -424,17 +424,49 @@ helm upgrade --install backend ./infrastructure/kubernetes/backend \
 
 #### 8.4 Deploy Monitoring Stack
 
+**Important**: The monitoring stack (Prometheus/Grafana) requires cluster-admin permissions to create ClusterRoles. The CI/CD pipeline will attempt to deploy monitoring but won't fail if it lacks permissions. You can deploy it manually with proper permissions.
+
+**Option A: Deploy Manually (Recommended for CI/CD)**
+
+If your service account doesn't have cluster-admin permissions, deploy monitoring manually:
+
 ```bash
 # Add Helm repositories
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo add grafana https://grafana.github.io/helm-charts
 helm repo update
 
-# Deploy monitoring
+# Build dependencies for monitoring chart
+cd ./infrastructure/kubernetes/monitoring
+helm dependency build
+cd ../..
+
+# Deploy monitoring (requires cluster-admin permissions)
 helm upgrade --install monitoring ./infrastructure/kubernetes/monitoring \
     --namespace monitoring \
     --create-namespace
 ```
+
+**Option B: Grant Cluster-Admin to Service Account (For CI/CD)**
+
+If you want monitoring to deploy automatically via CI/CD, grant cluster-admin permissions to your service account:
+
+```bash
+# Get your service account email from the GCP_KEY_FILE secret
+# Extract the client_email from your service-account-key.json:
+SERVICE_ACCOUNT_EMAIL=$(cat service-account-key.json | jq -r '.client_email')
+
+# Grant cluster-admin role
+kubectl create clusterrolebinding github-actions-cluster-admin \
+  --clusterrole=cluster-admin \
+  --user=$SERVICE_ACCOUNT_EMAIL
+
+# Note: This grants full cluster access. Consider using a more restrictive role
+# if security is a concern. You can create a custom role with only the needed
+# permissions: container.clusterRoles.delete, container.clusterRoles.create, etc.
+```
+
+**Note**: The CI/CD workflow will continue successfully even if monitoring deployment fails. Triton and Backend will still deploy correctly.
 
 ### Step 9: Access Services
 
