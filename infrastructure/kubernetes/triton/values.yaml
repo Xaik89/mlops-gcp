@@ -14,9 +14,11 @@ service:
 
 resources:
   limits:
-    nvidia.com/gpu: 1
+    cpu: "4"
+    memory: "8Gi"
   requests:
-    nvidia.com/gpu: 1
+    cpu: "2"
+    memory: "4Gi"
 
 # Configuration for downloading models from GCS
 modelRepository:

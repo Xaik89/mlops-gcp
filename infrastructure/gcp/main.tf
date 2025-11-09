@@ -19,7 +19,7 @@ resource "google_container_cluster" "primary" {
   location = var.gcp_zone
 
   # We can't create a cluster with no node pool defined, but we want to only use
-  # a GPU node pool. So we create the smallest possible default node pool and remove it.
+  # a CPU node pool. So we create the smallest possible default node pool and remove it.
   remove_default_node_pool = true
   initial_node_count       = 1
 
@@ -27,37 +27,22 @@ resource "google_container_cluster" "primary" {
   subnetwork = "default"
 }
 
-resource "google_container_node_pool" "gpu_node_pool" {
-  name       = "gpu-node-pool"
+resource "google_container_node_pool" "cpu_node_pool" {
+  name       = "cpu-node-pool"
   location   = var.gcp_zone
   cluster    = google_container_cluster.primary.name
   node_count = 1
 
   node_config {
-    machine_type = "n1-standard-4"
+    machine_type = "e2-standard-4"  # CPU-only machine type
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform"
     ]
-
-    guest_accelerator {
-      type  = var.gpu_type
-      count = var.gpu_count
-    }
-
-    # Install NVIDIA drivers
-    metadata = {
-      install-gpu-driver = "True"
-    }
   }
 
   management {
     auto_repair  = true
     auto_upgrade = true
-  }
-
-  # Needed for the NVIDIA driver installation
-  lifecycle {
-    ignore_changes = [node_config.metadata]
   }
 }
 
