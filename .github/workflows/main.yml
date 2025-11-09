@@ -60,11 +60,18 @@ jobs:
               --set tritonReleaseName=triton
               
           # Install/upgrade Monitoring
-          helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-          helm repo add grafana https://grafana.github.io/helm-charts
-          helm repo update
+          # Note: Monitoring requires cluster-admin permissions for ClusterRoles
+          # The service account needs: container.clusterRoles.delete permission
+          # If monitoring fails, the workflow will continue (it can be deployed manually)
+          set +e  # Don't fail on errors for monitoring
+          helm repo add prometheus-community https://prometheus-community.github.io/helm-charts || true
+          helm repo add grafana https://grafana.github.io/helm-charts || true
+          helm repo update || true
           # Build dependencies for monitoring chart
           cd ./infrastructure/kubernetes/monitoring
-          helm dependency build
+          helm dependency build || true
           cd ../../..
-          helm upgrade --install monitoring ./infrastructure/kubernetes/monitoring --namespace monitoring --create-namespace
+          # Try to upgrade/install monitoring
+          helm upgrade --install monitoring ./infrastructure/kubernetes/monitoring --namespace monitoring --create-namespace || \
+          echo "Warning: Monitoring deployment failed. Grant cluster-admin role to service account or deploy manually."
+          set -e  # Re-enable error checking
