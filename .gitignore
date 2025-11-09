@@ -71,7 +71,3 @@ models/*/1/*.pt
 models/*/1/*.onnx
 models/*/1/*.engine
 models/*/1/*.plan
-venv/
-__pycache__/
-*.pyc
-get-pip.py
