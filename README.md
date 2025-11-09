@@ -373,6 +373,11 @@ For the CI/CD pipeline to work, add the following secrets to your GitHub reposit
 - `BACKEND_IMAGE_NAME`: Backend image name (e.g., `backend`)
 - `GCP_KEY_FILE`: Paste the **entire content** of your `service-account-key.json` file
 
+**Note on Permissions**: 
+- The service account needs basic GKE permissions to deploy Triton and Backend (which are included by default).
+- For monitoring to deploy automatically via CI/CD, the service account needs cluster-admin permissions (see Step 8.4 for details).
+- If monitoring deployment fails in CI/CD, the workflow will still succeed - Triton and Backend will deploy correctly.
+
 ### Step 8: Deploy Applications
 
 #### 8.1 Create GCS Authentication Secret
