@@ -23,6 +23,9 @@ jobs:
 
       - name: Configure kubectl
         run: |-
+          # Install gke-gcloud-auth-plugin (required for GKE cluster access)
+          gcloud components install gke-gcloud-auth-plugin --quiet
+          # Get cluster credentials
           gcloud container clusters get-credentials ${{ secrets.GKE_CLUSTER_NAME }} --zone ${{ secrets.GCP_ZONE }}
           
       - name: Configure Docker
@@ -39,8 +42,11 @@ jobs:
       - name: Deploy to GKE
         run: |-
           # Create the secret for the GCP service account if it doesn't exist.
-          kubectl get secret gcs-sa-key || \
-          kubectl create secret generic gcs-sa-key --from-file=gcp-credentials.json <(echo '${{ secrets.GCP_KEY_FILE }}')
+          if ! kubectl get secret gcs-sa-key >/dev/null 2>&1; then
+            echo '${{ secrets.GCP_KEY_FILE }}' > /tmp/gcp-credentials.json
+            kubectl create secret generic gcs-sa-key --from-file=gcp-credentials.json=/tmp/gcp-credentials.json
+            rm /tmp/gcp-credentials.json
+          fi
 
           # Install/upgrade Triton
           helm upgrade --install triton ./infrastructure/kubernetes/triton \
