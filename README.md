@@ -77,10 +77,17 @@ mkdir -p ~/bin
 mv kubectl ~/bin/
 
 # Install GKE auth plugin (required for GKE cluster access)
+# Option 1: If gcloud was installed via package manager, use apt/snap
+sudo apt-get install google-cloud-sdk-gke-gcloud-auth-plugin
+# OR if using snap:
+# sudo snap install gke-gcloud-auth-plugin
+
+# Option 2: If gcloud was installed via installer script
 gcloud components install gke-gcloud-auth-plugin
 
 # Verify installation
 kubectl version --client
+gke-gcloud-auth-plugin --version
 ```
 
 #### 1.4 Install Helm
