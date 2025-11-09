@@ -10,30 +10,6 @@ prometheus:
         # Enable scraping of services with the prometheus.io/scrape=true annotation
         serviceMonitorSelectorNilUsesHelmValues: false
     grafana:
-      # We will manage the grafana deployment separately to add our own dashboard
-      enabled: false
-
-# Add the grafana repo to install the grafana chart
-# helm repo add grafana https://grafana.github.io/helm-charts
-grafana:
-  enabled: true
-  # Configurations for the grafana chart
-  # See: https://github.com/grafana/helm-charts/tree/main/charts/grafana
-  datasources:
-    datasources.yaml:
-      apiVersion: 1
-      datasources:
-      - name: Prometheus
-        type: prometheus
-        url: http://{{ .Release.Name }}-kube-prometheus-prometheus.{{ .Release.Namespace }}.svc.cluster.local:9090
-        access: proxy
-        isDefault: true
-  
-  # A ConfigMap can be used to provision dashboards.
-  # The key should be the filename of the dashboard json, and the value is the content.
-  dashboards:
-    default:
-      triton-dashboard:
-        # Load the dashboard json from a file
-        json: |
-{{ .Files.Get "triton-dashboard.json" | indent 10 }}
+      enabled: true
+      # Grafana comes with kube-prometheus-stack and is automatically configured
+      # Dashboards are provisioned via ConfigMap template (see templates/dashboard-configmap.yaml)

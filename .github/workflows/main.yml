@@ -57,4 +57,8 @@ jobs:
           helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
           helm repo add grafana https://grafana.github.io/helm-charts
           helm repo update
+          # Build dependencies for monitoring chart
+          cd ./infrastructure/kubernetes/monitoring
+          helm dependency build
+          cd ../../..
           helm upgrade --install monitoring ./infrastructure/kubernetes/monitoring --namespace monitoring --create-namespace

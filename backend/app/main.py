@@ -39,8 +39,8 @@ def preprocess(image_bytes: bytes):
     image_transposed = np.transpose(image_rgb, (2, 0, 1))
     image_scaled = image_transposed / 255.0
     
-    # Add batch dimension and convert to FP16
-    processed_image = np.expand_dims(image_scaled, axis=0).astype(np.float16)
+    # Add batch dimension and convert to FP32 (ONNX on CPU uses FP32)
+    processed_image = np.expand_dims(image_scaled, axis=0).astype(np.float32)
     
     return processed_image, original_shape, scale, (pad_w, pad_h)
 
@@ -113,7 +113,7 @@ async def invocations(file: UploadFile = File(...)):
     preprocessed_image, original_shape, scale, pads = preprocess(image_bytes)
 
     # Prepare Triton inputs
-    inputs = [httpclient.InferInput("images", preprocessed_image.shape, "FP16")]
+    inputs = [httpclient.InferInput("images", preprocessed_image.shape, "FP32")]
     inputs[0].set_data_from_numpy(preprocessed_image)
 
     # Prepare Triton outputs

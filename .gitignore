@@ -59,3 +59,19 @@ terraform.tfstate*
 .env
 env
 service-account-key.json
+
+# Python virtual environments
+venv/
+__pycache__/
+*.pyc
+get-pip.py
+
+# Model files (too large for git)
+models/*/1/*.pt
+models/*/1/*.onnx
+models/*/1/*.engine
+models/*/1/*.plan
+venv/
+__pycache__/
+*.pyc
+get-pip.py

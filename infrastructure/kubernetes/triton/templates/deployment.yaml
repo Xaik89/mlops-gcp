@@ -32,9 +32,17 @@ spec:
             - |
               echo "Activating service account..."
               gcloud auth activate-service-account --key-file=/var/secrets/google/gcp-credentials.json
-              echo "Copying models from GCS..."
-              gsutil -m cp -r gs://{{ .Values.modelRepository.gcsBucket }}/* /models/
-              echo "Model download complete."
+              echo "Checking if models exist in GCS bucket..."
+              if gsutil ls gs://{{ .Values.modelRepository.gcsBucket }}/ 2>/dev/null | grep -q .; then
+                echo "Copying models from GCS..."
+                gsutil -m cp -r gs://{{ .Values.modelRepository.gcsBucket }}/* /models/
+                echo "Model download complete."
+              else
+                echo "WARNING: No models found in GCS bucket. Creating placeholder structure."
+                echo "Please upload your model files to gs://{{ .Values.modelRepository.gcsBucket }}/"
+                mkdir -p /models/yolov8n/1
+                echo "Placeholder: Upload model files to GCS bucket" > /models/README.txt
+              fi
           volumeMounts:
             - name: model-repository
               mountPath: /models

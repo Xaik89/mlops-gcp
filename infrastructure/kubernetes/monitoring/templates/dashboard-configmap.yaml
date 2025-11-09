@@ -1,0 +1,13 @@
+{{- if .Values.prometheus.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-triton-dashboard
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Release.Name }}-prometheus-kubernetes-stack-grafana
+    grafana_dashboard: "1"
+data:
+  triton-dashboard.json: |
+{{ .Files.Get "triton-dashboard.json" | indent 4 }}
+{{- end }}
