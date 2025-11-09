@@ -63,7 +63,8 @@ Create the name of the service account to use
 
 {{/*
 Construct the Triton URL from the triton release name
+The service name is just "triton" (not "triton-triton")
 */}}
 {{- define "backend.tritonUrl" -}}
-{{- printf "%s-triton:%d" .Values.tritonReleaseName 8000 }}
+{{- printf "triton:%d" 8000 }}
 {{- end }}
