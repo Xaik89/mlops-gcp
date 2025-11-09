@@ -525,7 +525,10 @@ git push origin main
 This will automatically trigger the GitHub Actions workflow which will:
 1. Build the backend Docker image
 2. Push it to Artifact Registry
-3. Deploy all services to the cluster
+3. Deploy Triton and Backend to the cluster
+4. Attempt to deploy Monitoring (may require cluster-admin permissions - see Step 8.4)
+
+**Note**: If monitoring deployment fails due to missing permissions, the workflow will still succeed. Triton and Backend will deploy correctly, and you can deploy monitoring manually (see Step 8.4).
 
 ## Running Tests
 
