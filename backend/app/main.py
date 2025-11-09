@@ -1,9 +1,12 @@
 import os
+import time
 import cv2
 import numpy as np
 import tritonclient.http as httpclient
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
+from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from starlette.responses import Response
 
 TRITON_URL = os.environ.get("TRITON_URL", "localhost:8000")
 MODEL_NAME = "yolov8n"
@@ -13,6 +16,13 @@ NMS_THRESHOLD = 0.45
 
 
 app = FastAPI()
+
+# Prometheus metrics
+REQUEST_COUNT = Counter('backend_requests_total', 'Total number of requests', ['method', 'endpoint', 'status'])
+REQUEST_DURATION = Histogram('backend_request_duration_seconds', 'Request duration in seconds', ['method', 'endpoint'])
+INFERENCE_DURATION = Histogram('backend_inference_duration_seconds', 'Inference duration in seconds')
+TRITON_ERRORS = Counter('backend_triton_errors_total', 'Total number of Triton errors')
+
 triton_client = httpclient.InferenceServerClient(url=TRITON_URL)
 
 def preprocess(image_bytes: bytes):
@@ -104,9 +114,15 @@ async def health_check():
     """Health check endpoint."""
     return {"status": "ok"}
 
+@app.get("/metrics")
+async def metrics():
+    """Prometheus metrics endpoint."""
+    return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
 @app.post("/invocations")
 async def invocations(file: UploadFile = File(...)):
     """Prediction endpoint."""
+    start_time = time.time()
     image_bytes = await file.read()
     
     # Preprocess
@@ -120,13 +136,24 @@ async def invocations(file: UploadFile = File(...)):
     outputs = [httpclient.InferRequestedOutput("output0")]
 
     # Send request to Triton
+    inference_start = time.time()
     try:
         results = triton_client.infer(model_name=MODEL_NAME, inputs=inputs, outputs=outputs)
+        inference_duration = time.time() - inference_start
+        INFERENCE_DURATION.observe(inference_duration)
     except Exception as e:
+        TRITON_ERRORS.inc()
+        REQUEST_COUNT.labels(method='POST', endpoint='/invocations', status='500').inc()
+        REQUEST_DURATION.labels(method='POST', endpoint='/invocations').observe(time.time() - start_time)
         return JSONResponse(status_code=500, content={"error": str(e)})
 
     # Postprocess
     response = postprocess(results, original_shape, scale, pads)
+    
+    # Record metrics
+    total_duration = time.time() - start_time
+    REQUEST_COUNT.labels(method='POST', endpoint='/invocations', status='200').inc()
+    REQUEST_DURATION.labels(method='POST', endpoint='/invocations').observe(total_duration)
     
     return JSONResponse(status_code=200, content=response)
 

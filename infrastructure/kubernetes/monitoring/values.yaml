@@ -9,6 +9,12 @@ prometheus:
       prometheusSpec:
         # Enable scraping of services with the prometheus.io/scrape=true annotation
         serviceMonitorSelectorNilUsesHelmValues: false
+        # Enable pod scraping based on annotations
+        podMonitorSelectorNilUsesHelmValues: false
+        # Scrape annotations on services and pods
+        scrapeInterval: 30s
+        # Additional scrape configs for annotation-based discovery
+        additionalScrapeConfigs: []
     grafana:
       enabled: true
       # Grafana comes with kube-prometheus-stack and is automatically configured

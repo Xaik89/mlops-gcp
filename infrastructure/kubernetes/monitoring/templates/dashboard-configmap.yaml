@@ -5,9 +5,19 @@ metadata:
   name: {{ .Release.Name }}-triton-dashboard
   namespace: {{ .Release.Namespace }}
   labels:
-    app: {{ .Release.Name }}-prometheus-kubernetes-stack-grafana
     grafana_dashboard: "1"
 data:
   triton-dashboard.json: |
 {{ .Files.Get "triton-dashboard.json" | indent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-mlops-dashboard
+  namespace: {{ .Release.Namespace }}
+  labels:
+    grafana_dashboard: "1"
+data:
+  mlops-dashboard.json: |
+{{ .Files.Get "mlops-dashboard.json" | indent 4 }}
 {{- end }}

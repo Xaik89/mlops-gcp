@@ -27,3 +27,7 @@ modelRepository:
 # The name of the k8s secret to use for GCS authentication
 # This secret must contain a service account key in a key named 'gcp-credentials.json'
 gcsAuthSecret: "gcs-sa-key"
+
+# Enable ServiceMonitor for Prometheus scraping
+serviceMonitor:
+  enabled: true

@@ -40,3 +40,7 @@ resources: {}
 
 # The release name of the triton chart, used to construct the triton service URL
 tritonReleaseName: "triton"
+
+# Enable ServiceMonitor for Prometheus scraping
+serviceMonitor:
+  enabled: true
