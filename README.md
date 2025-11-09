@@ -67,7 +67,7 @@ rm terraform_1.6.0_linux_amd64.zip
 export PATH="$HOME/bin:$PATH"
 ```
 
-#### 1.3 Install kubectl
+#### 1.3 Install kubectl and GKE Auth Plugin
 
 ```bash
 # Download kubectl
@@ -75,6 +75,9 @@ curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stabl
 chmod +x kubectl
 mkdir -p ~/bin
 mv kubectl ~/bin/
+
+# Install GKE auth plugin (required for GKE cluster access)
+gcloud components install gke-gcloud-auth-plugin
 
 # Verify installation
 kubectl version --client
