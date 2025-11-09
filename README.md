@@ -77,19 +77,23 @@ mkdir -p ~/bin
 mv kubectl ~/bin/
 
 # Install GKE auth plugin (required for GKE cluster access)
-# Option 1: If gcloud was installed via snap (most common on Ubuntu)
-sudo snap install gke-gcloud-auth-plugin
-
-# Option 2: If gcloud was installed via apt package manager
-# The plugin should be included, but if not:
-sudo apt-get update
-sudo apt-get install google-cloud-sdk-gke-gcloud-auth-plugin
-
-# Option 3: If gcloud was installed via installer script
+# Option 1: If gcloud was installed via installer script (recommended)
 gcloud components install gke-gcloud-auth-plugin
 
-# Option 4: Manual download (if above methods don't work)
-# Download from: https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl#install_plugin
+# Option 2: If gcloud was installed via snap (snap doesn't support components)
+# Download and install manually:
+mkdir -p ~/bin
+cd ~/bin
+curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz
+tar -xzf google-cloud-cli-linux-x86_64.tar.gz
+./google-cloud-sdk/bin/gcloud components install gke-gcloud-auth-plugin --quiet
+cp ./google-cloud-sdk/bin/gke-gcloud-auth-plugin ~/bin/
+chmod +x ~/bin/gke-gcloud-auth-plugin
+rm -rf google-cloud-sdk google-cloud-cli-linux-x86_64.tar.gz
+
+# Option 3: If gcloud was installed via apt package manager
+sudo apt-get update
+sudo apt-get install google-cloud-sdk-gke-gcloud-auth-plugin
 
 # Verify installation
 kubectl version --client
