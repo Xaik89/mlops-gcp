@@ -76,6 +76,15 @@ chmod +x kubectl
 mkdir -p ~/bin
 mv kubectl ~/bin/
 
+# Add ~/bin to PATH permanently (choose your shell's config file)
+# For bash:
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+
+# For zsh:
+# echo 'export PATH="$HOME/bin:$PATH"' >> ~/.zshrc
+# source ~/.zshrc
+
 # Install GKE auth plugin (required for GKE cluster access)
 # Option 1: If gcloud was installed via installer script (recommended)
 gcloud components install gke-gcloud-auth-plugin
