@@ -5,27 +5,23 @@ from ultralytics import YOLO
 
 # Define paths
 MODEL_NAME = "yolov8n"
-MODEL_PT = f"{MODEL_NAME}.pt"
+MODEL_PT = Path(f"./{MODEL_NAME}/1/model.pt")  # Path to your downloaded model
 EXPORT_DIR = Path(f"./{MODEL_NAME}/1/")
 MODEL_PLAN = EXPORT_DIR / "model.plan"
 
 # Create export directory if it doesn't exist
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 
-# NOTE: This script uses the standard `yolov8n.pt` model pretrained on the COCO
-# dataset (80 classes). The backend and Triton configuration in this project are
-# configured for a 3-class model. To make this pipeline work end-to-end,
-# replace "yolov8n.pt" with the path to your own custom-trained model that
-# has 3 output classes.
-#
-# For example:
-# model = YOLO("path/to/your/custom_3_class_model.pt")
+# NOTE: This script expects your model at models/yolov8n/1/model.pt
+# The backend and Triton configuration in this project are configured for a 3-class model.
+# Make sure your model.pt file is a custom-trained model with 3 output classes.
 
-# Load a pretrained YOLOv8n model
-if not os.path.exists(MODEL_PT):
-    model = YOLO(MODEL_PT)
-else:
-    model = YOLO(MODEL_PT)
+# Load your model
+if not MODEL_PT.exists():
+    raise FileNotFoundError(f"Model file not found at {MODEL_PT}. Please download your model.pt file to this location.")
+    
+print(f"Loading model from {MODEL_PT}...")
+model = YOLO(str(MODEL_PT))
 
 
 # Export the model to TensorRT format
