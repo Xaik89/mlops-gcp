@@ -5,6 +5,7 @@ metadata:
   name: {{ include "triton.fullname" . }}
   labels:
     {{- include "triton.labels" . | nindent 4 }}
+    release: monitoring
 spec:
   selector:
     matchLabels:

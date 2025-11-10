@@ -49,7 +49,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -123,7 +123,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "sum(rate(nv_inference_request_success[1m])) by (model, version)",
@@ -138,7 +138,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -212,10 +212,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(backend_requests_total{endpoint=\"/invocations\"}[1m])) by (status)",
+          "expr": "sum(rate(backend_requests_total{exported_endpoint=\"/invocations\"}[1m])) by (status)",
           "legendFormat": "Status {{status}}",
           "range": true,
           "refId": "A"
@@ -227,7 +227,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -301,7 +301,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "sum(rate(nv_inference_request_duration_us[1m])) by (model, version) / 1000",
@@ -312,7 +312,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "sum(rate(nv_inference_compute_infer_duration_us[1m])) by (model, version) / 1000",
@@ -327,7 +327,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -401,10 +401,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum(rate(backend_request_duration_seconds_bucket{endpoint=\"/invocations\"}[1m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[1m])) by (le))",
           "legendFormat": "p99",
           "range": true,
           "refId": "A"
@@ -412,10 +412,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.95, sum(rate(backend_request_duration_seconds_bucket{endpoint=\"/invocations\"}[1m])) by (le))",
+          "expr": "histogram_quantile(0.95, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[1m])) by (le))",
           "legendFormat": "p95",
           "range": true,
           "refId": "B"
@@ -423,10 +423,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.50, sum(rate(backend_request_duration_seconds_bucket{endpoint=\"/invocations\"}[1m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[1m])) by (le))",
           "legendFormat": "p50",
           "range": true,
           "refId": "C"
@@ -438,7 +438,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -512,7 +512,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "sum(rate(backend_inference_duration_seconds[1m]))",
@@ -527,7 +527,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -576,7 +576,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "sum(rate(backend_triton_errors_total[1m]))",
