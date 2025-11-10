@@ -3,3 +3,5 @@ pytest
 pytest-httpx
 requests
 gevent
+numpy
+opencv-python

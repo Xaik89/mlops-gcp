@@ -126,7 +126,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_request_success[1m])) by (model, version)",
+          "expr": "sum(rate(nv_inference_request_success[5m])) by (model, version)",
           "legendFormat": "{{model}} v{{version}} - Success",
           "range": true,
           "refId": "A"
@@ -215,7 +215,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(backend_requests_total{exported_endpoint=\"/invocations\"}[1m])) by (status)",
+          "expr": "sum(rate(backend_requests_total{exported_endpoint=\"/invocations\"}[5m])) by (status)",
           "legendFormat": "Status {{status}}",
           "range": true,
           "refId": "A"
@@ -304,7 +304,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_request_duration_us[1m])) by (model, version) / 1000",
+          "expr": "sum(rate(nv_inference_request_duration_us[5m])) by (model, version) / 1000",
           "legendFormat": "{{model}} v{{version}} - Total",
           "range": true,
           "refId": "A"
@@ -315,7 +315,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_compute_infer_duration_us[1m])) by (model, version) / 1000",
+          "expr": "sum(rate(nv_inference_compute_infer_duration_us[5m])) by (model, version) / 1000",
           "legendFormat": "{{model}} v{{version}} - Compute",
           "range": true,
           "refId": "B"
@@ -404,7 +404,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[1m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[5m])) by (le)) or vector(0)",
           "legendFormat": "p99",
           "range": true,
           "refId": "A"
@@ -415,7 +415,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.95, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[1m])) by (le))",
+          "expr": "histogram_quantile(0.95, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[5m])) by (le)) or vector(0)",
           "legendFormat": "p95",
           "range": true,
           "refId": "B"
@@ -426,7 +426,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.50, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[1m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(backend_request_duration_seconds_bucket{exported_endpoint=\"/invocations\"}[5m])) by (le)) or vector(0)",
           "legendFormat": "p50",
           "range": true,
           "refId": "C"
@@ -515,7 +515,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(backend_inference_duration_seconds[1m]))",
+          "expr": "sum(rate(backend_inference_duration_seconds[5m]))",
           "legendFormat": "Inference Duration",
           "range": true,
           "refId": "A"
@@ -579,7 +579,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(backend_triton_errors_total[1m]))",
+          "expr": "sum(rate(backend_triton_errors_total[5m]))",
           "legendFormat": "Triton Errors/sec",
           "range": true,
           "refId": "A"

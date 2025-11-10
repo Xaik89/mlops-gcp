@@ -126,7 +126,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_request_success[1m])) by (model, version)",
+          "expr": "sum(rate(nv_inference_request_success[5m])) by (model, version)",
           "legendFormat": "{{model}} v{{version}} - Success",
           "range": true,
           "refId": "A"
@@ -215,7 +215,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_request_failure[1m])) by (model, version)",
+          "expr": "sum(rate(nv_inference_request_failure[5m])) by (model, version)",
           "legendFormat": "{{model}} v{{version}} - Failure",
           "range": true,
           "refId": "A"
@@ -304,7 +304,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_request_duration_us[1m])) by (model, version) / 1000",
+          "expr": "sum(rate(nv_inference_request_duration_us[5m])) by (model, version) / 1000",
           "legendFormat": "{{model}} v{{version}} - Total",
           "range": true,
           "refId": "A"
@@ -315,7 +315,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(nv_inference_compute_infer_duration_us[1m])) by (model, version) / 1000",
+          "expr": "sum(rate(nv_inference_compute_infer_duration_us[5m])) by (model, version) / 1000",
           "legendFormat": "{{model}} v{{version}} - Compute",
           "range": true,
           "refId": "B"

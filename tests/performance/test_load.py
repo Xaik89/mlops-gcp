@@ -8,18 +8,17 @@ class APIUser(HttpUser):
         """
         Simulate a user sending an image for prediction.
         """
-        # It's better to use a small, real image for testing.
-        # For this example, we create a dummy 10x10 black JPEG image.
-        # In a real test, you'd load this from a file.
-        image_path = "dummy_image.jpg"
+        # Use the actual test image
+        image_path = "/home/andreykh/data/lic/val_per_client/test/2025-09-16T09-26-44-630Z_019951d9-1128-738f-ae01-c0b5715a9d2a_176TP601_004419.jpg"
         try:
             with open(image_path, "rb") as f:
                 image_bytes = f.read()
         except FileNotFoundError:
-            # Create a dummy image if it doesn't exist
+            # Fallback: create a dummy image if test image doesn't exist
             import numpy as np
             import cv2
             dummy_img = np.zeros((100, 100, 3), dtype=np.uint8)
+            image_path = "dummy_image.jpg"
             cv2.imwrite(image_path, dummy_img)
             with open(image_path, "rb") as f:
                 image_bytes = f.read()
