@@ -133,11 +133,9 @@ def generate_report():
         
         my_eval = report.run(current_df, _reference_data)
         
-        # Save to workspace
+        # Save to workspace using Evidently workspace API
         workspace_dir = Path(EVIDENTLY_WORKSPACE)
         
-        # Try to find project by ID or name
-        project_dir = None
         try:
             from evidently.ui.workspace import Workspace
             ws = Workspace(str(workspace_dir))
@@ -155,24 +153,43 @@ def generate_report():
                 project = next((p for p in projects if p.name == PROJECT_NAME), None)
             
             if project:
-                project_dir = workspace_dir / "projects" / str(project.id)
+                # Save report as a run/snapshot using workspace API
+                # my_eval is a Snapshot object returned by report.run()
+                # This ensures Evidently UI can read it properly
+                try:
+                    # Use add_run to save the snapshot (my_eval is a Snapshot)
+                    run = ws.add_run(str(project.id), my_eval)
+                    print(f"Evidently report saved as snapshot: Run ID {run.id}")
+                    project_dir = workspace_dir / "projects" / str(project.id)
+                except Exception as e:
+                    print(f"Warning: Could not save via workspace API: {e}")
+                    # Fallback: save directly to project directory
+                    project_dir = workspace_dir / "projects" / str(project.id)
+                    project_dir.mkdir(parents=True, exist_ok=True)
+                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                    report_file = project_dir / f"snapshot_{timestamp}.json"
+                    with open(report_file, 'w') as f:
+                        json.dump(my_eval.dict(), f, indent=2, default=str)
+                    print(f"Evidently report saved (fallback): {report_file}")
             else:
-                # Fallback to using PROJECT_ID as directory name
+                # Fallback if project not found
                 project_dir = workspace_dir / "projects" / PROJECT_ID
-        except:
+                project_dir.mkdir(parents=True, exist_ok=True)
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                report_file = project_dir / f"snapshot_{timestamp}.json"
+                with open(report_file, 'w') as f:
+                    json.dump(my_eval.dict(), f, indent=2, default=str)
+                print(f"Evidently report saved (fallback): {report_file}")
+        except Exception as e:
             # Fallback if workspace API not available
+            print(f"Warning: Workspace API error: {e}")
             project_dir = workspace_dir / "projects" / PROJECT_ID
-        
-        project_dir.mkdir(parents=True, exist_ok=True)
-        
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        report_file = project_dir / f"report_{timestamp}.json"
-        
-        # Save as JSON (Evidently UI reads this for reports and dashboards)
-        with open(report_file, 'w') as f:
-            json.dump(my_eval.dict(), f, indent=2, default=str)
-        
-        print(f"Evidently report saved: {report_file}")
+            project_dir.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            report_file = project_dir / f"snapshot_{timestamp}.json"
+            with open(report_file, 'w') as f:
+                json.dump(my_eval.dict(), f, indent=2, default=str)
+            print(f"Evidently report saved (fallback): {report_file}")
         
         # Create/update dashboard configuration
         # Evidently UI automatically creates dashboards from reports, but we can also
