@@ -76,3 +76,6 @@ models/*/1/*.plan
 tests/data_drift/data_drift_report.html
 tests/data_drift/evidently_workspace/
 *.html
+
+# Helm chart dependencies (regenerated with helm dependency build)
+**/charts/*.tgz
