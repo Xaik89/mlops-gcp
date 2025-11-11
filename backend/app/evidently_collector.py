@@ -105,7 +105,7 @@ def set_reference_data(reference_df: pd.DataFrame):
 
 
 def generate_report():
-    """Generate Evidently report from buffered predictions."""
+    """Generate Evidently report and dashboard from buffered predictions."""
     global _reference_data
     
     if _reference_data is None:
@@ -140,15 +140,17 @@ def generate_report():
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         report_file = project_dir / f"report_{timestamp}.json"
         
-        # Save as JSON
+        # Save as JSON (Evidently UI reads this for reports and dashboards)
         with open(report_file, 'w') as f:
             json.dump(my_eval.dict(), f, indent=2, default=str)
         
         print(f"Evidently report saved: {report_file}")
         
-        # Also save HTML for debugging
-        html_file = project_dir / f"report_{timestamp}.html"
-        my_eval.save_html(str(html_file))
+        # Create/update dashboard configuration
+        # Evidently UI automatically creates dashboards from reports, but we can also
+        # create a dashboard config file for custom panels
+        dashboard_config_file = project_dir / "dashboard_config.json"
+        create_dashboard_config(dashboard_config_file, my_eval.dict())
         
         # Print drift summary
         report_dict = my_eval.dict()
@@ -166,6 +168,63 @@ def generate_report():
         print("Warning: Evidently not installed. Install with: pip install evidently")
     except Exception as e:
         print(f"Error generating Evidently report: {e}")
+
+
+def create_dashboard_config(config_file: Path, report_dict: Dict):
+    """
+    Create dashboard configuration for Evidently UI.
+    
+    Evidently UI automatically creates dashboards from reports, but this function
+    creates a config file that can be used to customize dashboard panels.
+    """
+    # Extract metrics for dashboard panels
+    metrics = report_dict.get('metrics', [])
+    
+    # Create dashboard config with key metrics as panels
+    dashboard_config = {
+        "name": "YOLO Model Monitoring Dashboard",
+        "panels": []
+    }
+    
+    # Add panels for important metrics
+    for metric in metrics:
+        metric_id = metric.get('metric_id', '')
+        value = metric.get('value', {})
+        
+        # Create panel for drifted columns count
+        if 'DriftedColumnsCount' in metric_id:
+            dashboard_config["panels"].append({
+                "type": "metric",
+                "title": "Drifted Columns",
+                "metric_id": metric_id,
+                "visualization": "number"
+            })
+        
+        # Create panels for confidence metrics
+        elif 'avg_confidence' in metric_id.lower() or 'confidence' in metric_id.lower():
+            dashboard_config["panels"].append({
+                "type": "metric",
+                "title": "Confidence Metrics",
+                "metric_id": metric_id,
+                "visualization": "line"
+            })
+        
+        # Create panels for detection counts
+        elif 'num_detections' in metric_id.lower() or 'detections' in metric_id.lower():
+            dashboard_config["panels"].append({
+                "type": "metric",
+                "title": "Detection Count",
+                "metric_id": metric_id,
+                "visualization": "bar"
+            })
+    
+    # Save dashboard config (Evidently UI will use this if present)
+    try:
+        with open(config_file, 'w') as f:
+            json.dump(dashboard_config, f, indent=2)
+        print(f"Dashboard config saved: {config_file}")
+    except Exception as e:
+        print(f"Warning: Could not save dashboard config: {e}")
 
 
 def get_current_stats() -> Dict:

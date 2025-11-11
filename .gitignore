@@ -71,3 +71,8 @@ models/*/1/*.pt
 models/*/1/*.onnx
 models/*/1/*.engine
 models/*/1/*.plan
+
+# Evidently reports and workspace (generated files)
+tests/data_drift/data_drift_report.html
+tests/data_drift/evidently_workspace/
+*.html
