@@ -8,20 +8,20 @@ class APIUser(HttpUser):
         """
         Simulate a user sending an image for prediction.
         """
-        # Use the actual test image
-        image_path = "/home/andreykh/data/lic/val_per_client/test/2025-09-16T09-26-44-630Z_019951d9-1128-738f-ae01-c0b5715a9d2a_176TP601_004419.jpg"
-        try:
+        import os
+        # Use test image from environment variable or create dummy
+        image_path = os.environ.get("TEST_IMAGE_PATH", None)
+        
+        if image_path and os.path.exists(image_path):
             with open(image_path, "rb") as f:
                 image_bytes = f.read()
-        except FileNotFoundError:
-            # Fallback: create a dummy image if test image doesn't exist
+        else:
+            # Create a dummy image for testing
             import numpy as np
             import cv2
-            dummy_img = np.zeros((100, 100, 3), dtype=np.uint8)
-            image_path = "dummy_image.jpg"
-            cv2.imwrite(image_path, dummy_img)
-            with open(image_path, "rb") as f:
-                image_bytes = f.read()
+            dummy_img = np.random.randint(0, 255, (640, 640, 3), dtype=np.uint8)
+            _, buffer = cv2.imencode('.jpg', dummy_img)
+            image_bytes = buffer.tobytes()
 
         self.client.post(
             "/invocations",

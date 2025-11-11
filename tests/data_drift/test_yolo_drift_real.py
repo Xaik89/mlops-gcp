@@ -14,7 +14,7 @@ from requests.packages.urllib3.util.retry import Retry
 
 # Configuration
 BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000")
-REAL_IMAGE_PATH = "/home/andreykh/data/lic/val_per_client/test/2025-09-16T09-26-44-630Z_019951d9-1128-738f-ae01-c0b5715a9d2a_176TP601_004419.jpg"
+REAL_IMAGE_PATH = os.environ.get("TEST_IMAGE_PATH", "./test_image.jpg")  # Set via env var or place test_image.jpg here
 NUM_REAL_REQUESTS = 30  # Send real image multiple times
 NUM_DUMMY_REQUESTS = 20  # Send dummy random image
 
