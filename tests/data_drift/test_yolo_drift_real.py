@@ -6,58 +6,11 @@ for Evidently monitoring.
 """
 
 import os
-import sys
 import requests
 import numpy as np
-from pathlib import Path
-import pandas as pd
-
-# Add backend to path for imports
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../'))
-
-try:
-    from backend.app.evidently_collector import extract_prediction_features
-except ImportError:
-    # Fallback if backend not in path
-    def extract_prediction_features(predictions):
-        """Extract features from predictions."""
-        if not predictions:
-            return {
-                'num_detections': 0,
-                'avg_confidence': 0.0,
-                'max_confidence': 0.0,
-                'min_confidence': 0.0,
-                'std_confidence': 0.0,
-                **{f'class_{i}': 0 for i in range(10)},
-                'total_area': 0.0,
-                'avg_box_size': 0.0,
-            }
-        
-        confidences = [p['confidence'] for p in predictions]
-        class_ids = [p['class_id'] for p in predictions]
-        boxes = [p['box'] for p in predictions]
-        
-        areas = []
-        for box in boxes:
-            x1, y1, x2, y2 = box
-            area = abs((x2 - x1) * (y2 - y1)) / (640 * 640)
-            areas.append(area)
-        
-        class_counts = {f'class_{i}': 0 for i in range(10)}
-        for cls_id in class_ids:
-            if 0 <= cls_id < 10:
-                class_counts[f'class_{cls_id}'] += 1
-        
-        return {
-            'num_detections': len(predictions),
-            'avg_confidence': float(np.mean(confidences)),
-            'max_confidence': float(np.max(confidences)),
-            'min_confidence': float(np.min(confidences)),
-            'std_confidence': float(np.std(confidences)),
-            **class_counts,
-            'total_area': float(np.sum(areas)),
-            'avg_box_size': float(np.mean(areas)) if areas else 0.0,
-        }
+import time
+from requests.adapters import HTTPAdapter
+from requests.packages.urllib3.util.retry import Retry
 
 # Configuration
 BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000")
@@ -75,30 +28,57 @@ def create_dummy_image():
     return buffer.tobytes()
 
 
-def send_image_to_backend(image_path_or_bytes, is_file=True):
+def send_image_to_backend(image_path_or_bytes, is_file=True, max_retries=3):
     """
-    Send an image to the backend API.
+    Send an image to the backend API with retry logic.
     
     Args:
         image_path_or_bytes: Path to image file or image bytes
         is_file: True if image_path_or_bytes is a file path
+        max_retries: Maximum number of retry attempts
     
     Returns:
         List of predictions from the backend
     """
-    if is_file:
-        with open(image_path_or_bytes, 'rb') as f:
-            files = {'file': f}
-            response = requests.post(f"{BACKEND_URL}/invocations", files=files)
-    else:
-        files = {'file': ('dummy.jpg', image_path_or_bytes, 'image/jpeg')}
-        response = requests.post(f"{BACKEND_URL}/invocations", files=files)
+    # Create session with retry strategy
+    session = requests.Session()
+    retry_strategy = Retry(
+        total=max_retries,
+        backoff_factor=0.3,
+        status_forcelist=[500, 502, 503, 504],
+    )
+    adapter = HTTPAdapter(max_retries=retry_strategy)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
     
-    if response.status_code == 200:
-        return response.json()
-    else:
-        print(f"Error: {response.status_code} - {response.text}")
-        return []
+    for attempt in range(max_retries):
+        try:
+            if is_file:
+                with open(image_path_or_bytes, 'rb') as f:
+                    files = {'file': f}
+                    response = session.post(f"{BACKEND_URL}/invocations", files=files, timeout=30)
+            else:
+                files = {'file': ('dummy.jpg', image_path_or_bytes, 'image/jpeg')}
+                response = session.post(f"{BACKEND_URL}/invocations", files=files, timeout=30)
+            
+            if response.status_code == 200:
+                return response.json()
+            else:
+                print(f"Error: {response.status_code} - {response.text}")
+                if attempt < max_retries - 1:
+                    time.sleep(0.5 * (attempt + 1))  # Exponential backoff
+                    continue
+                return []
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+            if attempt < max_retries - 1:
+                print(f"Connection error (attempt {attempt + 1}/{max_retries}), retrying...")
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            else:
+                print(f"Error after {max_retries} attempts: {e}")
+                return []
+    
+    return []
 
 
 def collect_reference_data():
@@ -115,6 +95,7 @@ def collect_reference_data():
     for i in range(NUM_REAL_REQUESTS):
         print(f"  Request {i+1}/{NUM_REAL_REQUESTS}...", end='\r')
         send_image_to_backend(REAL_IMAGE_PATH, is_file=True)
+        time.sleep(0.1)  # Small delay to avoid overwhelming the backend
     print(f"\n✅ Sent {NUM_REAL_REQUESTS} requests to backend")
     print("   Backend is collecting prediction data...")
     
@@ -133,6 +114,7 @@ def collect_current_data():
     for i in range(NUM_REAL_REQUESTS):
         print(f"  Real image {i+1}/{NUM_REAL_REQUESTS}...", end='\r')
         send_image_to_backend(REAL_IMAGE_PATH, is_file=True)
+        time.sleep(0.1)  # Small delay to avoid overwhelming the backend
     print()
     
     # Send dummy random images
@@ -141,6 +123,7 @@ def collect_current_data():
         print(f"  Dummy image {i+1}/{NUM_DUMMY_REQUESTS}...", end='\r')
         dummy_bytes = create_dummy_image()
         send_image_to_backend(dummy_bytes, is_file=False)
+        time.sleep(0.1)  # Small delay to avoid overwhelming the backend
     print()
     
     print("✅ Current data collection complete")
@@ -167,8 +150,7 @@ def main():
     # Collect reference data (backend collects it automatically)
     collect_reference_data()
     
-    # Wait a moment for backend to process
-    import time
+    # Wait a moment for backend to process predictions
     print("\nWaiting for backend to process predictions...")
     time.sleep(2)
     

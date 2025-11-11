@@ -40,14 +40,30 @@ spec:
             - name: http
               containerPort: {{ .Values.service.port }}
               protocol: TCP
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 12  # Allow up to 60 seconds for startup
+            timeoutSeconds: 3
           livenessProbe:
             httpGet:
               path: /health
               port: http
+            initialDelaySeconds: 30  # Wait 30s after startup before checking liveness
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /health
               port: http
+            initialDelaySeconds: 5  # Wait 5s after startup before checking readiness
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       {{- if and .Values.evidently.enabled .Values.evidently.persistence.enabled }}

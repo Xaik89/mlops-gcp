@@ -26,17 +26,15 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
-resources: {}
-  # We usually recommend not to specify default resources and to leave this as a conscious
-  # choice for the user. This also increases chances charts run on environments with little
-  # resources, such as Minikube. If you do want to specify resources, uncomment the following
-  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
-  # limits:
-  #   cpu: 100m
-  #   memory: 128Mi
-  # requests:
-  #   cpu: 100m
-  #   memory: 128Mi
+resources:
+  # Resource limits to prevent OOM kills
+  # Backend uses YOLO inference, OpenCV, NumPy, Evidently - needs sufficient memory
+  limits:
+    cpu: 2000m  # 2 CPU cores
+    memory: 2Gi  # 2GB memory - YOLO model + Evidently can use significant memory
+  requests:
+    cpu: 500m    # 0.5 CPU cores
+    memory: 512Mi  # 512MB base memory
 
 # The release name of the triton chart, used to construct the triton service URL
 tritonReleaseName: "triton"

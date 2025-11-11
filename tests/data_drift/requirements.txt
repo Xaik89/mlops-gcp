@@ -2,3 +2,4 @@ evidently
 pandas
 scikit-learn
 requests
+opencv-python-headless
