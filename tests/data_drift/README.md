@@ -23,7 +23,7 @@ pip install -r requirements.txt
 Run the data drift test:
 
 ```bash
-python test_data_drift.py
+python test_yolo_drift_real.py
 ```
 
 This will:
@@ -140,7 +140,7 @@ cd tests/data_drift
 source venv/bin/activate
 
 # Run YOLO drift detection
-python test_yolo_drift.py
+python test_yolo_drift_real.py
 
 # Copy workspace to Evidently UI pod
 ./send_to_evidently_ui.sh
@@ -160,9 +160,9 @@ This script:
 - Total detection area
 
 **To use with your actual backend:**
-1. Update `BACKEND_URL` in `test_yolo_drift.py` to point to your backend
-2. Modify `collect_yolo_predictions()` to call your actual API endpoint
-3. Replace simulated data with real prediction data
+1. Update `BACKEND_URL` in `test_yolo_drift_real.py` to point to your backend
+2. Modify the script to use your actual image paths
+3. Adjust `NUM_REAL_REQUESTS` and `NUM_DUMMY_REQUESTS` as needed
 
-**Project ID:** Update the `PROJECT_ID` in `test_yolo_drift.py` to match your Evidently UI project.
+**Project ID:** Update the `PROJECT_ID` in `test_yolo_drift_real.py` to match your Evidently UI project.
 

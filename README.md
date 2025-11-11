@@ -572,7 +572,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Run drift detection test
-python test_data_drift.py
+python test_yolo_drift_real.py
 ```
 
 This will generate `data_drift_report.html` with drift analysis.
