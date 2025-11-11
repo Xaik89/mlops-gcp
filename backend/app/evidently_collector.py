@@ -17,7 +17,8 @@ from typing import List, Dict, Optional
 
 # Configuration
 EVIDENTLY_WORKSPACE = os.environ.get("EVIDENTLY_WORKSPACE", "/workspace")
-PROJECT_ID = os.environ.get("EVIDENTLY_PROJECT_ID", "019a71e6-4f8e-72b0-a561-ecf6758139fd")
+PROJECT_ID = os.environ.get("EVIDENTLY_PROJECT_ID", "019a7203-033f-7dac-9bea-0186e734b887")
+PROJECT_NAME = os.environ.get("EVIDENTLY_PROJECT_NAME", "Yolo-Detection-ex")  # Fallback to find by name
 MAX_SAMPLES = int(os.environ.get("EVIDENTLY_MAX_SAMPLES", "1000"))  # Max samples to keep in memory
 BATCH_SIZE = int(os.environ.get("EVIDENTLY_BATCH_SIZE", "50"))  # Generate report every N samples
 
@@ -134,7 +135,34 @@ def generate_report():
         
         # Save to workspace
         workspace_dir = Path(EVIDENTLY_WORKSPACE)
-        project_dir = workspace_dir / "projects" / PROJECT_ID
+        
+        # Try to find project by ID or name
+        project_dir = None
+        try:
+            from evidently.ui.workspace import Workspace
+            ws = Workspace(str(workspace_dir))
+            project = None
+            
+            # Try to find by ID first
+            try:
+                project = ws.get_project(PROJECT_ID)
+            except:
+                pass
+            
+            # If not found, try to find by name
+            if project is None:
+                projects = ws.list_projects()
+                project = next((p for p in projects if p.name == PROJECT_NAME), None)
+            
+            if project:
+                project_dir = workspace_dir / "projects" / str(project.id)
+            else:
+                # Fallback to using PROJECT_ID as directory name
+                project_dir = workspace_dir / "projects" / PROJECT_ID
+        except:
+            # Fallback if workspace API not available
+            project_dir = workspace_dir / "projects" / PROJECT_ID
+        
         project_dir.mkdir(parents=True, exist_ok=True)
         
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")

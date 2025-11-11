@@ -59,7 +59,7 @@ jobs:
               --set image.tag=${{ github.sha }} \
               --set tritonReleaseName=triton \
               --set evidently.enabled=true \
-              --set evidently.projectId=019a71e6-4f8e-72b0-a561-ecf6758139fd \
+              --set evidently.projectId=019a7203-033f-7dac-9bea-0186e734b887 \
               --set evidently.persistence.enabled=true \
               --set evidently.persistence.existingClaim=evidently-ui-workspace
               

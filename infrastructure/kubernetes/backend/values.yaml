@@ -49,7 +49,7 @@ serviceMonitor:
 evidently:
   enabled: true
   workspace: "/workspace"
-  projectId: "019a71e6-4f8e-72b0-a561-ecf6758139fd"
+  projectId: "019a7203-033f-7dac-9bea-0186e734b887"  # Auto-created by Evidently UI
   # Use the same PVC as Evidently UI
   persistence:
     enabled: true
