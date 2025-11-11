@@ -495,7 +495,25 @@ kubectl port-forward svc/backend 8000:8080
 curl -X POST -F "file=@/path/to/your/image.jpg" http://localhost:8000/invocations
 ```
 
-#### 9.3 Check Service Status
+#### 9.3 Access Evidently UI (Data Drift Monitoring)
+
+```bash
+# Deploy Evidently UI (if not already deployed)
+helm upgrade --install evidently-ui ./infrastructure/kubernetes/evidently-ui \
+    --set ui.demoProjects=true
+
+# Port-forward Evidently UI service (using port 8001 to avoid conflict with backend on 8000)
+kubectl port-forward svc/evidently-ui 8001:8000
+```
+
+Open `http://localhost:8001` in your browser to access the Evidently UI.
+
+**Note:** The first startup takes 2-3 minutes as Evidently installs dependencies. Check pod status with:
+```bash
+kubectl get pods -l app.kubernetes.io/name=evidently-ui
+```
+
+#### 9.4 Check Service Status
 
 ```bash
 # Check all pods
@@ -548,13 +566,18 @@ Open `http://localhost:8089` in your browser to access the Locust web interface.
 
 ```bash
 # Install dependencies
-pip install -r tests/data_drift/requirements.txt
+cd tests/data_drift
+virtualenv venv
+source venv/bin/activate
+pip install -r requirements.txt
 
 # Run drift detection test
-python tests/data_drift/test_data_drift.py
+python test_data_drift.py
 ```
 
 This will generate `data_drift_report.html` with drift analysis.
+
+**Access Evidently UI:** See Step 9.3 for accessing the Evidently UI web interface for interactive data drift monitoring.
 
 ## Troubleshooting
 

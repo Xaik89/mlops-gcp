@@ -25,6 +25,17 @@ spec:
           env:
             - name: TRITON_URL
               value: {{ include "backend.tritonUrl" . | quote }}
+            {{- if .Values.evidently.enabled }}
+            - name: EVIDENTLY_WORKSPACE
+              value: {{ .Values.evidently.workspace | quote }}
+            - name: EVIDENTLY_PROJECT_ID
+              value: {{ .Values.evidently.projectId | quote }}
+            {{- end }}
+          {{- if and .Values.evidently.enabled .Values.evidently.persistence.enabled }}
+          volumeMounts:
+            - name: evidently-workspace
+              mountPath: {{ .Values.evidently.workspace }}
+          {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
@@ -39,6 +50,12 @@ spec:
               port: http
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+      {{- if and .Values.evidently.enabled .Values.evidently.persistence.enabled }}
+      volumes:
+        - name: evidently-workspace
+          persistentVolumeClaim:
+            claimName: {{ .Values.evidently.persistence.existingClaim }}
+      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

@@ -1,0 +1,44 @@
+# Default values for evidently-ui chart.
+replicaCount: 1
+
+image:
+  repository: python
+  tag: "3.12-slim"
+  pullPolicy: IfNotPresent
+
+# Evidently UI configuration
+ui:
+  # Port for the Evidently UI (default: 8000)
+  port: 8000
+  # Host to bind to (0.0.0.0 to listen on all interfaces)
+  host: "0.0.0.0"
+  # Run with demo projects (set to false for production)
+  demoProjects: false  # Use workspace instead
+  # Workspace directory (persistent storage)
+  workspace: "/workspace"
+
+service:
+  type: ClusterIP
+  port: 8000  # Internal cluster port (use port-forward to 8001 locally to avoid conflict with backend on 8000)
+
+# Persistent volume for Evidently workspace
+# Shared with backend for automatic report generation
+persistence:
+  enabled: true  # Enable to share workspace with backend
+  storageClass: ""  # Use default storage class
+  size: 10Gi
+  accessMode: ReadWriteOnce  # GKE default storage class supports ReadWriteOnce
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 200m
+    memory: 256Mi
+
+# Environment variables
+env: []
+  # - name: EVIDENTLY_WORKSPACE
+  #   value: "/workspace"
+

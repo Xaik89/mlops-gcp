@@ -1,0 +1,4339 @@
+{
+  "metrics": [
+    {
+      "id": "389d65fb2d00b0140fed36faa82e6dc3",
+      "metric_id": "DriftedColumnsCount(drift_share=0.5,method=psi)",
+      "value": {
+        "count": 16.0,
+        "share": 0.9411764705882353
+      }
+    },
+    {
+      "id": "f443b1358a8a6c286dc9b16d21e08d64",
+      "metric_id": "ValueDrift(column=avg_confidence,method=psi)",
+      "value": 0.26241218472275757
+    },
+    {
+      "id": "53893f8590cfe21e72abc48f71e33d26",
+      "metric_id": "ValueDrift(column=max_confidence,method=psi)",
+      "value": 0.79942861553379
+    },
+    {
+      "id": "af9b0800fef506ffaf30d6b64428ec97",
+      "metric_id": "ValueDrift(column=min_confidence,method=psi)",
+      "value": 1.060503859798763
+    },
+    {
+      "id": "816a778be8d7ad6081ce4961e7996d11",
+      "metric_id": "ValueDrift(column=std_confidence,method=psi)",
+      "value": 0.9688939912770587
+    },
+    {
+      "id": "dfdd8180a8b86c87f1622653ba754ed8",
+      "metric_id": "ValueDrift(column=total_area,method=psi)",
+      "value": 0.6926997897404406
+    },
+    {
+      "id": "2d3337920787017d24b403d95b35ebcf",
+      "metric_id": "ValueDrift(column=avg_box_size,method=psi)",
+      "value": 0.6391172843504559
+    },
+    {
+      "id": "029cda029b60f0f1b7ce1d2a08450338",
+      "metric_id": "ValueDrift(column=num_detections,method=psi)",
+      "value": 0.3898798656216447
+    },
+    {
+      "id": "4c807f8b04057fa92518ea53bb8541eb",
+      "metric_id": "ValueDrift(column=class_0,method=psi)",
+      "value": 0.4784761208091182
+    },
+    {
+      "id": "7bf78a3983121cc1cbf63a88400e286a",
+      "metric_id": "ValueDrift(column=class_1,method=psi)",
+      "value": 0.38718803928295054
+    },
+    {
+      "id": "4efd39e5a3aaa29dba385e8ce705713f",
+      "metric_id": "ValueDrift(column=class_2,method=psi)",
+      "value": 0.013559553712291719
+    },
+    {
+      "id": "b1ec51c79c370a970702c66882404d47",
+      "metric_id": "ValueDrift(column=class_3,method=psi)",
+      "value": 0.5432924716553655
+    },
+    {
+      "id": "9b32a84047696841c9ed8695a2d12fba",
+      "metric_id": "ValueDrift(column=class_4,method=psi)",
+      "value": 0.14286931312066806
+    },
+    {
+      "id": "8dcfb3a1477144a74cd15bf3d56788f1",
+      "metric_id": "ValueDrift(column=class_5,method=psi)",
+      "value": 0.13305963932006168
+    },
+    {
+      "id": "9e86985e04dffc2b9d5514d81a2f98e0",
+      "metric_id": "ValueDrift(column=class_6,method=psi)",
+      "value": 0.2239319490128781
+    },
+    {
+      "id": "589358714df423c76ab0af7b3fa3825e",
+      "metric_id": "ValueDrift(column=class_7,method=psi)",
+      "value": 0.35736890344247507
+    },
+    {
+      "id": "b97dcfd7919a3b3c6aa59d8c678915ed",
+      "metric_id": "ValueDrift(column=class_8,method=psi)",
+      "value": 0.2944147582693217
+    },
+    {
+      "id": "39735fecb4b6a9fe3a29e490e6ba2053",
+      "metric_id": "ValueDrift(column=class_9,method=psi)",
+      "value": 0.5914801377333163
+    },
+    {
+      "id": "00404ffe284d7862baa4095093452630",
+      "metric_id": "RowCount()",
+      "value": 50.0
+    },
+    {
+      "id": "91e498263b6502661774b15eb39ea154",
+      "metric_id": "ColumnCount()",
+      "value": 17.0
+    },
+    {
+      "id": "31b8c78bad2b7108842265cd082d5abf",
+      "metric_id": "ColumnCount(column_type=ColumnType.Numerical)",
+      "value": 6.0
+    },
+    {
+      "id": "bb154bb9a843cad0d72fa3dc4983394d",
+      "metric_id": "ColumnCount(column_type=ColumnType.Categorical)",
+      "value": 11.0
+    },
+    {
+      "id": "012cbfb269361272d4773e1a68559396",
+      "metric_id": "ColumnCount(column_type=ColumnType.Datetime)",
+      "value": 0.0
+    },
+    {
+      "id": "3f5e595e26bc8e120aadf51967bb0355",
+      "metric_id": "ColumnCount(column_type=ColumnType.Text)",
+      "value": 0.0
+    },
+    {
+      "id": "ff1caea5e148b287bd5348d4bb40eccf",
+      "metric_id": "DuplicatedRowCount()",
+      "value": 1.0
+    },
+    {
+      "id": "02fbcbd017b30a0b075d9d5a72ce2a32",
+      "metric_id": "DuplicatedColumnsCount()",
+      "value": 0.0
+    },
+    {
+      "id": "4c2efb888b5c5f8afb50895b4b4abcec",
+      "metric_id": "AlmostDuplicatedColumnsCount()",
+      "value": 0.0
+    },
+    {
+      "id": "9e9fa5ec57528fadbf97a35ad5b66838",
+      "metric_id": "AlmostConstantColumnsCount()",
+      "value": 0.0
+    },
+    {
+      "id": "c86e32eba7f3826051b804c0df7a97fe",
+      "metric_id": "EmptyRowsCount()",
+      "value": 0.0
+    },
+    {
+      "id": "ce527bc2e35349e7f7a2e047a57f85ca",
+      "metric_id": "EmptyColumnsCount()",
+      "value": 0.0
+    },
+    {
+      "id": "5f958296980b95bddb41264800ab7a93",
+      "metric_id": "ConstantColumnsCount()",
+      "value": 0.0
+    },
+    {
+      "id": "89b8d715e93a15e3acbc483410aff2f4",
+      "metric_id": "DatasetMissingValueCount()",
+      "value": {
+        "count": 4.0,
+        "share": 0.08
+      }
+    },
+    {
+      "id": "0b8387564713de02a8658b71a316d1fe",
+      "metric_id": "MissingValueCount(column=num_detections)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "52f731090eba195a6b195b8ad9b859c6",
+      "metric_id": "UniqueValueCount(column=num_detections)",
+      "value": {
+        "counts": {
+          "0": 2.0,
+          "1": 5.0,
+          "2": 11.0,
+          "3": 14.0,
+          "4": 11.0,
+          "5": 3.0,
+          "6": 2.0,
+          "7": 1.0,
+          "8": 1.0
+        },
+        "shares": {
+          "0": 0.04,
+          "1": 0.1,
+          "2": 0.22,
+          "3": 0.28,
+          "4": 0.22,
+          "5": 0.06,
+          "6": 0.04,
+          "7": 0.02,
+          "8": 0.02
+        }
+      }
+    },
+    {
+      "id": "ab8f4328805de62bc631a7b216d690fa",
+      "metric_id": "MissingValueCount(column=class_0)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "45b36c354dda99f02ffc28cfd293908b",
+      "metric_id": "UniqueValueCount(column=class_0)",
+      "value": {
+        "counts": {
+          "0": 34.0,
+          "1": 10.0,
+          "2": 6.0,
+          "3": 0.0,
+          "6": 0.0
+        },
+        "shares": {
+          "0": 0.68,
+          "1": 0.2,
+          "2": 0.12,
+          "3": 0.0,
+          "6": 0.0
+        }
+      }
+    },
+    {
+      "id": "ea468e92a05e03d34157f67f82c44204",
+      "metric_id": "MissingValueCount(column=class_1)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "d4e60b2f73faf8d2b5621c35cbad24c1",
+      "metric_id": "UniqueValueCount(column=class_1)",
+      "value": {
+        "counts": {
+          "0": 37.0,
+          "1": 10.0,
+          "2": 3.0
+        },
+        "shares": {
+          "0": 0.74,
+          "1": 0.2,
+          "2": 0.06
+        }
+      }
+    },
+    {
+      "id": "d384c55c8811814a1ab7c505670df60f",
+      "metric_id": "MissingValueCount(column=class_2)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "55e81be68879fb1c87a3ac1d196d2e35",
+      "metric_id": "UniqueValueCount(column=class_2)",
+      "value": {
+        "counts": {
+          "0": 30.0,
+          "1": 15.0,
+          "2": 5.0
+        },
+        "shares": {
+          "0": 0.6,
+          "1": 0.3,
+          "2": 0.1
+        }
+      }
+    },
+    {
+      "id": "eff077529c022b50b5fdd38041bda58a",
+      "metric_id": "MissingValueCount(column=class_3)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "90214546b87046c4714c92a183e02a98",
+      "metric_id": "UniqueValueCount(column=class_3)",
+      "value": {
+        "counts": {
+          "0": 38.0,
+          "1": 10.0,
+          "2": 2.0
+        },
+        "shares": {
+          "0": 0.76,
+          "1": 0.2,
+          "2": 0.04
+        }
+      }
+    },
+    {
+      "id": "daeb44129ebe5fc2c8739de72351d20c",
+      "metric_id": "MissingValueCount(column=class_4)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "93ec0201c4ed55d0da28cef70e4cdad3",
+      "metric_id": "UniqueValueCount(column=class_4)",
+      "value": {
+        "counts": {
+          "0": 41.0,
+          "1": 9.0,
+          "2": 0.0
+        },
+        "shares": {
+          "0": 0.82,
+          "1": 0.18,
+          "2": 0.0
+        }
+      }
+    },
+    {
+      "id": "a1f9787f9a391260bd3578fc45eee65f",
+      "metric_id": "MissingValueCount(column=class_5)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "a25845fa377388da37189621a90ad31a",
+      "metric_id": "UniqueValueCount(column=class_5)",
+      "value": {
+        "counts": {
+          "0": 44.0,
+          "1": 6.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "shares": {
+          "0": 0.88,
+          "1": 0.12,
+          "2": 0.0,
+          "3": 0.0
+        }
+      }
+    },
+    {
+      "id": "9897cdabb8f89ebb67abf90c09716025",
+      "metric_id": "MissingValueCount(column=class_6)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "934965d04fdfdf78cd295e9de7ab7d71",
+      "metric_id": "UniqueValueCount(column=class_6)",
+      "value": {
+        "counts": {
+          "0": 36.0,
+          "1": 13.0,
+          "2": 1.0
+        },
+        "shares": {
+          "0": 0.72,
+          "1": 0.26,
+          "2": 0.02
+        }
+      }
+    },
+    {
+      "id": "11911e24e8ae6c4980a0e4843c601caf",
+      "metric_id": "MissingValueCount(column=class_7)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "5e98c5785b8f1bb4e6b16ab21bc6ad37",
+      "metric_id": "UniqueValueCount(column=class_7)",
+      "value": {
+        "counts": {
+          "0": 37.0,
+          "1": 12.0,
+          "2": 0.0,
+          "3": 1.0
+        },
+        "shares": {
+          "0": 0.74,
+          "1": 0.24,
+          "2": 0.0,
+          "3": 0.02
+        }
+      }
+    },
+    {
+      "id": "278059adac3cc65b9c0b2ce4a81246bb",
+      "metric_id": "MissingValueCount(column=class_8)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "de2ee990b699676b53f25c304d481d61",
+      "metric_id": "UniqueValueCount(column=class_8)",
+      "value": {
+        "counts": {
+          "0": 34.0,
+          "1": 15.0,
+          "2": 1.0
+        },
+        "shares": {
+          "0": 0.68,
+          "1": 0.3,
+          "2": 0.02
+        }
+      }
+    },
+    {
+      "id": "db0ee2f48aaaf1c9124c10fcf64d6486",
+      "metric_id": "MissingValueCount(column=class_9)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "9adce474786ba17e98ec6fc7f96d92fc",
+      "metric_id": "UniqueValueCount(column=class_9)",
+      "value": {
+        "counts": {
+          "0": 34.0,
+          "1": 16.0
+        },
+        "shares": {
+          "0": 0.68,
+          "1": 0.32
+        }
+      }
+    },
+    {
+      "id": "9645b93dcc54f3c0df4d44ff3dd12722",
+      "metric_id": "MissingValueCount(column=avg_confidence)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "d820166d1c593dcabbec1700810949f4",
+      "metric_id": "MinValue(column=avg_confidence)",
+      "value": 0.0
+    },
+    {
+      "id": "23b4e3aaf1cd6ba42843492a89615ea9",
+      "metric_id": "MaxValue(column=avg_confidence)",
+      "value": 0.7455504256177147
+    },
+    {
+      "id": "040bb63e2a006a96324b87cef1b1ffac",
+      "metric_id": "MeanValue(column=avg_confidence)",
+      "value": 0.5729641065938889
+    },
+    {
+      "id": "401c5592461aad6be3227d2a98b2d786",
+      "metric_id": "StdValue(column=avg_confidence)",
+      "value": 0.13979415871493686
+    },
+    {
+      "id": "41ecc67967123f3b80558d64954855ec",
+      "metric_id": "QuantileValue(column=avg_confidence,quantile=0.25)",
+      "value": 0.5426515621796559
+    },
+    {
+      "id": "d0815f38382b20fb1842aedc3e2d9b28",
+      "metric_id": "QuantileValue(column=avg_confidence,quantile=0.5)",
+      "value": 0.585973167822296
+    },
+    {
+      "id": "b21680d4973143e97ae1670d207e1255",
+      "metric_id": "QuantileValue(column=avg_confidence,quantile=0.75)",
+      "value": 0.6423363672838036
+    },
+    {
+      "id": "4175fcb7147edea4f61f79ac55f7d4a0",
+      "metric_id": "MissingValueCount(column=max_confidence)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "42401de95a3424755308e5c598f22366",
+      "metric_id": "MinValue(column=max_confidence)",
+      "value": 0.0
+    },
+    {
+      "id": "255cb7fddeda123aaab0b98de6afa4b0",
+      "metric_id": "MaxValue(column=max_confidence)",
+      "value": 0.7476832462387938
+    },
+    {
+      "id": "3e4acbdb21e240960a9bb2abbff3f5b5",
+      "metric_id": "MeanValue(column=max_confidence)",
+      "value": 0.6566854870898388
+    },
+    {
+      "id": "6e2dc1ff3c30513b3c005bef0e19f338",
+      "metric_id": "StdValue(column=max_confidence)",
+      "value": 0.15430104005249123
+    },
+    {
+      "id": "62e5b85ffbea1ae47e8011e48c9a708a",
+      "metric_id": "QuantileValue(column=max_confidence,quantile=0.25)",
+      "value": 0.6456184653320101
+    },
+    {
+      "id": "1f497195441cddfd03c4721c7c6d5171",
+      "metric_id": "QuantileValue(column=max_confidence,quantile=0.5)",
+      "value": 0.7137573283656702
+    },
+    {
+      "id": "84a47f3a651a6b17a6e9402971bc40fa",
+      "metric_id": "QuantileValue(column=max_confidence,quantile=0.75)",
+      "value": 0.7334444206824784
+    },
+    {
+      "id": "f7926bb072df33d3b31634bd19b55c07",
+      "metric_id": "MissingValueCount(column=min_confidence)",
+      "value": {
+        "count": 2.0,
+        "share": 0.04
+      }
+    },
+    {
+      "id": "98e1abd7ac8bb9561e84de063b0d71ad",
+      "metric_id": "MinValue(column=min_confidence)",
+      "value": 0.3054246480414279
+    },
+    {
+      "id": "db6420410c384870eb9fe5f94b7540b4",
+      "metric_id": "MaxValue(column=min_confidence)",
+      "value": 0.7455504256177147
+    },
+    {
+      "id": "3c314da172c8a6da30ed915f670d2eb1",
+      "metric_id": "MeanValue(column=min_confidence)",
+      "value": 0.4999184326764942
+    },
+    {
+      "id": "18af65218644c19dd02f710871105ca3",
+      "metric_id": "StdValue(column=min_confidence)",
+      "value": 0.12311484160565184
+    },
+    {
+      "id": "7b11e2eaeeb44b1738cec1cc1005f8e2",
+      "metric_id": "QuantileValue(column=min_confidence,quantile=0.25)",
+      "value": 0.4017255710185633
+    },
+    {
+      "id": "54e20538dd8ddea8e6b299636dc7f089",
+      "metric_id": "QuantileValue(column=min_confidence,quantile=0.5)",
+      "value": 0.4889206352523058
+    },
+    {
+      "id": "cf4be68876613243253e791415640118",
+      "metric_id": "QuantileValue(column=min_confidence,quantile=0.75)",
+      "value": 0.5887989576950955
+    },
+    {
+      "id": "f5683455c516237a747a4cc3d0e37036",
+      "metric_id": "MissingValueCount(column=std_confidence)",
+      "value": {
+        "count": 2.0,
+        "share": 0.04
+      }
+    },
+    {
+      "id": "da9acbb92ed057cb93064d7791aa6b4e",
+      "metric_id": "MinValue(column=std_confidence)",
+      "value": 0.0
+    },
+    {
+      "id": "cd0d6b594e15ef25cb79396f1c3ebd9f",
+      "metric_id": "MaxValue(column=std_confidence)",
+      "value": 0.18419042048424988
+    },
+    {
+      "id": "7a35af8c1ba52cd11742b7cb3bf63c38",
+      "metric_id": "MeanValue(column=std_confidence)",
+      "value": 0.0766023050451846
+    },
+    {
+      "id": "334281cb79ab6b0cdb5b85d071d6d5c9",
+      "metric_id": "StdValue(column=std_confidence)",
+      "value": 0.0532101380205042
+    },
+    {
+      "id": "acb59156dbb86a33c30314c6237cb144",
+      "metric_id": "QuantileValue(column=std_confidence,quantile=0.25)",
+      "value": 0.040489505648151305
+    },
+    {
+      "id": "ded2f3aee3522a9c2e2070dfe9b22a86",
+      "metric_id": "QuantileValue(column=std_confidence,quantile=0.5)",
+      "value": 0.07076098026819118
+    },
+    {
+      "id": "aa2d23592770c575f0809db402486d84",
+      "metric_id": "QuantileValue(column=std_confidence,quantile=0.75)",
+      "value": 0.11179422505696902
+    },
+    {
+      "id": "5f0bb32d233cafcaffeccff4187256cf",
+      "metric_id": "MissingValueCount(column=total_area)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "be42482a8a04ab0f0bcfd05fc5ed3ed8",
+      "metric_id": "MinValue(column=total_area)",
+      "value": 0.0
+    },
+    {
+      "id": "f4ac3e64a6d77068ca47a220d75184b9",
+      "metric_id": "MaxValue(column=total_area)",
+      "value": 1.1877220455365611
+    },
+    {
+      "id": "e7a1120dc38208acad8754c292303847",
+      "metric_id": "MeanValue(column=total_area)",
+      "value": 0.46799397488991185
+    },
+    {
+      "id": "3e5f6ab2fd594d94c8b98b968eaab426",
+      "metric_id": "StdValue(column=total_area)",
+      "value": 0.2614660557785853
+    },
+    {
+      "id": "1fd74de2c9330826b96afcb37150dad3",
+      "metric_id": "QuantileValue(column=total_area,quantile=0.25)",
+      "value": 0.29294697166130895
+    },
+    {
+      "id": "9da136c1d882abe85b1ec6c057860b67",
+      "metric_id": "QuantileValue(column=total_area,quantile=0.5)",
+      "value": 0.4651669412987808
+    },
+    {
+      "id": "92ec25e4db0aa4b242c69488e8da6789",
+      "metric_id": "QuantileValue(column=total_area,quantile=0.75)",
+      "value": 0.6640099258072479
+    },
+    {
+      "id": "85d7d17239d57b0ed90f038b532e020e",
+      "metric_id": "MissingValueCount(column=avg_box_size)",
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "4f8cf5fc121a185804ac5f552aa46637",
+      "metric_id": "MinValue(column=avg_box_size)",
+      "value": 0.0
+    },
+    {
+      "id": "7ef7af652b24ce7b22f76e452da76b19",
+      "metric_id": "MaxValue(column=avg_box_size)",
+      "value": 0.26736353992891587
+    },
+    {
+      "id": "3d88215db903a31bccdc1877e992c7a7",
+      "metric_id": "MeanValue(column=avg_box_size)",
+      "value": 0.14817808532421606
+    },
+    {
+      "id": "368c8b9346a2222fad1aba7ea6920e8f",
+      "metric_id": "StdValue(column=avg_box_size)",
+      "value": 0.0601938360856905
+    },
+    {
+      "id": "08f3038d128f35c7f7962af2d8ad0db4",
+      "metric_id": "QuantileValue(column=avg_box_size,quantile=0.25)",
+      "value": 0.1293060417212473
+    },
+    {
+      "id": "9e31c9f7391c188302a856c35c467e73",
+      "metric_id": "QuantileValue(column=avg_box_size,quantile=0.5)",
+      "value": 0.15533956063431809
+    },
+    {
+      "id": "7bbd850c442cbb0d3abed9562d17763b",
+      "metric_id": "QuantileValue(column=avg_box_size,quantile=0.75)",
+      "value": 0.18488788525837188
+    }
+  ],
+  "tests": [
+    {
+      "id": "lt",
+      "name": "Share of Drifted Columns: Less 0.500",
+      "description": "Share of Drifted Columns: Actual value 0.941 >= 0.500",
+      "metric_config": {
+        "metric_id": "389d65fb2d00b0140fed36faa82e6dc3",
+        "params": {
+          "type": "evidently:metric_v2:DriftedColumnsCount",
+          "tests": null,
+          "share_tests": null,
+          "columns": null,
+          "embeddings": null,
+          "embeddings_drift_method": null,
+          "drift_share": 0.5,
+          "method": "psi",
+          "cat_method": null,
+          "num_method": null,
+          "text_method": null,
+          "per_column_method": null,
+          "threshold": null,
+          "cat_threshold": null,
+          "num_threshold": null,
+          "text_threshold": null,
+          "per_column_threshold": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:LessThanMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "threshold": 0.5
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:LessThanMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "threshold": 0.5
+        },
+        "metric_fingerprint": "389d65fb2d00b0140fed36faa82e6dc3",
+        "is_count": false
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column avg_confidence",
+      "description": "Drift score is 0.26. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "f443b1358a8a6c286dc9b16d21e08d64",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "avg_confidence",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "f443b1358a8a6c286dc9b16d21e08d64"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column max_confidence",
+      "description": "Drift score is 0.80. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "53893f8590cfe21e72abc48f71e33d26",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "max_confidence",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "53893f8590cfe21e72abc48f71e33d26"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column min_confidence",
+      "description": "Drift score is 1.06. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "af9b0800fef506ffaf30d6b64428ec97",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "min_confidence",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "af9b0800fef506ffaf30d6b64428ec97"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column std_confidence",
+      "description": "Drift score is 0.97. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "816a778be8d7ad6081ce4961e7996d11",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "std_confidence",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "816a778be8d7ad6081ce4961e7996d11"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column total_area",
+      "description": "Drift score is 0.69. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "dfdd8180a8b86c87f1622653ba754ed8",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "total_area",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "dfdd8180a8b86c87f1622653ba754ed8"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column avg_box_size",
+      "description": "Drift score is 0.64. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "2d3337920787017d24b403d95b35ebcf",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "avg_box_size",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "2d3337920787017d24b403d95b35ebcf"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column num_detections",
+      "description": "Drift score is 0.39. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "029cda029b60f0f1b7ce1d2a08450338",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "num_detections",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "029cda029b60f0f1b7ce1d2a08450338"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_0",
+      "description": "Drift score is 0.48. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "4c807f8b04057fa92518ea53bb8541eb",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_0",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "4c807f8b04057fa92518ea53bb8541eb"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_1",
+      "description": "Drift score is 0.39. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "7bf78a3983121cc1cbf63a88400e286a",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_1",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "7bf78a3983121cc1cbf63a88400e286a"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_2",
+      "description": "Drift score is 0.01. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "4efd39e5a3aaa29dba385e8ce705713f",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_2",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "4efd39e5a3aaa29dba385e8ce705713f"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_3",
+      "description": "Drift score is 0.54. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "b1ec51c79c370a970702c66882404d47",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_3",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "b1ec51c79c370a970702c66882404d47"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_4",
+      "description": "Drift score is 0.14. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "9b32a84047696841c9ed8695a2d12fba",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_4",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "9b32a84047696841c9ed8695a2d12fba"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_5",
+      "description": "Drift score is 0.13. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "8dcfb3a1477144a74cd15bf3d56788f1",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_5",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "8dcfb3a1477144a74cd15bf3d56788f1"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_6",
+      "description": "Drift score is 0.22. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "9e86985e04dffc2b9d5514d81a2f98e0",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_6",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "9e86985e04dffc2b9d5514d81a2f98e0"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_7",
+      "description": "Drift score is 0.36. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "589358714df423c76ab0af7b3fa3825e",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_7",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "589358714df423c76ab0af7b3fa3825e"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_8",
+      "description": "Drift score is 0.29. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "b97dcfd7919a3b3c6aa59d8c678915ed",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_8",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "b97dcfd7919a3b3c6aa59d8c678915ed"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Value Drift for column class_9",
+      "description": "Drift score is 0.59. The drift detection method is PSI. The drift threshold is 0.10.",
+      "metric_config": {
+        "metric_id": "39735fecb4b6a9fe3a29e490e6ba2053",
+        "params": {
+          "type": "evidently:metric_v2:ValueDrift",
+          "tests": null,
+          "column": "class_9",
+          "method": "psi",
+          "threshold": null
+        }
+      },
+      "test_config": {},
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:ValueDriftBoundTest",
+        "test": {
+          "type": "evidently:test_v2:ValueDriftTest",
+          "is_critical": true,
+          "alias": null
+        },
+        "metric_fingerprint": "39735fecb4b6a9fe3a29e490e6ba2053"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Row count in dataset: Equal 100.000 \u00b1 10.000",
+      "description": "Row count in dataset: Actual value 50.000 , but expected 100.000 \u00b1 10.000",
+      "metric_config": {
+        "metric_id": "00404ffe284d7862baa4095093452630",
+        "params": {
+          "type": "evidently:metric_v2:RowCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "00404ffe284d7862baa4095093452630"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column count in dataset: Equal 17.000 \u00b1 0.000",
+      "description": "Column count in dataset: Actual value 17.000  expected 17.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "91e498263b6502661774b15eb39ea154",
+        "params": {
+          "type": "evidently:metric_v2:ColumnCount",
+          "tests": null,
+          "column_type": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": null,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": null,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "91e498263b6502661774b15eb39ea154"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Duplicated row count in dataset: Equal 6.000 \u00b1 0.600",
+      "description": "Duplicated row count in dataset: Actual value 1.000 , but expected 6.000 \u00b1 0.600",
+      "metric_config": {
+        "metric_id": "ff1caea5e148b287bd5348d4bb40eccf",
+        "params": {
+          "type": "evidently:metric_v2:DuplicatedRowCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ff1caea5e148b287bd5348d4bb40eccf"
+      }
+    },
+    {
+      "id": "le",
+      "name": "Duplicated column count in dataset: Less or Equal 0.000 \u00b1 0.000Reference 0.000 \u00b1 0.000 \u00b1 0.000",
+      "description": "Duplicated column count in dataset: Actual value 0.000 >= 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "02fbcbd017b30a0b075d9d5a72ce2a32",
+        "params": {
+          "type": "evidently:metric_v2:DuplicatedColumnsCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:LessOrEqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "threshold": {
+          "relative": null,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:LessOrEqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "threshold": {
+            "relative": null,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "02fbcbd017b30a0b075d9d5a72ce2a32"
+      }
+    },
+    {
+      "id": "le",
+      "name": "Almost constant column count in dataset (eps=0.95): Less or Equal 2.000 \u00b1 0.000Reference 2.000 \u00b1 0.000 \u00b1 0.000",
+      "description": "Almost constant column count in dataset (eps=0.95): Actual value 0.000 < 2.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "9e9fa5ec57528fadbf97a35ad5b66838",
+        "params": {
+          "type": "evidently:metric_v2:AlmostConstantColumnsCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:LessOrEqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "threshold": {
+          "relative": null,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:LessOrEqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "threshold": {
+            "relative": null,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9e9fa5ec57528fadbf97a35ad5b66838"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Count of empty rows in dataset: Equal 0.000 \u00b1 0.000",
+      "description": "Count of empty rows in dataset: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "c86e32eba7f3826051b804c0df7a97fe",
+        "params": {
+          "type": "evidently:metric_v2:EmptyRowsCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "c86e32eba7f3826051b804c0df7a97fe"
+      }
+    },
+    {
+      "id": "le",
+      "name": "Count of empty columns in dataset: Less or Equal 0.000 \u00b1 0.000Reference 0.000 \u00b1 0.000 \u00b1 0.000",
+      "description": "Count of empty columns in dataset: Actual value 0.000 >= 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "ce527bc2e35349e7f7a2e047a57f85ca",
+        "params": {
+          "type": "evidently:metric_v2:EmptyColumnsCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:LessOrEqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "threshold": {
+          "relative": null,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:LessOrEqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "threshold": {
+            "relative": null,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ce527bc2e35349e7f7a2e047a57f85ca"
+      }
+    },
+    {
+      "id": "le",
+      "name": "Count of constant columns in dataset: Less or Equal 0.000 \u00b1 0.000Reference 0.000 \u00b1 0.000 \u00b1 0.000",
+      "description": "Count of constant columns in dataset: Actual value 0.000 >= 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "5f958296980b95bddb41264800ab7a93",
+        "params": {
+          "type": "evidently:metric_v2:ConstantColumnsCount",
+          "tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:LessOrEqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "threshold": {
+          "relative": null,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:LessOrEqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "threshold": {
+            "relative": null,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "5f958296980b95bddb41264800ab7a93"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Count and share of missing values in dataset: Equal 0.000 \u00b1 0.000",
+      "description": "Count and share of missing values in dataset: Actual value 4.000 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "89b8d715e93a15e3acbc483410aff2f4",
+        "params": {
+          "type": "evidently:metric_v2:DatasetMissingValueCount",
+          "tests": null,
+          "share_tests": null
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "89b8d715e93a15e3acbc483410aff2f4",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'num_detections' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'num_detections' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "0b8387564713de02a8658b71a316d1fe",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "num_detections"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "0b8387564713de02a8658b71a316d1fe",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'num_detections' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'num_detections' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "0b8387564713de02a8658b71a316d1fe",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "num_detections"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "0b8387564713de02a8658b71a316d1fe",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_0' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_0' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "ab8f4328805de62bc631a7b216d690fa",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_0"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ab8f4328805de62bc631a7b216d690fa",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_0' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_0' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "ab8f4328805de62bc631a7b216d690fa",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_0"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ab8f4328805de62bc631a7b216d690fa",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_1' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_1' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "ea468e92a05e03d34157f67f82c44204",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_1"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ea468e92a05e03d34157f67f82c44204",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_1' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_1' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "ea468e92a05e03d34157f67f82c44204",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_1"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ea468e92a05e03d34157f67f82c44204",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_2' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_2' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "d384c55c8811814a1ab7c505670df60f",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_2"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "d384c55c8811814a1ab7c505670df60f",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_2' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_2' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "d384c55c8811814a1ab7c505670df60f",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_2"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "d384c55c8811814a1ab7c505670df60f",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_3' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_3' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "eff077529c022b50b5fdd38041bda58a",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_3"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "eff077529c022b50b5fdd38041bda58a",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_3' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_3' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "eff077529c022b50b5fdd38041bda58a",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_3"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "eff077529c022b50b5fdd38041bda58a",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_4' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_4' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "daeb44129ebe5fc2c8739de72351d20c",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_4"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "daeb44129ebe5fc2c8739de72351d20c",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_4' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_4' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "daeb44129ebe5fc2c8739de72351d20c",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_4"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "daeb44129ebe5fc2c8739de72351d20c",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_5' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_5' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "a1f9787f9a391260bd3578fc45eee65f",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_5"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "a1f9787f9a391260bd3578fc45eee65f",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_5' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_5' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "a1f9787f9a391260bd3578fc45eee65f",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_5"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "a1f9787f9a391260bd3578fc45eee65f",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_6' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_6' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "9897cdabb8f89ebb67abf90c09716025",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_6"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9897cdabb8f89ebb67abf90c09716025",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_6' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_6' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "9897cdabb8f89ebb67abf90c09716025",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_6"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9897cdabb8f89ebb67abf90c09716025",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_7' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_7' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "11911e24e8ae6c4980a0e4843c601caf",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_7"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "11911e24e8ae6c4980a0e4843c601caf",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_7' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_7' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "11911e24e8ae6c4980a0e4843c601caf",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_7"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "11911e24e8ae6c4980a0e4843c601caf",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_8' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_8' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "278059adac3cc65b9c0b2ce4a81246bb",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_8"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "278059adac3cc65b9c0b2ce4a81246bb",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_8' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_8' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "278059adac3cc65b9c0b2ce4a81246bb",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_8"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "278059adac3cc65b9c0b2ce4a81246bb",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_9' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_9' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "db0ee2f48aaaf1c9124c10fcf64d6486",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_9"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "db0ee2f48aaaf1c9124c10fcf64d6486",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'class_9' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'class_9' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "db0ee2f48aaaf1c9124c10fcf64d6486",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "class_9"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "db0ee2f48aaaf1c9124c10fcf64d6486",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'avg_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'avg_confidence' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "9645b93dcc54f3c0df4d44ff3dd12722",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "avg_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9645b93dcc54f3c0df4d44ff3dd12722",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'avg_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'avg_confidence' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "9645b93dcc54f3c0df4d44ff3dd12722",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "avg_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9645b93dcc54f3c0df4d44ff3dd12722",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Minimal value of 'avg_confidence': Equal 0.000 \u00b1 0.000",
+      "description": "Minimal value of 'avg_confidence': Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "d820166d1c593dcabbec1700810949f4",
+        "params": {
+          "type": "evidently:metric_v2:MinValue",
+          "tests": null,
+          "column": "avg_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "d820166d1c593dcabbec1700810949f4"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Maximum value of 'avg_confidence': Equal 0.698 \u00b1 0.070",
+      "description": "Maximum value of 'avg_confidence': Actual value 0.746  expected 0.698 \u00b1 0.070",
+      "metric_config": {
+        "metric_id": "23b4e3aaf1cd6ba42843492a89615ea9",
+        "params": {
+          "type": "evidently:metric_v2:MaxValue",
+          "tests": null,
+          "column": "avg_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "23b4e3aaf1cd6ba42843492a89615ea9"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Mean value of 'avg_confidence': Equal 0.533 \u00b1 0.053",
+      "description": "Mean value of 'avg_confidence': Actual value 0.573  expected 0.533 \u00b1 0.053",
+      "metric_config": {
+        "metric_id": "040bb63e2a006a96324b87cef1b1ffac",
+        "params": {
+          "type": "evidently:metric_v2:MeanValue",
+          "tests": null,
+          "column": "avg_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "040bb63e2a006a96324b87cef1b1ffac"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Std value of 'avg_confidence': Equal 0.158 \u00b1 0.016",
+      "description": "Std value of 'avg_confidence': Actual value 0.140 , but expected 0.158 \u00b1 0.016",
+      "metric_config": {
+        "metric_id": "401c5592461aad6be3227d2a98b2d786",
+        "params": {
+          "type": "evidently:metric_v2:StdValue",
+          "tests": null,
+          "column": "avg_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "401c5592461aad6be3227d2a98b2d786"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.25 of 'avg_confidence': Equal 0.525 \u00b1 0.052",
+      "description": "Quantile 0.25 of 'avg_confidence': Actual value 0.543  expected 0.525 \u00b1 0.052",
+      "metric_config": {
+        "metric_id": "41ecc67967123f3b80558d64954855ec",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "avg_confidence",
+          "quantile": 0.25
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "41ecc67967123f3b80558d64954855ec"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.5 of 'avg_confidence': Equal 0.571 \u00b1 0.057",
+      "description": "Quantile 0.5 of 'avg_confidence': Actual value 0.586  expected 0.571 \u00b1 0.057",
+      "metric_config": {
+        "metric_id": "d0815f38382b20fb1842aedc3e2d9b28",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "avg_confidence",
+          "quantile": 0.5
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "d0815f38382b20fb1842aedc3e2d9b28"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.75 of 'avg_confidence': Equal 0.610 \u00b1 0.061",
+      "description": "Quantile 0.75 of 'avg_confidence': Actual value 0.642  expected 0.610 \u00b1 0.061",
+      "metric_config": {
+        "metric_id": "b21680d4973143e97ae1670d207e1255",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "avg_confidence",
+          "quantile": 0.75
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "b21680d4973143e97ae1670d207e1255"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'max_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'max_confidence' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "4175fcb7147edea4f61f79ac55f7d4a0",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "max_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "4175fcb7147edea4f61f79ac55f7d4a0",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'max_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'max_confidence' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "4175fcb7147edea4f61f79ac55f7d4a0",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "max_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "4175fcb7147edea4f61f79ac55f7d4a0",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Minimal value of 'max_confidence': Equal 0.000 \u00b1 0.000",
+      "description": "Minimal value of 'max_confidence': Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "42401de95a3424755308e5c598f22366",
+        "params": {
+          "type": "evidently:metric_v2:MinValue",
+          "tests": null,
+          "column": "max_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "42401de95a3424755308e5c598f22366"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Maximum value of 'max_confidence': Equal 0.698 \u00b1 0.070",
+      "description": "Maximum value of 'max_confidence': Actual value 0.748  expected 0.698 \u00b1 0.070",
+      "metric_config": {
+        "metric_id": "255cb7fddeda123aaab0b98de6afa4b0",
+        "params": {
+          "type": "evidently:metric_v2:MaxValue",
+          "tests": null,
+          "column": "max_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "255cb7fddeda123aaab0b98de6afa4b0"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Mean value of 'max_confidence': Equal 0.579 \u00b1 0.058",
+      "description": "Mean value of 'max_confidence': Actual value 0.657 , but expected 0.579 \u00b1 0.058",
+      "metric_config": {
+        "metric_id": "3e4acbdb21e240960a9bb2abbff3f5b5",
+        "params": {
+          "type": "evidently:metric_v2:MeanValue",
+          "tests": null,
+          "column": "max_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "3e4acbdb21e240960a9bb2abbff3f5b5"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Std value of 'max_confidence': Equal 0.171 \u00b1 0.017",
+      "description": "Std value of 'max_confidence': Actual value 0.154 , but expected 0.171 \u00b1 0.017",
+      "metric_config": {
+        "metric_id": "6e2dc1ff3c30513b3c005bef0e19f338",
+        "params": {
+          "type": "evidently:metric_v2:StdValue",
+          "tests": null,
+          "column": "max_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "6e2dc1ff3c30513b3c005bef0e19f338"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.25 of 'max_confidence': Equal 0.577 \u00b1 0.058",
+      "description": "Quantile 0.25 of 'max_confidence': Actual value 0.646 , but expected 0.577 \u00b1 0.058",
+      "metric_config": {
+        "metric_id": "62e5b85ffbea1ae47e8011e48c9a708a",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "max_confidence",
+          "quantile": 0.25
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "62e5b85ffbea1ae47e8011e48c9a708a"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.5 of 'max_confidence': Equal 0.633 \u00b1 0.063",
+      "description": "Quantile 0.5 of 'max_confidence': Actual value 0.714 , but expected 0.633 \u00b1 0.063",
+      "metric_config": {
+        "metric_id": "1f497195441cddfd03c4721c7c6d5171",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "max_confidence",
+          "quantile": 0.5
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "1f497195441cddfd03c4721c7c6d5171"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.75 of 'max_confidence': Equal 0.671 \u00b1 0.067",
+      "description": "Quantile 0.75 of 'max_confidence': Actual value 0.733  expected 0.671 \u00b1 0.067",
+      "metric_config": {
+        "metric_id": "84a47f3a651a6b17a6e9402971bc40fa",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "max_confidence",
+          "quantile": 0.75
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "84a47f3a651a6b17a6e9402971bc40fa"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'min_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'min_confidence' missing values: Actual value 2.000 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "f7926bb072df33d3b31634bd19b55c07",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "min_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "f7926bb072df33d3b31634bd19b55c07",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'min_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'min_confidence' missing values: Actual value 0.040 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "f7926bb072df33d3b31634bd19b55c07",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "min_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "f7926bb072df33d3b31634bd19b55c07",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Minimal value of 'min_confidence': Equal 0.000 \u00b1 0.000",
+      "description": "Minimal value of 'min_confidence': Actual value 0.305 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "98e1abd7ac8bb9561e84de063b0d71ad",
+        "params": {
+          "type": "evidently:metric_v2:MinValue",
+          "tests": null,
+          "column": "min_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "98e1abd7ac8bb9561e84de063b0d71ad"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Maximum value of 'min_confidence': Equal 0.698 \u00b1 0.070",
+      "description": "Maximum value of 'min_confidence': Actual value 0.746  expected 0.698 \u00b1 0.070",
+      "metric_config": {
+        "metric_id": "db6420410c384870eb9fe5f94b7540b4",
+        "params": {
+          "type": "evidently:metric_v2:MaxValue",
+          "tests": null,
+          "column": "min_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "db6420410c384870eb9fe5f94b7540b4"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Mean value of 'min_confidence': Equal 0.484 \u00b1 0.048",
+      "description": "Mean value of 'min_confidence': Actual value 0.500  expected 0.484 \u00b1 0.048",
+      "metric_config": {
+        "metric_id": "3c314da172c8a6da30ed915f670d2eb1",
+        "params": {
+          "type": "evidently:metric_v2:MeanValue",
+          "tests": null,
+          "column": "min_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "3c314da172c8a6da30ed915f670d2eb1"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Std value of 'min_confidence': Equal 0.156 \u00b1 0.016",
+      "description": "Std value of 'min_confidence': Actual value 0.123 , but expected 0.156 \u00b1 0.016",
+      "metric_config": {
+        "metric_id": "18af65218644c19dd02f710871105ca3",
+        "params": {
+          "type": "evidently:metric_v2:StdValue",
+          "tests": null,
+          "column": "min_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "18af65218644c19dd02f710871105ca3"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.25 of 'min_confidence': Equal 0.433 \u00b1 0.043",
+      "description": "Quantile 0.25 of 'min_confidence': Actual value 0.402  expected 0.433 \u00b1 0.043",
+      "metric_config": {
+        "metric_id": "7b11e2eaeeb44b1738cec1cc1005f8e2",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "min_confidence",
+          "quantile": 0.25
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "7b11e2eaeeb44b1738cec1cc1005f8e2"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.5 of 'min_confidence': Equal 0.517 \u00b1 0.052",
+      "description": "Quantile 0.5 of 'min_confidence': Actual value 0.489  expected 0.517 \u00b1 0.052",
+      "metric_config": {
+        "metric_id": "54e20538dd8ddea8e6b299636dc7f089",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "min_confidence",
+          "quantile": 0.5
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "54e20538dd8ddea8e6b299636dc7f089"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.75 of 'min_confidence': Equal 0.583 \u00b1 0.058",
+      "description": "Quantile 0.75 of 'min_confidence': Actual value 0.589  expected 0.583 \u00b1 0.058",
+      "metric_config": {
+        "metric_id": "cf4be68876613243253e791415640118",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "min_confidence",
+          "quantile": 0.75
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "cf4be68876613243253e791415640118"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'std_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'std_confidence' missing values: Actual value 2.000 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "f5683455c516237a747a4cc3d0e37036",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "std_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "f5683455c516237a747a4cc3d0e37036",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'std_confidence' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'std_confidence' missing values: Actual value 0.040 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "f5683455c516237a747a4cc3d0e37036",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "std_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "f5683455c516237a747a4cc3d0e37036",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Minimal value of 'std_confidence': Equal 0.000 \u00b1 0.000",
+      "description": "Minimal value of 'std_confidence': Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "da9acbb92ed057cb93064d7791aa6b4e",
+        "params": {
+          "type": "evidently:metric_v2:MinValue",
+          "tests": null,
+          "column": "std_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "da9acbb92ed057cb93064d7791aa6b4e"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Maximum value of 'std_confidence': Equal 0.148 \u00b1 0.015",
+      "description": "Maximum value of 'std_confidence': Actual value 0.184 , but expected 0.148 \u00b1 0.015",
+      "metric_config": {
+        "metric_id": "cd0d6b594e15ef25cb79396f1c3ebd9f",
+        "params": {
+          "type": "evidently:metric_v2:MaxValue",
+          "tests": null,
+          "column": "std_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "cd0d6b594e15ef25cb79396f1c3ebd9f"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Mean value of 'std_confidence': Equal 0.040 \u00b1 0.004",
+      "description": "Mean value of 'std_confidence': Actual value 0.077 , but expected 0.040 \u00b1 0.004",
+      "metric_config": {
+        "metric_id": "7a35af8c1ba52cd11742b7cb3bf63c38",
+        "params": {
+          "type": "evidently:metric_v2:MeanValue",
+          "tests": null,
+          "column": "std_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "7a35af8c1ba52cd11742b7cb3bf63c38"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Std value of 'std_confidence': Equal 0.039 \u00b1 0.004",
+      "description": "Std value of 'std_confidence': Actual value 0.053 , but expected 0.039 \u00b1 0.004",
+      "metric_config": {
+        "metric_id": "334281cb79ab6b0cdb5b85d071d6d5c9",
+        "params": {
+          "type": "evidently:metric_v2:StdValue",
+          "tests": null,
+          "column": "std_confidence"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "334281cb79ab6b0cdb5b85d071d6d5c9"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.25 of 'std_confidence': Equal 0.000 \u00b1 0.000",
+      "description": "Quantile 0.25 of 'std_confidence': Actual value 0.040 , but expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "acb59156dbb86a33c30314c6237cb144",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "std_confidence",
+          "quantile": 0.25
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "acb59156dbb86a33c30314c6237cb144"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.5 of 'std_confidence': Equal 0.033 \u00b1 0.003",
+      "description": "Quantile 0.5 of 'std_confidence': Actual value 0.071 , but expected 0.033 \u00b1 0.003",
+      "metric_config": {
+        "metric_id": "ded2f3aee3522a9c2e2070dfe9b22a86",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "std_confidence",
+          "quantile": 0.5
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "ded2f3aee3522a9c2e2070dfe9b22a86"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.75 of 'std_confidence': Equal 0.069 \u00b1 0.007",
+      "description": "Quantile 0.75 of 'std_confidence': Actual value 0.112 , but expected 0.069 \u00b1 0.007",
+      "metric_config": {
+        "metric_id": "aa2d23592770c575f0809db402486d84",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "std_confidence",
+          "quantile": 0.75
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "aa2d23592770c575f0809db402486d84"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'total_area' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'total_area' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "5f0bb32d233cafcaffeccff4187256cf",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "total_area"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "5f0bb32d233cafcaffeccff4187256cf",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'total_area' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'total_area' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "5f0bb32d233cafcaffeccff4187256cf",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "total_area"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "5f0bb32d233cafcaffeccff4187256cf",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Minimal value of 'total_area': Equal 0.000 \u00b1 0.000",
+      "description": "Minimal value of 'total_area': Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "be42482a8a04ab0f0bcfd05fc5ed3ed8",
+        "params": {
+          "type": "evidently:metric_v2:MinValue",
+          "tests": null,
+          "column": "total_area"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "be42482a8a04ab0f0bcfd05fc5ed3ed8"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Maximum value of 'total_area': Equal 1.086 \u00b1 0.109",
+      "description": "Maximum value of 'total_area': Actual value 1.188  expected 1.086 \u00b1 0.109",
+      "metric_config": {
+        "metric_id": "f4ac3e64a6d77068ca47a220d75184b9",
+        "params": {
+          "type": "evidently:metric_v2:MaxValue",
+          "tests": null,
+          "column": "total_area"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "f4ac3e64a6d77068ca47a220d75184b9"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Mean value of 'total_area': Equal 0.323 \u00b1 0.032",
+      "description": "Mean value of 'total_area': Actual value 0.468 , but expected 0.323 \u00b1 0.032",
+      "metric_config": {
+        "metric_id": "e7a1120dc38208acad8754c292303847",
+        "params": {
+          "type": "evidently:metric_v2:MeanValue",
+          "tests": null,
+          "column": "total_area"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "e7a1120dc38208acad8754c292303847"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Std value of 'total_area': Equal 0.202 \u00b1 0.020",
+      "description": "Std value of 'total_area': Actual value 0.261 , but expected 0.202 \u00b1 0.020",
+      "metric_config": {
+        "metric_id": "3e5f6ab2fd594d94c8b98b968eaab426",
+        "params": {
+          "type": "evidently:metric_v2:StdValue",
+          "tests": null,
+          "column": "total_area"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "3e5f6ab2fd594d94c8b98b968eaab426"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.25 of 'total_area': Equal 0.184 \u00b1 0.018",
+      "description": "Quantile 0.25 of 'total_area': Actual value 0.293 , but expected 0.184 \u00b1 0.018",
+      "metric_config": {
+        "metric_id": "1fd74de2c9330826b96afcb37150dad3",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "total_area",
+          "quantile": 0.25
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "1fd74de2c9330826b96afcb37150dad3"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.5 of 'total_area': Equal 0.301 \u00b1 0.030",
+      "description": "Quantile 0.5 of 'total_area': Actual value 0.465 , but expected 0.301 \u00b1 0.030",
+      "metric_config": {
+        "metric_id": "9da136c1d882abe85b1ec6c057860b67",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "total_area",
+          "quantile": 0.5
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9da136c1d882abe85b1ec6c057860b67"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.75 of 'total_area': Equal 0.420 \u00b1 0.042",
+      "description": "Quantile 0.75 of 'total_area': Actual value 0.664 , but expected 0.420 \u00b1 0.042",
+      "metric_config": {
+        "metric_id": "92ec25e4db0aa4b242c69488e8da6789",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "total_area",
+          "quantile": 0.75
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "92ec25e4db0aa4b242c69488e8da6789"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'avg_box_size' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'avg_box_size' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "85d7d17239d57b0ed90f038b532e020e",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "avg_box_size"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "85d7d17239d57b0ed90f038b532e020e",
+        "is_count": true
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Column 'avg_box_size' missing values: Equal 0.000 \u00b1 0.000",
+      "description": "Column 'avg_box_size' missing values: Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "85d7d17239d57b0ed90f038b532e020e",
+        "params": {
+          "type": "evidently:metric_v2:MissingValueCount",
+          "tests": null,
+          "share_tests": null,
+          "column": "avg_box_size"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:CountBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "85d7d17239d57b0ed90f038b532e020e",
+        "is_count": false
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Minimal value of 'avg_box_size': Equal 0.000 \u00b1 0.000",
+      "description": "Minimal value of 'avg_box_size': Actual value 0.000  expected 0.000 \u00b1 0.000",
+      "metric_config": {
+        "metric_id": "4f8cf5fc121a185804ac5f552aa46637",
+        "params": {
+          "type": "evidently:metric_v2:MinValue",
+          "tests": null,
+          "column": "avg_box_size"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "4f8cf5fc121a185804ac5f552aa46637"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Maximum value of 'avg_box_size': Equal 0.247 \u00b1 0.025",
+      "description": "Maximum value of 'avg_box_size': Actual value 0.267  expected 0.247 \u00b1 0.025",
+      "metric_config": {
+        "metric_id": "7ef7af652b24ce7b22f76e452da76b19",
+        "params": {
+          "type": "evidently:metric_v2:MaxValue",
+          "tests": null,
+          "column": "avg_box_size"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "7ef7af652b24ce7b22f76e452da76b19"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Mean value of 'avg_box_size': Equal 0.130 \u00b1 0.013",
+      "description": "Mean value of 'avg_box_size': Actual value 0.148 , but expected 0.130 \u00b1 0.013",
+      "metric_config": {
+        "metric_id": "3d88215db903a31bccdc1877e992c7a7",
+        "params": {
+          "type": "evidently:metric_v2:MeanValue",
+          "tests": null,
+          "column": "avg_box_size"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "3d88215db903a31bccdc1877e992c7a7"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Std value of 'avg_box_size': Equal 0.055 \u00b1 0.006",
+      "description": "Std value of 'avg_box_size': Actual value 0.060  expected 0.055 \u00b1 0.006",
+      "metric_config": {
+        "metric_id": "368c8b9346a2222fad1aba7ea6920e8f",
+        "params": {
+          "type": "evidently:metric_v2:StdValue",
+          "tests": null,
+          "column": "avg_box_size"
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "SUCCESS",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "368c8b9346a2222fad1aba7ea6920e8f"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.25 of 'avg_box_size': Equal 0.098 \u00b1 0.010",
+      "description": "Quantile 0.25 of 'avg_box_size': Actual value 0.129 , but expected 0.098 \u00b1 0.010",
+      "metric_config": {
+        "metric_id": "08f3038d128f35c7f7962af2d8ad0db4",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "avg_box_size",
+          "quantile": 0.25
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "08f3038d128f35c7f7962af2d8ad0db4"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.5 of 'avg_box_size': Equal 0.135 \u00b1 0.013",
+      "description": "Quantile 0.5 of 'avg_box_size': Actual value 0.155 , but expected 0.135 \u00b1 0.013",
+      "metric_config": {
+        "metric_id": "9e31c9f7391c188302a856c35c467e73",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "avg_box_size",
+          "quantile": 0.5
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "9e31c9f7391c188302a856c35c467e73"
+      }
+    },
+    {
+      "id": "eq",
+      "name": "Quantile 0.75 of 'avg_box_size': Equal 0.165 \u00b1 0.016",
+      "description": "Quantile 0.75 of 'avg_box_size': Actual value 0.185 , but expected 0.165 \u00b1 0.016",
+      "metric_config": {
+        "metric_id": "7bbd850c442cbb0d3abed9562d17763b",
+        "params": {
+          "type": "evidently:metric_v2:QuantileValue",
+          "tests": null,
+          "column": "avg_box_size",
+          "quantile": 0.75
+        }
+      },
+      "test_config": {
+        "type": "evidently:test_v2:EqualMetricTest",
+        "is_critical": true,
+        "alias": null,
+        "expected": {
+          "relative": 0.1,
+          "absolute": null
+        }
+      },
+      "status": "FAIL",
+      "bound_test": {
+        "type": "evidently:bound_test:SingleValueBoundTest",
+        "test": {
+          "type": "evidently:test_v2:EqualMetricTest",
+          "is_critical": true,
+          "alias": null,
+          "expected": {
+            "relative": 0.1,
+            "absolute": null
+          }
+        },
+        "metric_fingerprint": "7bbd850c442cbb0d3abed9562d17763b"
+      }
+    }
+  ]
+}

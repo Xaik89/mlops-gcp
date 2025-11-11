@@ -7,6 +7,7 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from starlette.responses import Response
+from .evidently_collector import add_prediction
 
 TRITON_URL = os.environ.get("TRITON_URL", "localhost:8000")
 MODEL_NAME = "yolov8n"
@@ -119,6 +120,33 @@ async def metrics():
     """Prometheus metrics endpoint."""
     return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
+@app.get("/evidently/stats")
+async def evidently_stats():
+    """Get Evidently collection statistics."""
+    from .evidently_collector import get_current_stats
+    return JSONResponse(content=get_current_stats())
+
+@app.post("/evidently/reference")
+async def set_reference():
+    """Set reference data for drift detection from collected predictions."""
+    from .evidently_collector import set_reference_data, _prediction_buffer, _buffer_lock
+    import pandas as pd
+    
+    with _buffer_lock:
+        if len(_prediction_buffer) < 10:
+            return JSONResponse(
+                status_code=400,
+                content={"error": f"Need at least 10 samples, got {len(_prediction_buffer)}"}
+            )
+        
+        reference_df = pd.DataFrame(list(_prediction_buffer))
+        set_reference_data(reference_df)
+        
+        return JSONResponse(content={
+            "message": "Reference data set successfully",
+            "samples": len(reference_df)
+        })
+
 @app.post("/invocations")
 async def invocations(file: UploadFile = File(...)):
     """Prediction endpoint."""
@@ -149,6 +177,13 @@ async def invocations(file: UploadFile = File(...)):
 
     # Postprocess
     response = postprocess(results, original_shape, scale, pads)
+    
+    # Send prediction data to Evidently collector
+    try:
+        add_prediction(response)
+    except Exception as e:
+        # Don't fail the request if Evidently collection fails
+        print(f"Warning: Failed to collect Evidently data: {e}")
     
     # Record metrics
     total_duration = time.time() - start_time

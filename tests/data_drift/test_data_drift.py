@@ -1,6 +1,6 @@
 import pandas as pd
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset
+from evidently import Report
+from evidently.presets import DataDriftPreset
 
 def test_data_drift():
     """
@@ -27,23 +27,38 @@ def test_data_drift():
     }
     current_df = pd.DataFrame(current_data)
 
-    # Generate the data drift report
-    data_drift_report = Report(metrics=[
-        DataDriftPreset(),
-    ])
-    data_drift_report.run(reference_data=reference_df, current_data=current_df)
+    # Generate the data drift report using the new API format
+    # Using PSI method for drift detection (Population Stability Index)
+    report = Report([
+        DataDriftPreset(method="psi")
+    ],
+    include_tests="True")
+    
+    # Run the report with positional arguments: current_data first, then reference_data
+    # Note: The API expects current_data first, then reference_data
+    my_eval = report.run(current_df, reference_df)
 
     # Save the report to an HTML file for inspection
     report_path = "data_drift_report.html"
-    data_drift_report.save_html(report_path)
+    my_eval.save_html(report_path)
     print(f"Data drift report saved to {report_path}")
 
     # In a real CI/CD pipeline, you would check the report's JSON output
     # for drift detection status.
-    report_dict = data_drift_report.as_dict()
+    report_dict = my_eval.dict()
     
-    # Example assertion: check if drift is detected in the dataset
-    assert report_dict['metrics'][0]['result']['dataset_drift'] is True, "Data drift was not detected, but it should have been."
+    # Check for drift detection by finding the DriftedColumnsCount metric
+    # This metric indicates how many columns have drifted
+    dataset_drift_detected = False
+    if 'metrics' in report_dict:
+        for metric in report_dict['metrics']:
+            if 'DriftedColumnsCount' in metric.get('metric_id', ''):
+                drifted_count = metric.get('value', {}).get('count', 0)
+                dataset_drift_detected = drifted_count > 0
+                print(f"Found {drifted_count} drifted column(s)")
+                break
+    
+    assert dataset_drift_detected, "Data drift was not detected, but it should have been."
 
     print("Data drift test completed successfully.")
 

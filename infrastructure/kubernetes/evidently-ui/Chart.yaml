@@ -1,0 +1,7 @@
+apiVersion: v2
+name: evidently-ui
+description: A Helm chart for Evidently AI UI
+type: application
+version: 0.1.0
+appVersion: "0.7.15"
+
