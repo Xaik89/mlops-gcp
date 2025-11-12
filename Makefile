@@ -91,7 +91,7 @@ port-forward-all: check-dashboards ## Port-forward all dashboards (runs in backg
 	@echo "  🔄 Airflow:     http://localhost:8081  (admin / admin)"
 	@echo "  📈 Evidently:   http://localhost:8001"
 	@echo "  🔍 Prometheus:  http://localhost:9090"
-	@echo "  🖼️  Backend:     http://localhost:8080  (YOLOv8 API)"
+	@echo "  🖼️  Backend:    http://localhost:8080  (YOLOv8 API)"
 	@echo "  🌸 ML Service:  http://localhost:8082  (Iris API)"
 	@echo ""
 	@echo "To stop all port-forwards: make stop-port-forward"

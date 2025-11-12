@@ -26,6 +26,8 @@ data:
 {{ .Files.Get "dags/data_ingestion_dag.py" | indent 4 }}
   retraining_dag.py: |
 {{ .Files.Get "dags/retraining_dag.py" | indent 4 }}
+  iris_training_dag_k8s.py: |
+{{ .Files.Get "dags/iris_training_dag_k8s.py" | indent 4 }}
   kafka_callback.py: |
 {{ .Files.Get "dags/kafka_callback.py" | indent 4 }}
 {{- end }}
