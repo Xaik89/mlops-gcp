@@ -9,7 +9,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
 from starlette.responses import Response
 
 from .model_loader import ModelLoader
@@ -28,6 +28,8 @@ REQUEST_COUNT = Counter('ml_service_requests_total', 'Total requests', ['method'
 REQUEST_DURATION = Histogram('ml_service_request_duration_seconds', 'Request duration', ['method', 'endpoint'])
 PREDICTION_DURATION = Histogram('ml_service_prediction_duration_seconds', 'Prediction duration')
 PREDICTION_COUNT = Counter('ml_service_predictions_total', 'Total predictions', ['predicted_class'])
+DRIFT_SCORE = Gauge('ml_service_drift_score', 'Current data drift score')
+CONCEPT_DRIFT = Gauge('ml_service_concept_drift', 'Concept drift detected (0=no, 1=yes)')
 
 # Initialize model loader
 model_loader = ModelLoader(
@@ -253,6 +255,12 @@ async def drift_stats():
     """Get drift detection statistics."""
     try:
         stats = get_drift_stats()
+        
+        # Update Prometheus metrics
+        if stats.get("status") == "success":
+            DRIFT_SCORE.set(stats.get("data_drift_score", 0.0))
+            CONCEPT_DRIFT.set(1.0 if stats.get("concept_drift", False) else 0.0)
+        
         return JSONResponse(content=stats)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to get drift stats: {str(e)}")

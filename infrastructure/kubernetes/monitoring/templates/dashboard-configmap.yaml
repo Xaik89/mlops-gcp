@@ -1,10 +1,21 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Release.Name }}-mlops-dashboard
+  name: {{ .Release.Name }}-mlops-vision-dashboard
   namespace: {{ .Release.Namespace }}
   labels:
     grafana_dashboard: "1"
 data:
   mlops-dashboard.json: |
 {{ .Files.Get "mlops-dashboard.json" | indent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-ml-pipeline-dashboard
+  namespace: {{ .Release.Namespace }}
+  labels:
+    grafana_dashboard: "1"
+data:
+  ml-pipeline-dashboard.json: |
+{{ .Files.Get "ml-pipeline-dashboard.json" | indent 4 }}
