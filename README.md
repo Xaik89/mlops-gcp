@@ -19,246 +19,80 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 - **Automated Retraining**: Triggered by drift thresholds with model comparison
 - **Event Streaming**: Apache Kafka for real-time event processing and email notifications
 
-## ⚡ Quick Start: Activate Training Pipeline
+## 🏗️ Architecture
 
-**Prerequisites**: GKE cluster running with all services deployed (see [Setup](#-quick-setup) below).
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    ML Pipeline Architecture                      │
+└─────────────────────────────────────────────────────────────────┘
 
-### Train Your First Model (2 minutes)
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│   Airflow    │─────▶│    MLFlow    │─────▶│  ML Service  │
+│ Orchestration│      │Model Registry│      │   (FastAPI)  │
+└──────┬───────┘      └──────┬───────┘      └──────┬───────┘
+       │                     │                      │
+       │ Triggers            │ Loads Model          │ Serves
+       ▼                     ▼                      ▼
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│  Training    │      │ Production   │      │ Predictions  │
+│   Pipeline   │      │  Model v1    │      │  + Drift     │
+└──────────────┘      └──────────────┘      └──────┬───────┘
+                                                    │
+       ┌────────────────────────────────────────────┤
+       │                                            │
+       ▼                                            ▼
+┌──────────────┐                            ┌──────────────┐
+│  Evidently   │◀───── Drift Reports ───────│    Kafka     │
+│     UI       │                            │    Events    │
+└──────────────┘                            └──────────────┘
+       │                                            │
+       └──────────────────┬─────────────────────────┘
+                          ▼
+                   ┌──────────────┐
+                   │   Grafana    │
+                   │  Monitoring  │
+                   └──────────────┘
+```
+
+## ⚡ Quick Start: Activate ML Pipeline
+
+**Prerequisites**: GKE cluster deployed (see [Setup](#-quick-setup) below)
+
+### Train & Deploy Your First Model (2 minutes)
 
 ```bash
-# 1. Verify services are running
-make check-dashboards
+# Train model and activate ML Service
+./scripts/train-iris-model.sh
 
-# 2. Train Iris model and register in MLFlow
-kubectl run python-trainer --rm -i --restart=Never --image=python:3.10-slim --command -- bash -c "
-pip install --quiet scikit-learn==1.3.0 mlflow==2.9.2 pandas && 
-python3 << 'PYTHON_SCRIPT'
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score
-import mlflow
-import mlflow.sklearn
-from mlflow.tracking import MlflowClient
-
-iris = load_iris()
-X, y = iris.data, iris.target
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-mlflow.set_tracking_uri('http://mlflow:5000')
-mlflow.set_experiment('iris_classification')
-
-with mlflow.start_run(run_name='iris_rf_production'):
-    mlflow.log_param('model_type', 'RandomForest')
-    mlflow.log_param('n_estimators', 100)
-    model = RandomForestClassifier(n_estimators=100, max_depth=10, random_state=42)
-    model.fit(X_train, y_train)
-    accuracy = accuracy_score(y_test, model.predict(X_test))
-    mlflow.log_metric('accuracy', accuracy)
-    mlflow.sklearn.log_model(model, 'model', registered_model_name='iris_classifier')
-    print(f'✅ Model trained! Accuracy: {accuracy:.4f}')
-
-client = MlflowClient('http://mlflow:5000')
-versions = client.search_model_versions(\\"name='iris_classifier'\\")
-latest = sorted(versions, key=lambda x: int(x.version), reverse=True)[0]
-client.transition_model_version_stage(name='iris_classifier', version=latest.version, stage='Production', archive_existing_versions=True)
-print(f'✅ Model v{latest.version} promoted to Production!')
-PYTHON_SCRIPT
-"
-
-# 3. Scale up ML Service to use the model
-kubectl scale deployment ml-service --replicas=1
-
-# 4. Wait for service to be ready
-kubectl wait --for=condition=ready pod -l app.kubernetes.io/name=ml-service --timeout=60s
-
-# 5. Test predictions
+# Test predictions
 kubectl port-forward svc/ml-service 8082:8080 &
-sleep 3
 curl -X POST http://localhost:8082/predict \
   -H "Content-Type: application/json" \
-  -d '{
-    "sepal_length": 5.1,
-    "sepal_width": 3.5,
-    "petal_length": 1.4,
-    "petal_width": 0.2
-  }'
-
-# Expected output: {"predicted_class":0,"predicted_class_name":"setosa",...}
+  -d '{"sepal_length":5.1,"sepal_width":3.5,"petal_length":1.4,"petal_width":0.2}'
 ```
 
-### View Your Model in MLFlow UI
+**Result**: Model trained → Registered in MLFlow → Deployed to Production → Serving predictions
 
-```bash
-kubectl port-forward svc/mlflow 5000:5000 &
-open http://localhost:5000  # View experiments and registered models
-```
+**View in MLFlow UI**: `kubectl port-forward svc/mlflow 5000:5000` → http://localhost:5000
 
-**✅ Done!** Your ML pipeline is now active with:
-- ✅ Model trained and registered in MLFlow
-- ✅ Model promoted to Production stage  
-- ✅ ML Service serving predictions
-- ✅ All dashboards accessible
+**Advanced Options**:
+- Local training: [ml-pipeline/README.md](ml-pipeline/README.md)
+- Airflow orchestration: [PIPELINE_ACTIVATION_GUIDE.md](PIPELINE_ACTIVATION_GUIDE.md)
+- Troubleshooting: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
-**Next Steps**: 
-- See [ml-pipeline/README.md](ml-pipeline/README.md) for advanced training options
-- Check [TRAINING_ACTIVATION_SUMMARY.md](TRAINING_ACTIVATION_SUMMARY.md) for troubleshooting
-- Set up Airflow-based training: [PIPELINE_ACTIVATION_GUIDE.md](PIPELINE_ACTIVATION_GUIDE.md)
+## 📊 Dashboards & Monitoring
 
-## 📊 Dashboards & UIs
+**Quick Access**: `make port-forward-all` then visit the URLs below. See [DASHBOARD_QUICK_START.md](DASHBOARD_QUICK_START.md) for details.
 
-The system provides multiple web-based dashboards for monitoring, managing, and observing your ML pipelines.
+| Dashboard | Port | Login | Purpose |
+|-----------|------|-------|---------|
+| **Grafana** | 3000 | admin / `make get-grafana-password` | Operations monitoring, system metrics, alerts |
+| **MLFlow** | 5000 | - | Experiment tracking, model registry, artifacts |
+| **Airflow** | 8081 | admin / admin | DAG orchestration, pipeline monitoring |
+| **Evidently** | 8001 | - | Drift detection, data quality reports |
+| **Prometheus** | 9090 | - | Raw metrics, PromQL queries |
 
-**🚀 Quick Start:** Use the Makefile for easy dashboard access:
-```bash
-make check-dashboards    # Check which services are running
-make port-forward-all    # Start all dashboards at once
-make dashboard-urls      # Show all URLs
-make stop-port-forward   # Stop all port-forwards
-```
-
-See [DASHBOARD_QUICK_START.md](DASHBOARD_QUICK_START.md) for complete Makefile documentation.
-
-### 1. **Grafana** - Monitoring & Metrics Visualization
-**Purpose:** Real-time monitoring, alerting, and performance metrics visualization
-
-**Access:**
-```bash
-# Get admin password
-kubectl get secret --namespace monitoring monitoring-grafana \
-    -o jsonpath="{.data.admin-password}" | base64 --decode
-
-# Port-forward
-kubectl port-forward --namespace monitoring svc/monitoring-grafana 3000:80
-
-# Open: http://localhost:3000
-# Default user: admin
-```
-
-**What You'll Find:**
-- **Vision Pipeline Dashboard**: YOLOv8 inference metrics, request rates, latencies, Triton health
-- **ML Pipeline Dashboard**: Iris model predictions, drift scores, training metrics, Kafka events
-- Pre-configured alerts for high error rates and drift detection
-- System resource usage (CPU, memory, disk)
-
-**Why Use It:** Primary operations dashboard - use this to monitor system health, identify performance issues, and respond to alerts.
-
----
-
-### 2. **MLFlow UI** - Experiment Tracking & Model Registry
-**Purpose:** ML experiment tracking, model versioning, and model registry management
-
-**Access:**
-```bash
-# Port-forward
-kubectl port-forward svc/mlflow 5000:5000
-
-# Open: http://localhost:5000
-# No authentication required
-```
-
-**What You'll Find:**
-- All training experiments with hyperparameters and metrics
-- Model comparison and selection
-- Model registry with Production/Staging/Archived stages
-- Training artifacts (models, plots, datasets)
-- Model lineage and versioning history
-
-**Why Use It:** Use this to compare model experiments, select the best model, and promote models to production. Essential for the ML lifecycle.
-
----
-
-### 3. **Airflow UI** - Workflow Orchestration
-**Purpose:** Manage and monitor data pipelines and automated retraining workflows
-
-**Access:**
-```bash
-# Port-forward
-kubectl port-forward svc/airflow-webserver 8081:8080
-
-# Open: http://localhost:8081
-# Default credentials: admin / admin
-```
-
-**What You'll Find:**
-- **DAGs (Directed Acyclic Graphs)**:
-  - `data_ingestion`: Daily synthetic data generation and upload to GCS
-  - `model_retraining`: Automated retraining triggered by drift detection
-- DAG run history and logs
-- Task execution timelines
-- Manual DAG triggers
-- Scheduler status and health
-
-**Why Use It:** Monitor data pipeline executions, trigger manual retraining, debug failed tasks, and view pipeline schedules.
-
----
-
-### 4. **Evidently UI** - Data & Model Drift Detection
-**Purpose:** Interactive drift reports and data quality monitoring
-
-**Access:**
-```bash
-# Port-forward
-kubectl port-forward svc/evidently-ui 8001:8000
-
-# Open: http://localhost:8001
-# No authentication required
-```
-
-**What You'll Find:**
-- **YOLOv8 Project**: Computer vision drift reports
-  - Feature distribution changes over time
-  - Image statistics drift
-  - Batch-to-batch comparisons
-- **Iris ML Project**: Tabular data drift reports
-  - Feature drift analysis per column
-  - Target drift (concept drift)
-  - Statistical tests and visualizations
-- Historical drift trends
-- Detailed drift investigation tools
-
-**Why Use It:** Deep-dive into what changed in your data. When Grafana alerts you to drift, come here to understand which features drifted and by how much.
-
----
-
-### 5. **Prometheus UI** - Raw Metrics (Optional)
-**Purpose:** Query raw metrics and debug metric collection
-
-**Access:**
-```bash
-# Port-forward
-kubectl port-forward --namespace monitoring svc/monitoring-prometheus-server 9090:9090
-
-# Open: http://localhost:9090
-# No authentication required
-```
-
-**What You'll Find:**
-- Raw time-series metrics from all services
-- PromQL query interface
-- Metric exploration and debugging
-- Target health status
-- Alert rule configuration
-
-**Why Use It:** For advanced users - query custom metrics, debug metric collection issues, or create custom PromQL queries for Grafana.
-
----
-
-### Quick Access Summary
-
-| Dashboard | Port | Default Credentials | Primary Use Case |
-|-----------|------|---------------------|------------------|
-| **Grafana** | 3000 | admin / (see command above) | Operations monitoring, alerting |
-| **MLFlow** | 5000 | None | Experiment tracking, model registry |
-| **Airflow** | 8081 | admin / admin | Pipeline orchestration, retraining |
-| **Evidently** | 8001 | None | Drift analysis, data quality |
-| **Prometheus** | 9090 | None | Raw metrics, debugging |
-
-**Pro Tip:** Keep Grafana open for day-to-day monitoring. When you see an alert or anomaly, use the other dashboards to investigate:
-1. **Alert in Grafana** → Check drift details in **Evidently**
-2. **Need to retrain?** → Trigger retraining in **Airflow**
-3. **Compare models** → Use **MLFlow** to select the best one
-4. **Model promoted** → Watch new metrics appear in **Grafana**
+**Access**: `kubectl port-forward svc/<service-name> <port>:<target-port>` or use `make port-forward-all`
 
 ---
 
@@ -621,53 +455,20 @@ Edit `models/yolov8n/config.pbtxt` to customize:
 
 ## 🐛 Troubleshooting
 
-**Triton not loading model**: Check `kubectl logs deployment/triton` and verify GCS bucket has correct structure
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for comprehensive debugging guide.
 
-**Backend connection errors**: Verify Triton service name matches deployment: `kubectl get svc`
+**Common Issues:**
+- Service not running: `make check-dashboards` → check pod logs
+- Port conflicts: `make stop-port-forward` then restart
+- Auth issues: `gcloud container clusters get-credentials`
+- Model not loading: Verify MLFlow connectivity and model registry
 
-**kubectl auth issues**: Refresh credentials with `gcloud container clusters get-credentials`
+## 📚 Additional Documentation
 
-**Evidently reports not appearing**: Ensure both backend and UI use same PVC, check logs
-
-## 🎓 ML Pipeline Deep Dive
-
-For detailed information about the tabular ML pipeline, see:
-- **[ml-pipeline/README.md](ml-pipeline/README.md)** - Complete pipeline documentation
-- Training with MLFlow experiment tracking
-- Model registry and promotion
-- Airflow DAG workflows
-- Drift monitoring and automated retraining
-- API usage examples
-
-### Quick Tabular ML Workflow
-
-```bash
-# 1. Generate training data
-python ml-pipeline/data/generate_iris_data.py --output data/iris.csv
-
-# 2. Train model with MLFlow tracking
-python ml-pipeline/training/train_model.py \
-  --data-path data/iris.csv \
-  --mlflow-uri http://localhost:5000 \
-  --experiment-name iris_classification \
-  --promote
-
-# 3. Make predictions
-curl -X POST http://localhost:8082/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "sepal_length": 5.1,
-    "sepal_width": 3.5,
-    "petal_length": 1.4,
-    "petal_width": 0.2
-  }'
-
-# 4. Check drift and trigger retraining if needed
-python ml-pipeline/monitoring/check_drift.py \
-  --ml-service-url http://localhost:8082 \
-  --airflow-url http://localhost:8081 \
-  --trigger-retraining
-```
+- **[ml-pipeline/README.md](ml-pipeline/README.md)** - Complete ML pipeline guide
+- **[DASHBOARD_QUICK_START.md](DASHBOARD_QUICK_START.md)** - Dashboard access & usage
+- **[PIPELINE_ACTIVATION_GUIDE.md](PIPELINE_ACTIVATION_GUIDE.md)** - Airflow setup
+- **[infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md](infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md)** - Event streaming
 
 ## 📝 Notes
 
