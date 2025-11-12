@@ -200,3 +200,23 @@ clean-pids: ## Clean up PID files
 	@rm -rf .pids
 	@echo "${GREEN}✅ PID files cleaned${NC}"
 
+# Cluster Management and Fixes
+fix-cluster: ## Interactive fix for cluster resource issues
+	@./scripts/fix-cluster-resources.sh
+
+fix-mlflow: ## Quick fix for MLFlow psycopg2 issue
+	@./scripts/quick-fix-mlflow.sh
+
+reduce-resources: ## Reduce resource requests for all services
+	@./scripts/reduce-resources.sh
+
+check-resources: ## Check cluster resource usage
+	@echo "${YELLOW}Node Resources:${NC}"
+	@kubectl top nodes
+	@echo ""
+	@echo "${YELLOW}Pod Resources:${NC}"
+	@kubectl top pods --all-namespaces | head -20
+	@echo ""
+	@echo "${YELLOW}Allocated Resources:${NC}"
+	@kubectl describe node | grep -A 5 "Allocated resources:"
+
