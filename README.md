@@ -19,6 +19,92 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 - **Automated Retraining**: Triggered by drift thresholds with model comparison
 - **Event Streaming**: Apache Kafka for real-time event processing and email notifications
 
+## ⚡ Quick Start: Activate Training Pipeline
+
+**Prerequisites**: GKE cluster running with all services deployed (see [Setup](#-quick-setup) below).
+
+### Train Your First Model (2 minutes)
+
+```bash
+# 1. Verify services are running
+make check-dashboards
+
+# 2. Train Iris model and register in MLFlow
+kubectl run python-trainer --rm -i --restart=Never --image=python:3.10-slim --command -- bash -c "
+pip install --quiet scikit-learn==1.3.0 mlflow==2.9.2 pandas && 
+python3 << 'PYTHON_SCRIPT'
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+import mlflow
+import mlflow.sklearn
+from mlflow.tracking import MlflowClient
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+mlflow.set_tracking_uri('http://mlflow:5000')
+mlflow.set_experiment('iris_classification')
+
+with mlflow.start_run(run_name='iris_rf_production'):
+    mlflow.log_param('model_type', 'RandomForest')
+    mlflow.log_param('n_estimators', 100)
+    model = RandomForestClassifier(n_estimators=100, max_depth=10, random_state=42)
+    model.fit(X_train, y_train)
+    accuracy = accuracy_score(y_test, model.predict(X_test))
+    mlflow.log_metric('accuracy', accuracy)
+    mlflow.sklearn.log_model(model, 'model', registered_model_name='iris_classifier')
+    print(f'✅ Model trained! Accuracy: {accuracy:.4f}')
+
+client = MlflowClient('http://mlflow:5000')
+versions = client.search_model_versions(\\"name='iris_classifier'\\")
+latest = sorted(versions, key=lambda x: int(x.version), reverse=True)[0]
+client.transition_model_version_stage(name='iris_classifier', version=latest.version, stage='Production', archive_existing_versions=True)
+print(f'✅ Model v{latest.version} promoted to Production!')
+PYTHON_SCRIPT
+"
+
+# 3. Scale up ML Service to use the model
+kubectl scale deployment ml-service --replicas=1
+
+# 4. Wait for service to be ready
+kubectl wait --for=condition=ready pod -l app.kubernetes.io/name=ml-service --timeout=60s
+
+# 5. Test predictions
+kubectl port-forward svc/ml-service 8082:8080 &
+sleep 3
+curl -X POST http://localhost:8082/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sepal_length": 5.1,
+    "sepal_width": 3.5,
+    "petal_length": 1.4,
+    "petal_width": 0.2
+  }'
+
+# Expected output: {"predicted_class":0,"predicted_class_name":"setosa",...}
+```
+
+### View Your Model in MLFlow UI
+
+```bash
+kubectl port-forward svc/mlflow 5000:5000 &
+open http://localhost:5000  # View experiments and registered models
+```
+
+**✅ Done!** Your ML pipeline is now active with:
+- ✅ Model trained and registered in MLFlow
+- ✅ Model promoted to Production stage  
+- ✅ ML Service serving predictions
+- ✅ All dashboards accessible
+
+**Next Steps**: 
+- See [ml-pipeline/README.md](ml-pipeline/README.md) for advanced training options
+- Check [TRAINING_ACTIVATION_SUMMARY.md](TRAINING_ACTIVATION_SUMMARY.md) for troubleshooting
+- Set up Airflow-based training: [PIPELINE_ACTIVATION_GUIDE.md](PIPELINE_ACTIVATION_GUIDE.md)
+
 ## 📊 Dashboards & UIs
 
 The system provides multiple web-based dashboards for monitoring, managing, and observing your ML pipelines.

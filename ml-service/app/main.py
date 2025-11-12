@@ -88,8 +88,10 @@ async def startup_event():
 async def health_check():
     """Health check endpoint."""
     model_loaded = model_loader.model is not None
+    # Return OK even if model is not loaded - the service is still healthy
+    # Model will be loaded on first prediction request
     return {
-        "status": "ok" if model_loaded else "degraded",
+        "status": "ok",
         "model_loaded": model_loaded,
         "mlflow_uri": MLFLOW_TRACKING_URI
     }

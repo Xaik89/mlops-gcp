@@ -42,3 +42,16 @@ env: []
   # - name: EVIDENTLY_WORKSPACE
   #   value: "/workspace"
 
+# Pod affinity to ensure evidently-ui runs on same node as backend
+# This is required because they share a ReadWriteOnce PVC
+affinity:
+  podAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values:
+                - backend
+        topologyKey: kubernetes.io/hostname
+

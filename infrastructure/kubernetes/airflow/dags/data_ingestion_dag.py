@@ -15,8 +15,16 @@ import os
 import sys
 import pandas as pd
 import numpy as np
-from sklearn.datasets import load_iris
-from kafka_callback import dag_success_callback, dag_failure_callback
+
+# Make Kafka callbacks optional
+try:
+    from kafka_callback import dag_success_callback, dag_failure_callback
+    KAFKA_AVAILABLE = True
+except ImportError:
+    print("Warning: Kafka not available, DAG callbacks disabled")
+    dag_success_callback = None
+    dag_failure_callback = None
+    KAFKA_AVAILABLE = False
 
 
 default_args = {
@@ -27,9 +35,12 @@ default_args = {
     'email_on_retry': False,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
-    'on_success_callback': dag_success_callback,
-    'on_failure_callback': dag_failure_callback,
 }
+
+# Add Kafka callbacks if available
+if KAFKA_AVAILABLE:
+    default_args['on_success_callback'] = dag_success_callback
+    default_args['on_failure_callback'] = dag_failure_callback
 
 
 def generate_iris_batch(**context):
@@ -105,10 +116,10 @@ def upload_to_gcs(**context):
     output_path = ti.xcom_pull(task_ids='generate_data', key='output_path')
     execution_date = context['execution_date']
     
-    # Get GCS bucket name from environment
-    bucket_name = os.environ.get('GCS_BUCKET_NAME')
+    # Get GCS bucket name from environment (use ML data bucket)
+    bucket_name = os.environ.get('GCS_ML_DATA_BUCKET_NAME') or os.environ.get('GCS_BUCKET_NAME')
     if not bucket_name:
-        print("Warning: GCS_BUCKET_NAME not set, skipping upload")
+        print("Warning: GCS_ML_DATA_BUCKET_NAME not set, skipping upload")
         return
     
     try:

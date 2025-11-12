@@ -31,7 +31,7 @@ resource "google_container_node_pool" "cpu_node_pool" {
   name       = "cpu-node-pool"
   location   = var.gcp_zone
   cluster    = google_container_cluster.primary.name
-  node_count = 1
+  node_count = 2  # Increased from 1 to 2 for more CPU capacity
 
   node_config {
     machine_type = "e2-standard-4"  # CPU-only machine type

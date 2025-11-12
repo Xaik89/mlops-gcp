@@ -28,6 +28,23 @@ spec:
             echo "Waiting for PostgreSQL..."
             sleep 2
           done
+      {{- if not .Values.dags.persistence.enabled }}
+      - name: copy-dags
+        image: busybox:latest
+        command:
+        - sh
+        - -c
+        - |
+          echo "Copying DAG files to emptyDir..."
+          cp /dags-source/*.py /opt/airflow/dags/
+          ls -la /opt/airflow/dags/
+          echo "DAG files copied successfully"
+        volumeMounts:
+        - name: dags-source
+          mountPath: /dags-source
+        - name: dags
+          mountPath: /opt/airflow/dags
+      {{- end }}
       containers:
       - name: scheduler
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -46,13 +63,8 @@ spec:
         resources:
           {{- toYaml .Values.resources.scheduler | nindent 10 }}
         volumeMounts:
-        {{- if .Values.dags.persistence.enabled }}
         - name: dags
           mountPath: /opt/airflow/dags
-        {{- else }}
-        - name: dags-config
-          mountPath: /opt/airflow/dags
-        {{- end }}
         {{- if .Values.gcs.serviceAccountKey }}
         - name: gcs-key
           mountPath: /var/secrets/google
@@ -64,7 +76,9 @@ spec:
         persistentVolumeClaim:
           claimName: {{ include "airflow.fullname" . }}-dags
       {{- else }}
-      - name: dags-config
+      - name: dags
+        emptyDir: {}
+      - name: dags-source
         configMap:
           name: {{ include "airflow.fullname" . }}-dags
       {{- end }}
