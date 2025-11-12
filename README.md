@@ -19,6 +19,153 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 - **Automated Retraining**: Triggered by drift thresholds with model comparison
 - **Event Streaming**: Apache Kafka for real-time event processing and email notifications
 
+## 📊 Dashboards & UIs
+
+The system provides multiple web-based dashboards for monitoring, managing, and observing your ML pipelines:
+
+### 1. **Grafana** - Monitoring & Metrics Visualization
+**Purpose:** Real-time monitoring, alerting, and performance metrics visualization
+
+**Access:**
+```bash
+# Get admin password
+kubectl get secret --namespace monitoring monitoring-grafana \
+    -o jsonpath="{.data.admin-password}" | base64 --decode
+
+# Port-forward
+kubectl port-forward --namespace monitoring svc/monitoring-grafana 3000:80
+
+# Open: http://localhost:3000
+# Default user: admin
+```
+
+**What You'll Find:**
+- **Vision Pipeline Dashboard**: YOLOv8 inference metrics, request rates, latencies, Triton health
+- **ML Pipeline Dashboard**: Iris model predictions, drift scores, training metrics, Kafka events
+- Pre-configured alerts for high error rates and drift detection
+- System resource usage (CPU, memory, disk)
+
+**Why Use It:** Primary operations dashboard - use this to monitor system health, identify performance issues, and respond to alerts.
+
+---
+
+### 2. **MLFlow UI** - Experiment Tracking & Model Registry
+**Purpose:** ML experiment tracking, model versioning, and model registry management
+
+**Access:**
+```bash
+# Port-forward
+kubectl port-forward svc/mlflow 5000:5000
+
+# Open: http://localhost:5000
+# No authentication required
+```
+
+**What You'll Find:**
+- All training experiments with hyperparameters and metrics
+- Model comparison and selection
+- Model registry with Production/Staging/Archived stages
+- Training artifacts (models, plots, datasets)
+- Model lineage and versioning history
+
+**Why Use It:** Use this to compare model experiments, select the best model, and promote models to production. Essential for the ML lifecycle.
+
+---
+
+### 3. **Airflow UI** - Workflow Orchestration
+**Purpose:** Manage and monitor data pipelines and automated retraining workflows
+
+**Access:**
+```bash
+# Port-forward
+kubectl port-forward svc/airflow-webserver 8081:8080
+
+# Open: http://localhost:8081
+# Default credentials: admin / admin
+```
+
+**What You'll Find:**
+- **DAGs (Directed Acyclic Graphs)**:
+  - `data_ingestion`: Daily synthetic data generation and upload to GCS
+  - `model_retraining`: Automated retraining triggered by drift detection
+- DAG run history and logs
+- Task execution timelines
+- Manual DAG triggers
+- Scheduler status and health
+
+**Why Use It:** Monitor data pipeline executions, trigger manual retraining, debug failed tasks, and view pipeline schedules.
+
+---
+
+### 4. **Evidently UI** - Data & Model Drift Detection
+**Purpose:** Interactive drift reports and data quality monitoring
+
+**Access:**
+```bash
+# Port-forward
+kubectl port-forward svc/evidently-ui 8001:8000
+
+# Open: http://localhost:8001
+# No authentication required
+```
+
+**What You'll Find:**
+- **YOLOv8 Project**: Computer vision drift reports
+  - Feature distribution changes over time
+  - Image statistics drift
+  - Batch-to-batch comparisons
+- **Iris ML Project**: Tabular data drift reports
+  - Feature drift analysis per column
+  - Target drift (concept drift)
+  - Statistical tests and visualizations
+- Historical drift trends
+- Detailed drift investigation tools
+
+**Why Use It:** Deep-dive into what changed in your data. When Grafana alerts you to drift, come here to understand which features drifted and by how much.
+
+---
+
+### 5. **Prometheus UI** - Raw Metrics (Optional)
+**Purpose:** Query raw metrics and debug metric collection
+
+**Access:**
+```bash
+# Port-forward
+kubectl port-forward --namespace monitoring svc/monitoring-prometheus-server 9090:9090
+
+# Open: http://localhost:9090
+# No authentication required
+```
+
+**What You'll Find:**
+- Raw time-series metrics from all services
+- PromQL query interface
+- Metric exploration and debugging
+- Target health status
+- Alert rule configuration
+
+**Why Use It:** For advanced users - query custom metrics, debug metric collection issues, or create custom PromQL queries for Grafana.
+
+---
+
+### Quick Access Summary
+
+| Dashboard | Port | Default Credentials | Primary Use Case |
+|-----------|------|---------------------|------------------|
+| **Grafana** | 3000 | admin / (see command above) | Operations monitoring, alerting |
+| **MLFlow** | 5000 | None | Experiment tracking, model registry |
+| **Airflow** | 8081 | admin / admin | Pipeline orchestration, retraining |
+| **Evidently** | 8001 | None | Drift analysis, data quality |
+| **Prometheus** | 9090 | None | Raw metrics, debugging |
+
+**Pro Tip:** Keep Grafana open for day-to-day monitoring. When you see an alert or anomaly, use the other dashboards to investigate:
+1. **Alert in Grafana** → Check drift details in **Evidently**
+2. **Need to retrain?** → Trigger retraining in **Airflow**
+3. **Compare models** → Use **MLFlow** to select the best one
+4. **Model promoted** → Watch new metrics appear in **Grafana**
+
+---
+
 ## 📁 Project Structure
 
 ```
