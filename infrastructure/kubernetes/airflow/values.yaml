@@ -40,18 +40,18 @@ ingress:
 resources:
   webserver:
     limits:
-      cpu: 1000m
-      memory: 2Gi
-    requests:
       cpu: 250m
-      memory: 512Mi
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 384Mi
   scheduler:
     limits:
-      cpu: 1000m
-      memory: 2Gi
-    requests:
       cpu: 250m
-      memory: 512Mi
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 384Mi
 
 # PostgreSQL configuration for Airflow metadata
 postgresql:
@@ -63,11 +63,19 @@ postgresql:
   persistence:
     enabled: true
     size: 10Gi
+  resources:
+    limits:
+      cpu: 200m
+      memory: 512Mi
+    requests:
+      cpu: 50m
+      memory: 256Mi
 
 # DAGs persistence
+# Disabled: Using ConfigMap instead since GKE standard-rwo doesn't support ReadWriteMany
 dags:
   persistence:
-    enabled: true
+    enabled: false
     size: 5Gi
 
 # GCS configuration

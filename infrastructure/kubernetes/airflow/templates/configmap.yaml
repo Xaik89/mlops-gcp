@@ -13,4 +13,20 @@ data:
   AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "postgresql+psycopg2://{{ .Values.postgresql.auth.username }}:{{ .Values.postgresql.auth.password }}@{{ include "airflow.fullname" . }}-postgresql:5432/{{ .Values.postgresql.auth.database }}"
   GCS_BUCKET_NAME: {{ .Values.gcs.bucketName | quote }}
   MLFLOW_TRACKING_URI: {{ .Values.mlflow.trackingUri | quote }}
+---
+{{- if not .Values.dags.persistence.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "airflow.fullname" . }}-dags
+  labels:
+    {{- include "airflow.labels" . | nindent 4 }}
+data:
+  data_ingestion_dag.py: |
+{{ .Files.Get "dags/data_ingestion_dag.py" | indent 4 }}
+  retraining_dag.py: |
+{{ .Files.Get "dags/retraining_dag.py" | indent 4 }}
+  kafka_callback.py: |
+{{ .Files.Get "dags/kafka_callback.py" | indent 4 }}
+{{- end }}
 

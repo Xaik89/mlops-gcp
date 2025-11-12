@@ -46,17 +46,28 @@ spec:
         resources:
           {{- toYaml .Values.resources.scheduler | nindent 10 }}
         volumeMounts:
+        {{- if .Values.dags.persistence.enabled }}
         - name: dags
           mountPath: /opt/airflow/dags
+        {{- else }}
+        - name: dags-config
+          mountPath: /opt/airflow/dags
+        {{- end }}
         {{- if .Values.gcs.serviceAccountKey }}
         - name: gcs-key
           mountPath: /var/secrets/google
           readOnly: true
         {{- end }}
       volumes:
+      {{- if .Values.dags.persistence.enabled }}
       - name: dags
         persistentVolumeClaim:
           claimName: {{ include "airflow.fullname" . }}-dags
+      {{- else }}
+      - name: dags-config
+        configMap:
+          name: {{ include "airflow.fullname" . }}-dags
+      {{- end }}
       {{- if .Values.gcs.serviceAccountKey }}
       - name: gcs-key
         secret:
