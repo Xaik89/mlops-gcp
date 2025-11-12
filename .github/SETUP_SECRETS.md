@@ -68,6 +68,41 @@ cat service-account-key.json  # Copy manually
 # Paste the entire JSON content as the secret value
 ```
 
+### 6. Email Notification Configuration (for Kafka Event Consumer)
+
+```bash
+# Secret: SMTP_USERNAME
+# Value: Your Gmail address
+your-email@gmail.com
+
+# Secret: SMTP_PASSWORD
+# Value: Gmail App Password (NOT your regular password)
+# Generate at: https://myaccount.google.com/apppasswords
+# Important: Use App Password, not your regular Gmail password
+your-16-character-app-password
+
+# Secret: EMAIL_TO
+# Value: Recipient email for notifications
+your-email@gmail.com
+
+# Secret: EMAIL_FROM
+# Value: Sender email (usually same as SMTP_USERNAME)
+your-email@gmail.com
+```
+
+**Setting up Gmail App Password:**
+
+1. Go to your Google Account → Security
+2. Enable 2-Step Verification if not already enabled
+3. Go to App Passwords: https://myaccount.google.com/apppasswords
+4. Select "Mail" and "Other (Custom name)"
+5. Enter "MLOps Notifications" as the name
+6. Click "Generate"
+7. Copy the 16-character password (no spaces)
+8. Use this as `SMTP_PASSWORD` secret
+
+**Note:** Without email configuration, the event consumer will still log events but won't send emails.
+
 ## Service Account Permissions
 
 The service account used in `GCP_KEY_FILE` needs these roles:

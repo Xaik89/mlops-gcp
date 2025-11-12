@@ -16,6 +16,7 @@ import sys
 import pandas as pd
 import numpy as np
 from sklearn.datasets import load_iris
+from kafka_callback import dag_success_callback, dag_failure_callback
 
 
 default_args = {
@@ -26,6 +27,8 @@ default_args = {
     'email_on_retry': False,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
+    'on_success_callback': dag_success_callback,
+    'on_failure_callback': dag_failure_callback,
 }
 
 

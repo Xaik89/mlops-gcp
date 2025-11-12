@@ -1,0 +1,41 @@
+# Default values for event-consumer chart
+replicaCount: 1
+
+image:
+  repository: us-central1-docker.pkg.dev/mlops-e2e/mlops-repo/event-consumer
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+kafka:
+  bootstrapServers: "kafka:9092"
+  enabled: "true"
+
+# Email configuration
+email:
+  enabled: true
+  smtpServer: "smtp.gmail.com"
+  smtpPort: "587"
+  # Set these in your environment or override
+  smtpUsername: ""
+  smtpPassword: ""
+  emailTo: ""
+  emailFrom: ""
+  
+  # Feature flags - which events trigger emails
+  sendPredictions: "false"  # Too verbose for production
+  sendDrift: "true"
+  sendDagEvents: "true"
+  sendTraining: "true"
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+

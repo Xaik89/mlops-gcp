@@ -14,6 +14,7 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 import os
 import requests
+from kafka_callback import dag_success_callback, dag_failure_callback, send_training_event
 
 
 default_args = {
@@ -24,6 +25,8 @@ default_args = {
     'email_on_retry': False,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
+    'on_success_callback': dag_success_callback,
+    'on_failure_callback': dag_failure_callback,
 }
 
 

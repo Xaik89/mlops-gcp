@@ -15,6 +15,7 @@ from starlette.responses import Response
 from .model_loader import ModelLoader
 from .preprocessing import preprocess_features
 from .evidently_collector import add_prediction, get_drift_stats
+from .kafka_producer import get_kafka_producer
 
 # Configuration
 MLFLOW_TRACKING_URI = os.environ.get("MLFLOW_TRACKING_URI", "http://mlflow:5000")
@@ -78,6 +79,9 @@ async def startup_event():
     except Exception as e:
         print(f"Warning: Could not load model on startup: {e}")
         print("Model will be loaded on first prediction request")
+    
+    # Initialize Kafka producer
+    get_kafka_producer()
 
 
 @app.get("/health")
@@ -171,6 +175,17 @@ async def predict(features: IrisFeatures):
         }
         add_prediction(prediction_data)
         
+        # Send prediction event to Kafka
+        kafka_producer = get_kafka_producer()
+        kafka_producer.send_prediction_event(
+            features=feature_dict,
+            predicted_class=int(prediction),
+            predicted_class_name=predicted_class_name,
+            probabilities=response["probabilities"],
+            confidence=float(max(probabilities)),
+            model_version=model_loader.model_version
+        )
+        
         # Record metrics
         PREDICTION_DURATION.observe(pred_duration)
         PREDICTION_COUNT.labels(predicted_class=predicted_class_name).inc()
@@ -258,8 +273,24 @@ async def drift_stats():
         
         # Update Prometheus metrics
         if stats.get("status") == "success":
-            DRIFT_SCORE.set(stats.get("data_drift_score", 0.0))
-            CONCEPT_DRIFT.set(1.0 if stats.get("concept_drift", False) else 0.0)
+            drift_score = stats.get("data_drift_score", 0.0)
+            concept_drift = stats.get("concept_drift", False)
+            
+            DRIFT_SCORE.set(drift_score)
+            CONCEPT_DRIFT.set(1.0 if concept_drift else 0.0)
+            
+            # Send drift alert to Kafka if drift is detected
+            if drift_score > 0.2 or concept_drift:  # Alert threshold
+                kafka_producer = get_kafka_producer()
+                kafka_producer.send_drift_alert(
+                    drift_score=drift_score,
+                    concept_drift=concept_drift,
+                    n_drifted_features=stats.get("n_drifted_features", 0),
+                    n_features=stats.get("n_features", 4),
+                    current_samples=stats.get("current_samples", 0),
+                    reference_samples=stats.get("reference_samples", 0),
+                    drifted_features=stats.get("drifted_features", [])
+                )
         
         return JSONResponse(content=stats)
     except Exception as e:

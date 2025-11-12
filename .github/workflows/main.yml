@@ -46,6 +46,13 @@ jobs:
           docker build -t $IMAGE_NAME ./ml-service
           docker push $IMAGE_NAME
 
+      - name: Build and Push Event Consumer Docker Image
+        run: |-
+          export IMAGE_TAG=${{ github.sha }}
+          export IMAGE_NAME="${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/event-consumer:${IMAGE_TAG}"
+          docker build -t $IMAGE_NAME ./event-consumer
+          docker push $IMAGE_NAME
+
       - name: Deploy to GKE
         run: |-
           # Create the secret for the GCP service account if it doesn't exist.
@@ -84,6 +91,18 @@ jobs:
               --set image.repository=${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/ml-service \
               --set image.tag=${{ github.sha }} \
               --set mlflow.trackingUri=http://mlflow:5000
+
+          # Install/upgrade Kafka
+          helm upgrade --install kafka ./infrastructure/kubernetes/kafka
+
+          # Install/upgrade Event Consumer
+          helm upgrade --install event-consumer ./infrastructure/kubernetes/event-consumer \
+              --set image.repository=${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/event-consumer \
+              --set image.tag=${{ github.sha }} \
+              --set email.smtpUsername="${{ secrets.SMTP_USERNAME }}" \
+              --set email.smtpPassword="${{ secrets.SMTP_PASSWORD }}" \
+              --set email.emailTo="${{ secrets.EMAIL_TO }}" \
+              --set email.emailFrom="${{ secrets.EMAIL_FROM }}"
               
           # Install/upgrade Evidently UI
           helm upgrade --install evidently-ui ./infrastructure/kubernetes/evidently-ui \

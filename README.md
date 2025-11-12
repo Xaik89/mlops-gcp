@@ -17,6 +17,7 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 - **Model Serving**: FastAPI service with automatic model loading from MLFlow registry
 - **Drift Monitoring**: Evidently AI for data and concept drift detection
 - **Automated Retraining**: Triggered by drift thresholds with model comparison
+- **Event Streaming**: Apache Kafka for real-time event processing and email notifications
 
 ## 📁 Project Structure
 
@@ -36,8 +37,11 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 │       ├── ml-service/         # Iris ML service
 │       ├── mlflow/             # MLFlow with PostgreSQL
 │       ├── airflow/            # Airflow with DAGs
+│       ├── kafka/              # Kafka + Zookeeper
+│       ├── event-consumer/     # Email notification consumer
 │       ├── monitoring/         # Prometheus + Grafana
 │       └── evidently-ui/       # Evidently UI
+├── event-consumer/              # Kafka consumer for email notifications
 ├── models/                      # YOLO model and conversion scripts
 ├── tests/
 │   ├── performance/            # Load testing with Locust
@@ -261,6 +265,9 @@ GitHub Actions automatically builds and deploys on push to `main`. Configure the
 - `GCS_ML_DATA_BUCKET_NAME` (for tabular ML data)
 - `ARTIFACT_REGISTRY_REPO`, `BACKEND_IMAGE_NAME`
 - `GCP_KEY_FILE` (entire service account JSON)
+- `SMTP_USERNAME`, `SMTP_PASSWORD`, `EMAIL_TO`, `EMAIL_FROM` (for Kafka email notifications)
+
+See [.github/SETUP_SECRETS.md](.github/SETUP_SECRETS.md) for detailed setup instructions.
 
 ### Deployed Services
 
@@ -270,6 +277,8 @@ The CI/CD pipeline automatically deploys:
 - **MLFlow** (Experiment tracking)
 - **Airflow** (Workflow orchestration)
 - **ML Service** (Iris classification service)
+- **Kafka** (Event streaming)
+- **Event Consumer** (Email notifications)
 - **Evidently UI** (Drift visualization)
 - **Monitoring** (Prometheus + Grafana)
 
@@ -286,6 +295,69 @@ The CI/CD pipeline automatically deploys:
 - Backend auto-collects prediction features
 - Reports generated every 50 predictions
 - View in Evidently UI
+
+## 📨 Event Streaming with Kafka
+
+The system includes a complete event-driven architecture using Apache Kafka for real-time monitoring and notifications.
+
+### Event Topics
+
+1. **ml-predictions**: Every prediction request (high volume)
+2. **drift-alerts**: Data/concept drift detected (low volume, critical)
+3. **dag-events**: Airflow DAG success/failure (medium volume)
+4. **training-events**: Model training completion (low volume)
+
+### Event Producers
+
+- **ML Service**: Sends prediction events and drift alerts
+- **Airflow DAGs**: Sends DAG completion/failure and training events
+
+### Event Consumers
+
+- **Email Notification Consumer**: 
+  - Subscribes to all topics
+  - Sends formatted HTML emails for important events
+  - Configurable per event type (predictions disabled by default)
+
+### Email Configuration
+
+Set up Gmail App Password for email notifications:
+
+1. Go to https://myaccount.google.com/apppasswords
+2. Generate an App Password
+3. Add to GitHub secrets:
+   - `SMTP_USERNAME`: Your Gmail address
+   - `SMTP_PASSWORD`: The generated App Password
+   - `EMAIL_TO`: Recipient email
+   - `EMAIL_FROM`: Sender email (usually same as SMTP_USERNAME)
+
+**Email Notifications Include:**
+- 🔴 **Drift Alerts** (High Priority): When data drift exceeds threshold
+- ✅ **DAG Success**: When Airflow DAGs complete successfully
+- ❌ **DAG Failures**: When Airflow DAGs fail with error details
+- 🎯 **Training Complete**: Model training metrics and promotion status
+- 🔮 **Predictions** (Optional): Individual predictions (disabled by default)
+
+### Monitoring Kafka
+
+```bash
+# Check Kafka pods
+kubectl get pods | grep kafka
+
+# View consumer logs
+kubectl logs -f event-consumer-<pod-id>
+
+# Check topic messages
+kubectl exec -it kafka-<pod-id> -- kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic drift-alerts \
+  --from-beginning
+```
+
+### Architecture Documentation
+
+For detailed architecture, schemas, and extending the system, see:
+[infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md](infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md)
 
 ## 🔧 Configuration
 
