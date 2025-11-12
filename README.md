@@ -375,66 +375,12 @@ The CI/CD pipeline automatically deploys:
 
 ## 📨 Event Streaming with Kafka
 
-The system includes a complete event-driven architecture using Apache Kafka for real-time monitoring and notifications.
+Kafka powers real-time events for predictions, drift alerts, DAG status, and training notifications.  
+To deploy, test, and extend the Kafka stack, follow:
 
-### Event Topics
-
-1. **ml-predictions**: Every prediction request (high volume)
-2. **drift-alerts**: Data/concept drift detected (low volume, critical)
-3. **dag-events**: Airflow DAG success/failure (medium volume)
-4. **training-events**: Model training completion (low volume)
-
-### Event Producers
-
-- **ML Service**: Sends prediction events and drift alerts
-- **Airflow DAGs**: Sends DAG completion/failure and training events
-
-### Event Consumers
-
-- **Email Notification Consumer**: 
-  - Subscribes to all topics
-  - Sends formatted HTML emails for important events
-  - Configurable per event type (predictions disabled by default)
-
-### Email Configuration
-
-Set up Gmail App Password for email notifications:
-
-1. Go to https://myaccount.google.com/apppasswords
-2. Generate an App Password
-3. Add to GitHub secrets:
-   - `SMTP_USERNAME`: Your Gmail address
-   - `SMTP_PASSWORD`: The generated App Password
-   - `EMAIL_TO`: Recipient email
-   - `EMAIL_FROM`: Sender email (usually same as SMTP_USERNAME)
-
-**Email Notifications Include:**
-- 🔴 **Drift Alerts** (High Priority): When data drift exceeds threshold
-- ✅ **DAG Success**: When Airflow DAGs complete successfully
-- ❌ **DAG Failures**: When Airflow DAGs fail with error details
-- 🎯 **Training Complete**: Model training metrics and promotion status
-- 🔮 **Predictions** (Optional): Individual predictions (disabled by default)
-
-### Monitoring Kafka
-
-```bash
-# Check Kafka pods
-kubectl get pods | grep kafka
-
-# View consumer logs
-kubectl logs -f event-consumer-<pod-id>
-
-# Check topic messages
-kubectl exec -it kafka-<pod-id> -- kafka-console-consumer.sh \
-  --bootstrap-server localhost:9092 \
-  --topic drift-alerts \
-  --from-beginning
-```
-
-### Architecture Documentation
-
-For detailed architecture, schemas, and extending the system, see:
-[infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md](infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md)
+- **Full architecture**: `infrastructure/kubernetes/kafka/KAFKA_ARCHITECTURE.md`
+- **Quick start & testing**: `infrastructure/kubernetes/kafka/QUICK_START.md`
+- **Email / consumer configuration**: `event-consumer/` chart README
 
 ## 🔧 Configuration
 
