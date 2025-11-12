@@ -347,8 +347,8 @@ helm upgrade --install evidently-ui ./infrastructure/kubernetes/evidently-ui \
 
 ```bash
 # YOLOv8 Backend API
-kubectl port-forward svc/backend 8000:8080
-curl -X POST -F "file=@test.jpg" http://localhost:8000/invocations
+kubectl port-forward svc/backend 8080:8080
+curl -X POST -F "file=@test.jpg" http://localhost:8080/invocations
 
 # ML Service (Iris)
 kubectl port-forward svc/ml-service 8082:8080
@@ -589,6 +589,8 @@ python ml-pipeline/monitoring/check_drift.py \
 - **Two GCS Buckets**: Separate buckets for YOLO models and ML data
 - **Terraform state**: Should be stored remotely (S3, GCS) for production
 - **Test images**: Set `TEST_IMAGE_PATH` env var or tests will use dummy images
+- **Backend Port**: Backend service runs on port 8080 internally (use `kubectl port-forward svc/backend 8080:8080`)
+- **ML Service requires model**: Train and register an Iris model in MLFlow first (see ml-pipeline/README.md)
 - **GPU support**: Not configured by default, see `models/config.pbtxt` and Terraform to enable
 - **Airflow DAGs**: Located in `infrastructure/kubernetes/airflow/dags/`
 - **Model Versioning**: All models tracked in MLFlow registry with staging/production stages

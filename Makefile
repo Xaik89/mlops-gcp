@@ -74,9 +74,9 @@ port-forward-all: check-dashboards ## Port-forward all dashboards (runs in backg
 	@echo "${GREEN}Starting Prometheus on http://localhost:9090${NC}"
 	@kubectl port-forward -n monitoring svc/monitoring-prometheus-server 9090:9090 > /dev/null 2>&1 & echo $$! > .pids/prometheus.pid
 	@sleep 1
-	@# Backend (8000)
-	@echo "${GREEN}Starting Backend (YOLOv8) on http://localhost:8000${NC}"
-	@kubectl port-forward svc/backend 8000:8000 > /dev/null 2>&1 & echo $$! > .pids/backend.pid
+	@# Backend (8080)
+	@echo "${GREEN}Starting Backend (YOLOv8) on http://localhost:8080${NC}"
+	@kubectl port-forward svc/backend 8080:8080 > /dev/null 2>&1 & echo $$! > .pids/backend.pid
 	@sleep 1
 	@# ML Service (8082)
 	@echo "${GREEN}Starting ML Service (Iris) on http://localhost:8082${NC}"
@@ -91,7 +91,7 @@ port-forward-all: check-dashboards ## Port-forward all dashboards (runs in backg
 	@echo "  🔄 Airflow:     http://localhost:8081  (admin / admin)"
 	@echo "  📈 Evidently:   http://localhost:8001"
 	@echo "  🔍 Prometheus:  http://localhost:9090"
-	@echo "  🖼️  Backend:     http://localhost:8000  (YOLOv8 API)"
+	@echo "  🖼️  Backend:     http://localhost:8080  (YOLOv8 API)"
 	@echo "  🌸 ML Service:  http://localhost:8082  (Iris API)"
 	@echo ""
 	@echo "To stop all port-forwards: make stop-port-forward"

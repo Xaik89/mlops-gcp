@@ -27,7 +27,7 @@ After running `make port-forward-all`, access these URLs:
 | 🔄 **Airflow** | http://localhost:8081 | admin / admin | Workflow orchestration |
 | 📈 **Evidently** | http://localhost:8001 | None | Drift analysis |
 | 🔍 **Prometheus** | http://localhost:9090 | None | Raw metrics |
-| 🖼️  **Backend** | http://localhost:8000 | None | YOLOv8 API |
+| 🖼️  **Backend** | http://localhost:8080 | None | YOLOv8 API |
 | 🌸 **ML Service** | http://localhost:8082 | None | Iris API |
 
 ## 🛠️ Available Commands
