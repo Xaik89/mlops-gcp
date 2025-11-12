@@ -83,3 +83,6 @@ tests/data_drift/evidently_workspace/
 
 # Helm chart dependencies (regenerated with helm dependency build)
 **/charts/*.tgz
+
+# Makefile PIDs
+.pids/
