@@ -21,7 +21,17 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 
 ## 📊 Dashboards & UIs
 
-The system provides multiple web-based dashboards for monitoring, managing, and observing your ML pipelines:
+The system provides multiple web-based dashboards for monitoring, managing, and observing your ML pipelines.
+
+**🚀 Quick Start:** Use the Makefile for easy dashboard access:
+```bash
+make check-dashboards    # Check which services are running
+make port-forward-all    # Start all dashboards at once
+make dashboard-urls      # Show all URLs
+make stop-port-forward   # Stop all port-forwards
+```
+
+See [DASHBOARD_QUICK_START.md](DASHBOARD_QUICK_START.md) for complete Makefile documentation.
 
 ### 1. **Grafana** - Monitoring & Metrics Visualization
 **Purpose:** Real-time monitoring, alerting, and performance metrics visualization
