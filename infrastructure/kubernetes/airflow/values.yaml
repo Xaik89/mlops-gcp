@@ -1,0 +1,82 @@
+# Default values for Airflow chart
+replicaCount: 1
+
+image:
+  repository: apache/airflow
+  tag: "2.8.0-python3.10"
+  pullPolicy: IfNotPresent
+
+# Airflow configuration
+airflow:
+  executor: LocalExecutor
+  webserverPort: 8080
+  
+  # Fernet key for encrypting secrets (generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+  fernetKey: "81HqDtbqAywKSOumSha3BhWNOdQ26slT6K0YaZeZyPs="
+  
+  # Admin user credentials
+  admin:
+    username: admin
+    password: admin
+    email: admin@example.com
+    firstName: Admin
+    lastName: User
+
+service:
+  type: ClusterIP
+  webserverPort: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: airflow.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources:
+  webserver:
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+    requests:
+      cpu: 250m
+      memory: 512Mi
+  scheduler:
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+    requests:
+      cpu: 250m
+      memory: 512Mi
+
+# PostgreSQL configuration for Airflow metadata
+postgresql:
+  enabled: true
+  auth:
+    username: airflow
+    password: airflow123
+    database: airflow
+  persistence:
+    enabled: true
+    size: 10Gi
+
+# DAGs persistence
+dags:
+  persistence:
+    enabled: true
+    size: 5Gi
+
+# GCS configuration
+gcs:
+  enabled: true
+  bucketName: ""  # Set this to your GCS bucket name
+  serviceAccountKey: ""
+
+# MLFlow configuration
+mlflow:
+  trackingUri: "http://mlflow:5000"
+

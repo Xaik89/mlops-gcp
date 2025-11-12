@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mlflow-config
+  labels:
+    {{- include "mlflow.labels" . | nindent 4 }}
+data:
+  gcs.bucket.name: {{ .Values.gcs.bucketName | quote }}
+  artifact.root: {{ .Values.gcs.artifactRoot | quote }}
+

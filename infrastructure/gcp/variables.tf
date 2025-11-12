@@ -28,6 +28,11 @@ variable "gcs_bucket_name" {
   type        = string
 }
 
+variable "gcs_ml_data_bucket_name" {
+  description = "The name for the GCS bucket for tabular ML data and artifacts."
+  type        = string
+}
+
 variable "gpu_type" {
   description = "The type of GPU to use for the node pool."
   type        = string

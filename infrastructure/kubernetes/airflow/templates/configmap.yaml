@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "airflow.fullname" . }}-config
+  labels:
+    {{- include "airflow.labels" . | nindent 4 }}
+data:
+  AIRFLOW__CORE__EXECUTOR: {{ .Values.airflow.executor | quote }}
+  AIRFLOW__CORE__FERNET_KEY: {{ .Values.airflow.fernetKey | quote }}
+  AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+  AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
+  AIRFLOW__CORE__DAGS_FOLDER: "/opt/airflow/dags"
+  AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "postgresql+psycopg2://{{ .Values.postgresql.auth.username }}:{{ .Values.postgresql.auth.password }}@{{ include "airflow.fullname" . }}-postgresql:5432/{{ .Values.postgresql.auth.database }}"
+  GCS_BUCKET_NAME: {{ .Values.gcs.bucketName | quote }}
+  MLFLOW_TRACKING_URI: {{ .Values.mlflow.trackingUri | quote }}
+

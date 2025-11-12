@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "airflow.fullname" . }}-scheduler
+  labels:
+    {{- include "airflow.labels" . | nindent 4 }}
+    app.kubernetes.io/component: scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "airflow.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: scheduler
+  template:
+    metadata:
+      labels:
+        {{- include "airflow.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: scheduler
+    spec:
+      initContainers:
+      - name: wait-for-db
+        image: postgres:15-alpine
+        command:
+        - sh
+        - -c
+        - |
+          until pg_isready -h {{ include "airflow.fullname" . }}-postgresql -p 5432 -U {{ .Values.postgresql.auth.username }}; do
+            echo "Waiting for PostgreSQL..."
+            sleep 2
+          done
+      containers:
+      - name: scheduler
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        command:
+        - airflow
+        - scheduler
+        envFrom:
+        - configMapRef:
+            name: {{ include "airflow.fullname" . }}-config
+        {{- if .Values.gcs.serviceAccountKey }}
+        env:
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: "/var/secrets/google/key.json"
+        {{- end }}
+        resources:
+          {{- toYaml .Values.resources.scheduler | nindent 10 }}
+        volumeMounts:
+        - name: dags
+          mountPath: /opt/airflow/dags
+        {{- if .Values.gcs.serviceAccountKey }}
+        - name: gcs-key
+          mountPath: /var/secrets/google
+          readOnly: true
+        {{- end }}
+      volumes:
+      - name: dags
+        persistentVolumeClaim:
+          claimName: {{ include "airflow.fullname" . }}-dags
+      {{- if .Values.gcs.serviceAccountKey }}
+      - name: gcs-key
+        secret:
+          secretName: airflow-gcs-key
+      {{- end }}
+

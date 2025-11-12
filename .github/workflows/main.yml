@@ -39,6 +39,13 @@ jobs:
           docker build -t $IMAGE_NAME ./backend
           docker push $IMAGE_NAME
 
+      - name: Build and Push ML Service Docker Image
+        run: |-
+          export IMAGE_TAG=${{ github.sha }}
+          export IMAGE_NAME="${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/ml-service:${IMAGE_TAG}"
+          docker build -t $IMAGE_NAME ./ml-service
+          docker push $IMAGE_NAME
+
       - name: Deploy to GKE
         run: |-
           # Create the secret for the GCP service account if it doesn't exist.
@@ -62,6 +69,21 @@ jobs:
               --set evidently.projectId=019a7203-033f-7dac-9bea-0186e734b887 \
               --set evidently.persistence.enabled=true \
               --set evidently.persistence.existingClaim=evidently-ui-workspace
+
+          # Install/upgrade MLFlow (Tabular ML Pipeline)
+          helm upgrade --install mlflow ./infrastructure/kubernetes/mlflow \
+              --set gcs.bucketName=${{ secrets.GCS_ML_DATA_BUCKET_NAME }}
+
+          # Install/upgrade Airflow (Tabular ML Pipeline)
+          helm upgrade --install airflow ./infrastructure/kubernetes/airflow \
+              --set gcs.bucketName=${{ secrets.GCS_ML_DATA_BUCKET_NAME }} \
+              --set mlflow.trackingUri=http://mlflow:5000
+
+          # Install/upgrade ML Service (Tabular ML Pipeline)
+          helm upgrade --install ml-service ./infrastructure/kubernetes/ml-service \
+              --set image.repository=${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.ARTIFACT_REGISTRY_REPO }}/ml-service \
+              --set image.tag=${{ github.sha }} \
+              --set mlflow.trackingUri=http://mlflow:5000
               
           # Install/upgrade Evidently UI
           helm upgrade --install evidently-ui ./infrastructure/kubernetes/evidently-ui \

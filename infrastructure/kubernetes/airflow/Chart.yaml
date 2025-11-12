@@ -1,0 +1,7 @@
+apiVersion: v2
+name: airflow
+description: Apache Airflow for MLOps workflow orchestration
+type: application
+version: 1.0.0
+appVersion: "2.8.0"
+

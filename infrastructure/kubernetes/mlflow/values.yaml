@@ -1,0 +1,62 @@
+# Default values for MLFlow chart
+replicaCount: 1
+
+image:
+  repository: ghcr.io/mlflow/mlflow
+  tag: "v2.9.2"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 5000
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: mlflow.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+  requests:
+    cpu: 250m
+    memory: 512Mi
+
+# PostgreSQL configuration
+postgresql:
+  enabled: true
+  auth:
+    username: mlflow
+    password: mlflow123
+    database: mlflow
+  persistence:
+    enabled: true
+    size: 10Gi
+
+# GCS configuration for artifact storage
+gcs:
+  enabled: true
+  bucketName: ""  # Set this to your GCS bucket name
+  # Path to service account key (optional, can use workload identity)
+  serviceAccountKey: ""
+  artifactRoot: "mlflow-artifacts"
+
+# Environment variables
+env:
+  - name: MLFLOW_BACKEND_STORE_URI
+    value: "postgresql://mlflow:mlflow123@mlflow-postgresql:5432/mlflow"
+  - name: MLFLOW_DEFAULT_ARTIFACT_ROOT
+    value: "gs://$(GCS_BUCKET_NAME)/mlflow-artifacts"
+  - name: GCS_BUCKET_NAME
+    valueFrom:
+      configMapKeyRef:
+        name: mlflow-config
+        key: gcs.bucket.name
+

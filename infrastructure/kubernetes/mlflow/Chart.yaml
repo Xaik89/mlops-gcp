@@ -1,0 +1,7 @@
+apiVersion: v2
+name: mlflow
+description: MLFlow tracking server with PostgreSQL backend and GCS artifact storage
+type: application
+version: 1.0.0
+appVersion: "2.9.2"
+

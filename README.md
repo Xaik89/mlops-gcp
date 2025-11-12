@@ -1,36 +1,63 @@
-# MLOps YOLOv8 Serving on GCP
+# MLOps End-to-End Examples on GCP
 
-Production-ready ML inference system for YOLOv8 on Google Cloud Platform using Kubernetes, Triton Inference Server, and FastAPI.
+Production-ready ML systems demonstrating complete MLOps pipelines on Google Cloud Platform using Kubernetes, featuring both computer vision and tabular ML use cases.
 
 ## 🚀 Features
 
+### Computer Vision Pipeline (YOLOv8)
 - **High-Performance Inference**: NVIDIA Triton with ONNX-optimized YOLOv8 on CPU
 - **Auto-Scaling Infrastructure**: GKE cluster provisioned via Terraform
 - **Monitoring**: Prometheus + Grafana dashboards
-- **Data Drift Detection**: Evidently AI integration
-- **CI/CD**: GitHub Actions for automated deployments
+- **Data Drift Detection**: Evidently AI integration for vision models
+
+### Tabular ML Pipeline (Iris Classification)
+- **Complete ML Lifecycle**: Data ingestion → Training → Deployment → Monitoring → Retraining
+- **Workflow Orchestration**: Apache Airflow for data pipelines and retraining automation
+- **Experiment Tracking**: MLFlow with PostgreSQL backend and GCS artifact storage
+- **Model Serving**: FastAPI service with automatic model loading from MLFlow registry
+- **Drift Monitoring**: Evidently AI for data and concept drift detection
+- **Automated Retraining**: Triggered by drift thresholds with model comparison
 
 ## 📁 Project Structure
 
 ```
-├── backend/              # FastAPI app (pre/post-processing)
+├── backend/                      # FastAPI app (YOLOv8 pre/post-processing)
+├── ml-service/                   # FastAPI app (Iris classification serving)
+├── ml-pipeline/                  # Complete tabular ML pipeline
+│   ├── data/                    # Data generation and GCS utilities
+│   ├── training/                # Training scripts with MLFlow
+│   ├── deployment/              # Model promotion and deployment
+│   └── monitoring/              # Drift analysis and monitoring
 ├── infrastructure/
-│   ├── gcp/             # Terraform (GKE, GCS, Artifact Registry)
-│   └── kubernetes/      # Helm charts (Triton, Backend, Monitoring, Evidently)
-├── models/              # YOLO model and conversion scripts
+│   ├── gcp/                     # Terraform (GKE, GCS, Artifact Registry)
+│   └── kubernetes/              # Helm charts
+│       ├── backend/            # YOLOv8 backend
+│       ├── triton/             # Triton Inference Server
+│       ├── ml-service/         # Iris ML service
+│       ├── mlflow/             # MLFlow with PostgreSQL
+│       ├── airflow/            # Airflow with DAGs
+│       ├── monitoring/         # Prometheus + Grafana
+│       └── evidently-ui/       # Evidently UI
+├── models/                      # YOLO model and conversion scripts
 ├── tests/
-│   ├── performance/     # Load testing with Locust
-│   └── data_drift/      # Evidently drift detection
-└── .github/workflows/   # CI/CD automation
+│   ├── performance/            # Load testing with Locust
+│   ├── data_drift/             # YOLOv8 drift detection
+│   └── ml-service/             # ML service integration tests
+└── .github/workflows/          # CI/CD automation
 ```
 
 ## 🛠️ Quick Setup
+
+This project includes two complete MLOps pipelines:
+1. **Computer Vision Pipeline** (YOLOv8 with Triton) - See sections below
+2. **Tabular ML Pipeline** (Iris with MLFlow + Airflow) - See [ml-pipeline/README.md](ml-pipeline/README.md)
 
 ### Prerequisites
 
 - GCP account with billing enabled
 - `gcloud`, `terraform`, `kubectl`, `helm` installed
-- Python 3.11+
+- Python 3.10+
+- Docker
 
 ### 1. Configure GCP
 
@@ -51,7 +78,9 @@ gcloud services enable container.googleapis.com \
 
 ```bash
 cp env.example env
-# Edit env with your GCP project ID, region, bucket name
+# Edit env with your GCP project ID, region, bucket names:
+# - gcs_bucket_name: For YOLO models
+# - gcs_ml_data_bucket_name: For tabular ML data
 source env
 ```
 
@@ -85,6 +114,8 @@ cd ..
 
 ### 5. Deploy Services
 
+#### A. Computer Vision Services (YOLOv8)
+
 ```bash
 # Create GCS secret
 kubectl create secret generic gcs-sa-key \
@@ -107,8 +138,36 @@ helm upgrade --install backend ./infrastructure/kubernetes/backend \
     --set image.repository=$GCP_REGION-docker.pkg.dev/$GCP_PROJECT_ID/$ARTIFACT_REGISTRY_REPO/$BACKEND_IMAGE_NAME \
     --set image.tag=$IMAGE_TAG \
     --set tritonReleaseName=triton
+```
 
-# Deploy monitoring
+#### B. Tabular ML Services (Iris + MLFlow + Airflow)
+
+```bash
+# Deploy MLFlow
+helm upgrade --install mlflow ./infrastructure/kubernetes/mlflow \
+    --set gcs.bucketName=$GCS_ML_DATA_BUCKET_NAME
+
+# Deploy Airflow
+helm upgrade --install airflow ./infrastructure/kubernetes/airflow \
+    --set gcs.bucketName=$GCS_ML_DATA_BUCKET_NAME \
+    --set mlflow.trackingUri=http://mlflow:5000
+
+# Build & deploy ML service
+export ML_SERVICE_IMAGE="$GCP_REGION-docker.pkg.dev/$GCP_PROJECT_ID/$ARTIFACT_REGISTRY_REPO/ml-service:$IMAGE_TAG"
+
+docker build -t $ML_SERVICE_IMAGE ./ml-service
+docker push $ML_SERVICE_IMAGE
+
+helm upgrade --install ml-service ./infrastructure/kubernetes/ml-service \
+    --set image.repository=$GCP_REGION-docker.pkg.dev/$GCP_PROJECT_ID/$ARTIFACT_REGISTRY_REPO/ml-service \
+    --set image.tag=$IMAGE_TAG \
+    --set mlflow.trackingUri=http://mlflow:5000
+```
+
+#### C. Monitoring & Observability
+
+```bash
+# Deploy Prometheus + Grafana
 cd infrastructure/kubernetes/monitoring
 helm dependency build
 cd ../../..
@@ -126,9 +185,21 @@ helm upgrade --install evidently-ui ./infrastructure/kubernetes/evidently-ui \
 ### Access Services
 
 ```bash
-# Backend API
+# YOLOv8 Backend API
 kubectl port-forward svc/backend 8000:8080
 curl -X POST -F "file=@test.jpg" http://localhost:8000/invocations
+
+# ML Service (Iris)
+kubectl port-forward svc/ml-service 8082:8080
+curl http://localhost:8082/docs  # OpenAPI docs
+
+# MLFlow UI
+kubectl port-forward svc/mlflow 5000:5000
+# Access at http://localhost:5000
+
+# Airflow UI (default: admin/admin)
+kubectl port-forward svc/airflow-webserver 8081:8080
+# Access at http://localhost:8081
 
 # Grafana (default: admin/prom-operator)
 kubectl get secret --namespace monitoring monitoring-grafana \
@@ -155,6 +226,7 @@ locust -f test_load.py --host http://localhost:8000 \
 
 ### Data Drift Testing
 
+#### YOLOv8 Drift
 ```bash
 cd tests/data_drift
 pip install -r requirements.txt
@@ -166,14 +238,40 @@ export BACKEND_URL=http://localhost:8000
 python test_yolo_drift_real.py
 ```
 
+#### Iris ML Service Tests
+```bash
+cd tests/ml-service
+pip install -r requirements.txt
+
+# Port-forward ML service first
+kubectl port-forward svc/ml-service 8082:8080
+
+# Run tests
+pytest test_predictions.py -v
+pytest test_drift_detection.py -v
+```
+
 ## 🔄 CI/CD
 
 GitHub Actions automatically builds and deploys on push to `main`. Configure these secrets:
 
 - `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_ZONE`
-- `GKE_CLUSTER_NAME`, `GCS_BUCKET_NAME`
+- `GKE_CLUSTER_NAME`
+- `GCS_BUCKET_NAME` (for YOLOv8 models)
+- `GCS_ML_DATA_BUCKET_NAME` (for tabular ML data)
 - `ARTIFACT_REGISTRY_REPO`, `BACKEND_IMAGE_NAME`
 - `GCP_KEY_FILE` (entire service account JSON)
+
+### Deployed Services
+
+The CI/CD pipeline automatically deploys:
+- **Triton Inference Server** (YOLOv8)
+- **Backend** (YOLOv8 FastAPI service)
+- **MLFlow** (Experiment tracking)
+- **Airflow** (Workflow orchestration)
+- **ML Service** (Iris classification service)
+- **Evidently UI** (Drift visualization)
+- **Monitoring** (Prometheus + Grafana)
 
 ## 📊 Monitoring & Observability
 
@@ -216,12 +314,55 @@ Edit `models/yolov8n/config.pbtxt` to customize:
 
 **Evidently reports not appearing**: Ensure both backend and UI use same PVC, check logs
 
+## 🎓 ML Pipeline Deep Dive
+
+For detailed information about the tabular ML pipeline, see:
+- **[ml-pipeline/README.md](ml-pipeline/README.md)** - Complete pipeline documentation
+- Training with MLFlow experiment tracking
+- Model registry and promotion
+- Airflow DAG workflows
+- Drift monitoring and automated retraining
+- API usage examples
+
+### Quick Tabular ML Workflow
+
+```bash
+# 1. Generate training data
+python ml-pipeline/data/generate_iris_data.py --output data/iris.csv
+
+# 2. Train model with MLFlow tracking
+python ml-pipeline/training/train_model.py \
+  --data-path data/iris.csv \
+  --mlflow-uri http://localhost:5000 \
+  --experiment-name iris_classification \
+  --promote
+
+# 3. Make predictions
+curl -X POST http://localhost:8082/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sepal_length": 5.1,
+    "sepal_width": 3.5,
+    "petal_length": 1.4,
+    "petal_width": 0.2
+  }'
+
+# 4. Check drift and trigger retraining if needed
+python ml-pipeline/monitoring/check_drift.py \
+  --ml-service-url http://localhost:8082 \
+  --airflow-url http://localhost:8081 \
+  --trigger-retraining
+```
+
 ## 📝 Notes
 
 - **CPU-optimized**: Uses ONNX Runtime on CPU nodes (e2-standard-4)
+- **Two GCS Buckets**: Separate buckets for YOLO models and ML data
 - **Terraform state**: Should be stored remotely (S3, GCS) for production
 - **Test images**: Set `TEST_IMAGE_PATH` env var or tests will use dummy images
 - **GPU support**: Not configured by default, see `models/config.pbtxt` and Terraform to enable
+- **Airflow DAGs**: Located in `infrastructure/kubernetes/airflow/dags/`
+- **Model Versioning**: All models tracked in MLFlow registry with staging/production stages
 
 ## 📄 License
 
