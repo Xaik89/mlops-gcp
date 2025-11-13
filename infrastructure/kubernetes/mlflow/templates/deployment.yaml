@@ -19,16 +19,18 @@ spec:
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         imagePullPolicy: {{ .Values.image.pullPolicy }}
         command:
-          - mlflow
-          - server
-          - --host
-          - "0.0.0.0"
-          - --port
-          - "5000"
-          - --backend-store-uri
-          - "postgresql://{{ .Values.postgresql.auth.username }}:{{ .Values.postgresql.auth.password }}@{{ include "mlflow.fullname" . }}-postgresql:5432/{{ .Values.postgresql.auth.database }}"
-          - --default-artifact-root
-          - "gs://{{ .Values.gcs.bucketName }}/{{ .Values.gcs.artifactRoot }}"
+          - /bin/sh
+          - -c
+        args:
+          - |
+            set -eu
+            # Ensure required DB and GCS clients are available in the base image
+            pip install --no-cache-dir psycopg2-binary google-cloud-storage >/dev/null 2>&1 || true
+            exec mlflow server \
+              --host "0.0.0.0" \
+              --port "5000" \
+              --backend-store-uri "postgresql://{{ .Values.postgresql.auth.username }}:{{ .Values.postgresql.auth.password }}@{{ include "mlflow.fullname" . }}-postgresql:5432/{{ .Values.postgresql.auth.database }}" \
+              --default-artifact-root "gs://{{ .Values.gcs.bucketName }}/{{ .Values.gcs.artifactRoot }}"
         ports:
         - name: http
           containerPort: 5000
@@ -71,4 +73,3 @@ spec:
         secret:
           secretName: mlflow-gcs-key
       {{- end }}
-
