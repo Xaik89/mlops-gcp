@@ -7,6 +7,8 @@ metadata:
     app.kubernetes.io/component: kafka
 spec:
   replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       {{- include "kafka.selectorLabels" . | nindent 6 }}
@@ -17,6 +19,14 @@ spec:
         {{- include "kafka.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: kafka
     spec:
+      initContainers:
+      - name: wait-for-zookeeper
+        image: busybox:1.35
+        command: ['sh', '-c', 'until nc -z {{ include "kafka.fullname" . }}-zookeeper 2181; do echo waiting for zookeeper; sleep 2; done;']
+      {{- with .Values.kafka.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
       - name: kafka
         image: "{{ .Values.kafka.image.repository }}:{{ .Values.kafka.image.tag }}"
@@ -26,6 +36,16 @@ spec:
           containerPort: 9092
           protocol: TCP
         env:
+        # Prevent collision with Kubernetes service env vars (KAFKA_PORT, etc.)
+        # Confluent's entrypoint exits if these legacy vars are set.
+        - name: KAFKA_PORT
+          value: ""
+        - name: KAFKA_HOST
+          value: ""
+        - name: KAFKA_ADVERTISED_PORT
+          value: ""
+        - name: KAFKA_ADVERTISED_HOST
+          value: ""
         - name: KAFKA_BROKER_ID
           value: "1"
         - name: KAFKA_ZOOKEEPER_CONNECT
@@ -43,7 +63,11 @@ spec:
         - name: KAFKA_AUTO_CREATE_TOPICS_ENABLE
           value: "true"
         - name: KAFKA_LOG_RETENTION_HOURS
-          value: "168"  # 7 days
+          value: "168"
+        - name: KAFKA_LOG4J_LOGGERS
+          value: "kafka.controller=INFO,kafka.producer.async.DefaultEventHandler=INFO,state.change.logger=INFO"
+        - name: KAFKA_HEAP_OPTS
+          value: "-Xmx1G -Xms1G"
         livenessProbe:
           tcpSocket:
             port: 9092
@@ -56,4 +80,3 @@ spec:
           periodSeconds: 5
         resources:
           {{- toYaml .Values.kafka.resources | nindent 10 }}
-

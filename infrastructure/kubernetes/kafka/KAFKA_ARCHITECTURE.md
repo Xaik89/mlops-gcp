@@ -464,6 +464,18 @@ kubectl exec -it ml-service-<pod-id> -- nc -zv kafka 9092
 kubectl logs kafka-zookeeper-<pod-id>
 ```
 
+**Kafka pod CrashLoopBackOff with 'port is deprecated' message:**
+This happens because Kubernetes automatically injects a `KAFKA_PORT` environment variable for the `kafka` Service, and Confluent's startup script exits if legacy vars like `KAFKA_PORT` are set. The chart unsets these to avoid the conflict.
+
+Fix/verify:
+```bash
+# Ensure env vars are cleared in the kafka container
+kubectl get deploy kafka -o yaml | rg -n "KAFKA_PORT|KAFKA_ADVERTISED_PORT|KAFKA_HOST|KAFKA_ADVERTISED_HOST"
+
+# If needed, temporarily override
+kubectl set env deploy/kafka KAFKA_PORT= KAFKA_ADVERTISED_PORT= KAFKA_HOST= KAFKA_ADVERTISED_HOST=
+```
+
 **Topics not created:**
 ```bash
 kubectl exec -it kafka-<pod-id> -- kafka-topics.sh \
@@ -502,4 +514,3 @@ kubectl exec -it kafka-<pod-id> -- kafka-topics.sh \
 - [kafka-python Library](https://kafka-python.readthedocs.io/)
 - [Confluent Kafka Best Practices](https://www.confluent.io/blog/kafka-best-practices/)
 - [Gmail App Passwords](https://support.google.com/accounts/answer/185833)
-

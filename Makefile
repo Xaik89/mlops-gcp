@@ -72,7 +72,7 @@ port-forward-all: check-dashboards ## Port-forward all dashboards (runs in backg
 	@sleep 1
 	@# Prometheus (9090)
 	@echo "${GREEN}Starting Prometheus on http://localhost:9090${NC}"
-	@kubectl port-forward -n monitoring svc/monitoring-prometheus-server 9090:9090 > /dev/null 2>&1 & echo $$! > .pids/prometheus.pid
+	@kubectl port-forward -n monitoring svc/monitoring-prometheus-kube-prometheus 9090:9090 > /dev/null 2>&1 & echo $$! > .pids/prometheus.pid
 	@sleep 1
 	@# Backend (8080)
 	@echo "${GREEN}Starting Backend (YOLOv8) on http://localhost:8080${NC}"
@@ -120,7 +120,7 @@ port-forward-evidently: ## Port-forward Evidently UI only
 
 port-forward-prometheus: ## Port-forward Prometheus only
 	@echo "${GREEN}Starting Prometheus on http://localhost:9090${NC}"
-	@kubectl port-forward -n monitoring svc/monitoring-prometheus-server 9090:9090
+	@kubectl port-forward -n monitoring svc/monitoring-prometheus-kube-prometheus 9090:9090
 
 port-forward-backend: ## Port-forward Backend (YOLOv8) only
 	@echo "${GREEN}Starting Backend on http://localhost:8000${NC}"
@@ -219,4 +219,3 @@ check-resources: ## Check cluster resource usage
 	@echo ""
 	@echo "${YELLOW}Allocated Resources:${NC}"
 	@kubectl describe node | grep -A 5 "Allocated resources:"
-

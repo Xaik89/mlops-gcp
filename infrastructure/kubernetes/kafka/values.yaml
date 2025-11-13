@@ -18,6 +18,11 @@ kafka:
     requests:
       cpu: 250m
       memory: 512Mi
+  
+  podSecurityContext:
+    fsGroup: 1000
+    runAsUser: 1000
+    runAsGroup: 1000
 
 zookeeper:
   image:
@@ -36,6 +41,10 @@ zookeeper:
     requests:
       cpu: 100m
       memory: 256Mi
+  
+  podSecurityContext:
+    fsGroup: 1000
+
   
   persistence:
     enabled: true

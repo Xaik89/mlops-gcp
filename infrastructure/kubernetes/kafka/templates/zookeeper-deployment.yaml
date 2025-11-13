@@ -17,6 +17,10 @@ spec:
         {{- include "kafka.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: zookeeper
     spec:
+      {{- with .Values.zookeeper.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
       - name: zookeeper
         image: "{{ .Values.zookeeper.image.repository }}:{{ .Values.zookeeper.image.tag }}"
