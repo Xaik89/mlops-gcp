@@ -34,26 +34,16 @@ def check_drift_metrics(**context):
     """Check for data drift in recent predictions and if production model exists."""
     mlflow_uri = os.environ.get('MLFLOW_TRACKING_URI', 'http://mlflow:5000')
     
-    # First, check if a production model exists
-    has_production_model = False
-    try:
-        import mlflow
-        from mlflow.tracking import MlflowClient
-        
-        mlflow.set_tracking_uri(mlflow_uri)
-        client = MlflowClient()
-        
-        versions = client.search_model_versions(f"name='iris_classifier'")
-        prod_versions = [v for v in versions if v.current_stage == "Production"]
-        
-        if prod_versions:
-            has_production_model = True
-            print(f"✅ Production model exists: version {prod_versions[0].version}")
-        else:
-            print("⚠️  No production model exists - initial training will be triggered")
-    except Exception as e:
-        print(f"Could not check for production model: {e}")
-    
+    import mlflow
+    from mlflow.tracking import MlflowClient
+
+    mlflow.set_tracking_uri(mlflow_uri)
+    client = MlflowClient()
+    # A missing registered name on first use returns no matching versions.
+    exists = client.search_model_versions("name='iris_classifier'", max_results=1)
+    has_production_model = bool(
+        exists and client.get_latest_versions("iris_classifier", stages=["Production"])
+    )
     context['task_instance'].xcom_push(key='has_production_model', value=has_production_model)
     
     # If no production model, skip drift check (will trigger training anyway)
@@ -136,47 +126,24 @@ def decide_retraining(**context):
         return 'skip_retraining'
 
 
-def trigger_training(**context):
-    """
-    Trigger model training pipeline using real ml-pipeline/training code.
-    This works for both initial training and retraining.
-    """
+def _pipeline_path():
     import sys
-    
-    # Add ml-pipeline to Python path
-    possible_paths = [
-        '/app/ml-pipeline',
-        '/opt/airflow/ml-pipeline',
-        '/tmp/ml-pipeline',
-        '/workspace/ml-pipeline',
-    ]
-    
-    ml_pipeline_path = None
-    for path in possible_paths:
-        if os.path.exists(path) and os.path.exists(os.path.join(path, 'training', 'train_model.py')):
-            ml_pipeline_path = path
-            if path not in sys.path:
-                sys.path.insert(0, path)
-            break
-    
-    if not ml_pipeline_path:
-        # Try relative path
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        workspace_root = os.path.abspath(os.path.join(current_dir, '..', '..', '..'))
-        ml_pipeline_candidate = os.path.join(workspace_root, 'ml-pipeline')
-        if os.path.exists(ml_pipeline_candidate):
-            ml_pipeline_path = ml_pipeline_candidate
-            if ml_pipeline_path not in sys.path:
-                sys.path.insert(0, os.path.dirname(ml_pipeline_path))
-    
-    if not ml_pipeline_path:
-        raise ImportError(
-            "Could not find ml-pipeline directory. "
-            "Please ensure ml-pipeline code is available."
-        )
-    
-    print(f"Using ml-pipeline from: {ml_pipeline_path}")
-    
+    from pathlib import Path
+
+    for folder in [
+        os.environ.get("ML_PIPELINE_PATH"),
+        "/app/ml-pipeline", "/opt/airflow/ml-pipeline", "/workspace/ml-pipeline",
+        Path(__file__).resolve().parent.joinpath("../../../../ml-pipeline"),
+    ]:
+        if folder and (Path(folder) / "training" / "promotion.py").is_file():
+            if str(folder) not in sys.path:
+                sys.path.insert(0, str(folder))
+            return
+    raise ImportError("Mount ml-pipeline and set ML_PIPELINE_PATH on Airflow workers")
+
+
+def trigger_training(**context):
+    _pipeline_path()
     # Import the actual training code
     try:
         from training.train_model import train_random_forest
@@ -243,222 +210,74 @@ def trigger_training(**context):
     import mlflow
     mlflow.set_tracking_uri(mlflow_uri)
     
-    model, metrics = train_random_forest(
+    model, metrics, identity = train_random_forest(
         X_train, y_train, X_test, y_test,
         experiment_name='iris_classification'
     )
     
-    # Store run info in XCom
-    run_id = mlflow.active_run().info.run_id if mlflow.active_run() else None
-    context['task_instance'].xcom_push(key='run_id', value=run_id)
-    context['task_instance'].xcom_push(key='metrics', value=metrics)
-    
-    print("="*60)
-    print("TRAINING COMPLETED SUCCESSFULLY")
-    print("="*60)
-    print(f"Run ID: {run_id}")
-    print(f"Accuracy: {metrics.get('accuracy', 'N/A')}")
-    
+    context['task_instance'].xcom_push(key="candidate", value=identity)
+    print(f"Training completed: {identity}, accuracy={metrics['accuracy']}")
     return True
+
+
+def _client():
+    import mlflow
+    from mlflow.tracking import MlflowClient
+
+    mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "http://mlflow:5000"))
+    return MlflowClient()
 
 
 def evaluate_new_model(**context):
-    """Evaluate the newly trained model and compare with production."""
-    print("="*60)
-    print("EVALUATING NEW MODEL")
-    print("="*60)
-    
-    ti = context['task_instance']
-    metrics = ti.xcom_pull(task_ids='trigger_training', key='metrics')
-    
-    if not metrics:
-        print("Warning: No metrics found from training. Using default.")
-        new_model_accuracy = 0.0
-    else:
-        new_model_accuracy = metrics.get('accuracy', 0.0)
-    
-    print(f"New model accuracy: {new_model_accuracy:.4f}")
-    
-    # Get current production model metrics from MLFlow
-    mlflow_uri = os.environ.get('MLFLOW_TRACKING_URI', 'http://mlflow:5000')
-    current_model_accuracy = 0.0
-    
-    try:
-        import mlflow
-        from mlflow.tracking import MlflowClient
-        
-        mlflow.set_tracking_uri(mlflow_uri)
-        client = MlflowClient()
-        
-        # Get production model versions
-        versions = client.search_model_versions(f"name='iris_classifier'")
-        prod_versions = [v for v in versions if v.current_stage == "Production"]
-        
-        if prod_versions:
-            prod_version = prod_versions[0]
-            # Get run metrics for production model
-            run = client.get_run(prod_version.run_id)
-            current_model_accuracy = run.data.metrics.get('accuracy', 0.0)
-            print(f"Current production model accuracy: {current_model_accuracy:.4f}")
-        else:
-            print("No production model exists - this will be the first model")
-            current_model_accuracy = 0.0
-    except Exception as e:
-        print(f"Could not fetch production model metrics: {e}")
-        current_model_accuracy = 0.0
-    
-    improvement = new_model_accuracy - current_model_accuracy
-    
-    print(f"Improvement: {improvement:.4f} ({improvement*100:.2f}%)")
-    
-    # Store results
-    context['task_instance'].xcom_push(key='new_model_accuracy', value=new_model_accuracy)
-    context['task_instance'].xcom_push(key='current_model_accuracy', value=current_model_accuracy)
-    context['task_instance'].xcom_push(key='improvement', value=improvement)
-    
-    return True
+    _pipeline_path()
+    from training.promotion import evaluate_candidate
+
+    ti = context["task_instance"]
+    identity = ti.xcom_pull(task_ids="trigger_training", key="candidate")
+    decision = evaluate_candidate(_client(), "iris_classifier", **identity)
+    print(decision)
+    ti.xcom_push(key="decision", value=decision)
 
 
 def decide_promotion(**context):
-    """Decide whether to promote new model to production."""
-    ti = context['task_instance']
-    improvement = ti.xcom_pull(task_ids='evaluate_model', key='improvement')
-    current_model_accuracy = ti.xcom_pull(task_ids='evaluate_model', key='current_model_accuracy')
-    
-    print("="*60)
-    print("DECIDING MODEL PROMOTION")
-    print("="*60)
-    
-    # If no production model exists (initial training), always promote
-    if current_model_accuracy == 0.0:
-        print("No production model exists - promoting as initial model")
-        return 'promote_model'
-    
-    # For retraining, require improvement threshold
-    IMPROVEMENT_THRESHOLD = 0.01  # 1% improvement required
-    
-    if improvement is not None and improvement > IMPROVEMENT_THRESHOLD:
-        print(f"Model improved by {improvement:.2%}, promoting to production")
-        return 'promote_model'
-    else:
-        print(f"Model improvement {improvement:.2%} below threshold {IMPROVEMENT_THRESHOLD:.2%}")
-        print("Keeping current production model")
-        return 'keep_current_model'
+    ti = context["task_instance"]
+    decision = ti.xcom_pull(task_ids="evaluate_model", key="decision")
+    return "promote_model" if decision["promote"] else "keep_current_model"
 
 
 def promote_model(**context):
-    """Promote new model to production using real ml-pipeline promotion code."""
-    print("="*60)
-    print("PROMOTING MODEL TO PRODUCTION")
-    print("="*60)
-    
-    import sys
-    
-    # Add ml-pipeline to Python path
-    possible_paths = [
-        '/app/ml-pipeline',
-        '/opt/airflow/ml-pipeline',
-        '/tmp/ml-pipeline',
-        '/workspace/ml-pipeline',
-    ]
-    
-    ml_pipeline_path = None
-    for path in possible_paths:
-        if os.path.exists(path):
-            if path not in sys.path:
-                sys.path.insert(0, path)
-            ml_pipeline_path = path
-            break
-    
-    mlflow_uri = os.environ.get('MLFLOW_TRACKING_URI', 'http://mlflow:5000')
-    
-    try:
-        # Import the actual promotion code
-        from training.train_model import promote_best_model
-        
-        # Use real promotion function
-        import mlflow
-        mlflow.set_tracking_uri(mlflow_uri)
-        
-        promoted = promote_best_model("iris_classifier", threshold=0.0)
-        
-        if promoted:
-            print("✅ Model successfully promoted to Production in MLFlow")
-            
-            # Send Kafka event
-            try:
-                ti = context['task_instance']
-                metrics = ti.xcom_pull(task_ids='trigger_training', key='metrics')
-                run_id = ti.xcom_pull(task_ids='trigger_training', key='run_id')
-                
-                from mlflow.tracking import MlflowClient
-                client = MlflowClient()
-                versions = client.search_model_versions(f"name='iris_classifier'")
-                if versions:
-                    latest = sorted(versions, key=lambda x: int(x.version), reverse=True)[0]
-                    
-                    send_training_event(
-                        model_name="iris_classifier",
-                        experiment_name="iris_classification",
-                        run_id=run_id or "unknown",
-                        metrics={'accuracy': metrics.get('accuracy', 0) if metrics else 0},
-                        model_version=latest.version,
-                        promoted=True
-                    )
-            except Exception as e:
-                print(f"Could not send training event: {e}")
-        else:
-            print("⚠️  Model promotion did not occur")
-    
-    except ImportError as e:
-        print(f"Could not import promotion code: {e}")
-        print("Falling back to manual promotion...")
-        
-        # Fallback: manual promotion
-        import mlflow
-        from mlflow.tracking import MlflowClient
-        
-        mlflow.set_tracking_uri(mlflow_uri)
-        client = MlflowClient()
-        
-        versions = client.search_model_versions(f"name='iris_classifier'")
-        if versions:
-            latest = sorted(versions, key=lambda x: int(x.version), reverse=True)[0]
-            
-            # Archive old production
-            prod_versions = [v for v in versions if v.current_stage == "Production"]
-            for pv in prod_versions:
-                client.transition_model_version_stage(
-                    name="iris_classifier",
-                    version=pv.version,
-                    stage="Archived"
-                )
-            
-            # Promote new
-            client.transition_model_version_stage(
-                name="iris_classifier",
-                version=latest.version,
-                stage="Production"
-            )
-            print(f"✅ Promoted version {latest.version} to Production")
-    
-    # Notify ML service to reload
-    try:
-        ml_service_url = os.environ.get('ML_SERVICE_URL', 'http://ml-service:8080')
-        response = requests.post(f"{ml_service_url}/model/reload", timeout=10)
-        
-        if response.status_code == 200:
-            print("✅ ML service notified to reload model")
-        else:
-            print(f"⚠️  Failed to notify ML service: {response.status_code}")
-    except Exception as e:
-        print(f"⚠️  Error notifying ML service: {e}")
-    
-    print("="*60)
-    print("PROMOTION COMPLETE")
-    print("="*60)
-    
+    _pipeline_path()
+    from training.promotion import promote_best_model
+
+    ti = context["task_instance"]
+    decision = ti.xcom_pull(task_ids="evaluate_model", key="decision")
+    candidate = decision["candidate"]
+    if ti.xcom_pull(task_ids="trigger_training", key="candidate") != {
+        "version": candidate["version"], "run_id": candidate["run_id"]
+    }:
+        raise RuntimeError("Training and evaluation refer to different candidates")
+    if not promote_best_model(_client(), decision):
+        raise RuntimeError("Candidate did not pass the promotion gate")
+    send_training_event(
+        model_name=decision["name"], experiment_name="iris_classification",
+        run_id=candidate["run_id"], metrics={"accuracy": candidate["accuracy"]},
+        model_version=candidate["version"], promoted=True,
+    )
     return True
+
+
+def reload_service(**context):
+    """Retry the reload independently of the registry transition."""
+    ti = context["task_instance"]
+    decision = ti.xcom_pull(task_ids="evaluate_model", key="decision")
+    url = os.environ.get("ML_SERVICE_URL", "http://ml-service:8080")
+    response = requests.post(f"{url}/model/reload", timeout=10)
+    response.raise_for_status()
+    actual = response.json()["model_info"]
+    if (actual["model_name"] != decision["name"]
+            or actual["model_version"] != decision["candidate"]["version"]
+            or actual["run_id"] != decision["candidate"]["run_id"]):
+        raise RuntimeError("The service did not load the approved model")
 
 
 # Create DAG
@@ -468,6 +287,7 @@ with DAG(
     description='Model training and retraining (initial training + drift-based retraining)',
     schedule_interval='@daily',  # Check daily
     catchup=False,
+    max_active_runs=1,
     tags=['mlops', 'training', 'retraining', 'iris', 'drift'],
 ) as dag:
     
@@ -511,6 +331,11 @@ with DAG(
         provide_context=True,
     )
     
+    reload_task = PythonOperator(
+        task_id='reload_service',
+        python_callable=reload_service,
+    )
+
     keep_current_task = DummyOperator(
         task_id='keep_current_model',
     )
@@ -526,6 +351,6 @@ with DAG(
     skip_task >> end_task
     trigger_training_task >> evaluate_task >> decide_promotion_task
     decide_promotion_task >> [promote_task, keep_current_task]
-    promote_task >> end_task
+    promote_task >> reload_task >> end_task
     keep_current_task >> end_task
 

@@ -39,58 +39,27 @@ if KAFKA_AVAILABLE:
     default_args['on_failure_callback'] = dag_failure_callback
 
 
+def _pipeline_path():
+    import sys
+    from pathlib import Path
+
+    for folder in [
+        os.environ.get("ML_PIPELINE_PATH"),
+        "/app/ml-pipeline", "/opt/airflow/ml-pipeline", "/workspace/ml-pipeline",
+        Path(__file__).resolve().parent.joinpath("../../../../ml-pipeline"),
+    ]:
+        if folder and (Path(folder) / "training" / "promotion.py").is_file():
+            if str(folder) not in sys.path:
+                sys.path.insert(0, str(folder))
+            return
+    raise ImportError("Mount ml-pipeline and set ML_PIPELINE_PATH on Airflow workers")
+
+
 def train_model_task(**context):
-    """
-    Train model using existing ml-pipeline/training/train_model.py code.
-    
-    This function imports and uses the actual training code from ml-pipeline,
-    avoiding any code duplication.
-    """
-    # Add ml-pipeline to Python path if not already there
-    # Try common locations where ml-pipeline might be mounted
-    possible_paths = [
-        '/app/ml-pipeline',
-        '/opt/airflow/ml-pipeline',
-        '/tmp/ml-pipeline',
-        '/workspace/ml-pipeline',
-    ]
-    
-    ml_pipeline_path = None
-    for path in possible_paths:
-        if os.path.exists(path) and os.path.exists(os.path.join(path, 'training', 'train_model.py')):
-            ml_pipeline_path = path
-            if path not in sys.path:
-                sys.path.insert(0, path)
-            break
-    
-    # If ml-pipeline is not found in common locations, try to find it relative to current file
-    if not ml_pipeline_path:
-        # Try to find ml-pipeline directory relative to workspace root
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        # Go up from dags/ to find ml-pipeline
-        workspace_root = os.path.abspath(os.path.join(current_dir, '..', '..', '..'))
-        ml_pipeline_candidate = os.path.join(workspace_root, 'ml-pipeline')
-        if os.path.exists(ml_pipeline_candidate):
-            ml_pipeline_path = ml_pipeline_candidate
-            if ml_pipeline_path not in sys.path:
-                sys.path.insert(0, os.path.dirname(ml_pipeline_path))
-    
-    if not ml_pipeline_path:
-        raise ImportError(
-            "Could not find ml-pipeline directory. "
-            "Please ensure ml-pipeline code is available in one of these locations: "
-            + ", ".join(possible_paths) +
-            " or mount it as a volume in Airflow deployment."
-        )
-    
-    print(f"Using ml-pipeline from: {ml_pipeline_path}")
-    
+    _pipeline_path()
     # Import the actual training code
     try:
-        from training.train_model import (
-            train_random_forest,
-            promote_best_model
-        )
+        from training.train_model import train_random_forest
         from training.preprocess import (
             load_data_from_gcs,
             load_local_data,
@@ -156,53 +125,21 @@ def train_model_task(**context):
     print("TRAINING MODEL USING ml-pipeline/training/train_model.py")
     print("="*50)
     
-    model, metrics = train_random_forest(
-        X_train, y_train, X_test, y_test,
-        experiment_name='iris_classification'
+    import mlflow
+    mlflow.set_tracking_uri(mlflow_uri)
+    _, metrics, identity = train_random_forest(
+        X_train, y_train, X_test, y_test, experiment_name="iris_classification"
     )
-    
-    # Promote model using existing promotion function
-    print("\n" + "="*50)
-    print("PROMOTING MODEL TO PRODUCTION")
-    print("="*50)
-    
-    promoted = promote_best_model("iris_classifier", threshold=0.0)
-    
-    # Send Kafka event if promotion succeeded
-    if promoted and KAFKA_AVAILABLE:
-        try:
-            import mlflow
-            from mlflow.tracking import MlflowClient
-            client = MlflowClient()
-            versions = client.search_model_versions(f"name='iris_classifier'")
-            if versions:
-                latest = sorted(versions, key=lambda x: int(x.version), reverse=True)[0]
-                run_id = mlflow.active_run().info.run_id if mlflow.active_run() else None
-                send_training_event(
-                    model_name="iris_classifier",
-                    experiment_name="iris_classification",
-                    run_id=run_id or "unknown",
-                    metrics={'accuracy': metrics.get('accuracy', 0)},
-                    model_version=latest.version,
-                    promoted=True
-                )
-        except Exception as e:
-            print(f"Could not send training event: {e}")
-    
-    print("\n" + "="*50)
-    print("TRAINING COMPLETE")
-    print("="*50)
-    print(f"MLFlow URI: {mlflow_uri}")
-    print(f"Model registered: iris_classifier")
-    
-    return True
+    # Keep the scheduled retraining DAG as the single Airflow promotion writer.
+    print(f"Registered {identity}, accuracy={metrics['accuracy']}")
+    return identity
 
 
 # Create DAG
 with DAG(
     'iris_training',
     default_args=default_args,
-    description='Train Iris model using ml-pipeline/training code (no duplication)',
+    description='Train and register an Iris candidate without changing Production',
     schedule_interval=None,  # Trigger manually
     catchup=False,
     tags=['mlops', 'training', 'iris'],

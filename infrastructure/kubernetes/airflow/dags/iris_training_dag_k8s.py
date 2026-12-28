@@ -54,8 +54,7 @@ with DAG(
             cd /app && \
             python ml-pipeline/training/train_model.py \
               --mlflow-uri http://mlflow:5000 \
-              --experiment-name iris_classification \
-              --promote
+              --experiment-name iris_classification
             """
         ],
         env_vars={

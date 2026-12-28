@@ -1,12 +1,35 @@
-name: Build and Deploy to GKE
+name: Check Iris pipeline and optionally deploy to GKE
 
 on:
   push:
-    branches:
-      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the checked main revision to GKE
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
 
 jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tests/offline/requirements.txt
+      - run: python -m compileall -q ml-pipeline ml-service infrastructure/kubernetes/airflow/dags
+      - run: bash -n scripts/train-iris-model.sh
+      - run: python -m unittest discover -s tests/offline -v
+
   deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.deploy
+    needs: offline
     runs-on: ubuntu-latest
     
     steps:

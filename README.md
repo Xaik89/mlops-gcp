@@ -1,6 +1,25 @@
-# MLOps End-to-End Examples on GCP
+# MLOps on GCP · A hands-on lab
 
-Production-ready ML systems demonstrating complete MLOps pipelines on Google Cloud Platform using Kubernetes, featuring both computer vision and tabular ML use cases.
+I built this project to practice ML infrastructure and prepare for interviews. It combines a small Iris classifier and a YOLOv8 serving example. The Iris pipeline makes it easy to study a deployment failure that can be hard to spot in a larger system.
+
+## Can a different model slip through after evaluation?
+
+Suppose version 2 passes evaluation. Another worker registers version 3 before the release step. The [promotion gate](ml-pipeline/training/promotion.py) carries version 2 and its MLflow run ID through the entire decision. The [regression test](tests/offline/test_promotion.py) checks which version actually enters Production.
+
+- **Compare the same data.** Each training run logs a fingerprint of the ordered validation features and labels. The gate requires matching fingerprints, finished runs, ready versions and finite accuracy values. A missing metric or a registry error stops promotion.
+- **Make the decision explicit.** For this lab, the first model must reach 80% accuracy. Subsequent models must improve by more than one percentage point on the same split. These are example thresholds on a small dataset. The split is reused for selection, so it cannot establish unbiased generalization.
+- **Check again before switching.** The [Airflow DAG](infrastructure/kubernetes/airflow/dags/retraining_dag.py) rechecks both versions and scores, then promotes the exact candidate and archives the previous version in one MLflow request. The [service](ml-service/app/model_loader.py) loads a specific version from the configured stage. Airflow checks the version and run ID returned by that replica.
+
+This lab assumes a trusted MLflow registry, immutable artifacts and one promotion writer. MLflow 2.x stage changes have no compare-and-swap. Keep manual promotions separate from the scheduled DAG. A new split or a legacy run without the fingerprint requires a new, comparable baseline. The demo does not coordinate a multi-replica rollout.
+
+## Run the checks locally
+
+Use Python 3.11 in a virtual environment. The tests exercise registry decisions, model loading, API validation and drift metadata with local doubles for external systems. No cluster or credentials are required.
+
+```bash
+python -m pip install -r tests/offline/requirements.txt
+python -m unittest discover -s tests/offline -v
+```
 
 ## 🚀 Features
 
@@ -15,7 +34,7 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 - **Workflow Orchestration**: Apache Airflow for data pipelines and retraining automation
 - **Experiment Tracking**: MLFlow with PostgreSQL backend and GCS artifact storage
 - **Model Serving**: FastAPI service with automatic model loading from MLFlow registry
-- **Drift Monitoring**: Evidently AI for data and concept drift detection
+- **Drift Monitoring**: Evidently for feature drift and a prediction distribution heuristic
 - **Automated Retraining**: Triggered by drift thresholds with model comparison
 - **Event Streaming**: Apache Kafka for real-time event processing and email notifications
 
@@ -58,7 +77,9 @@ Production-ready ML systems demonstrating complete MLOps pipelines on Google Clo
 
 **Prerequisites**: GKE cluster deployed (see [Setup](#-quick-setup) below)
 
-### Train & Deploy Your First Model (2 minutes)
+### Optional in-cluster training
+
+This command creates a temporary trainer pod and may scale the service. Check the Kubernetes context and costs first. For Airflow, install the training dependencies and mount this revision of `ml-pipeline` on each worker at `/opt/airflow/ml-pipeline` or set `ML_PIPELINE_PATH`.
 
 ```bash
 # Train model and activate ML Service
@@ -71,7 +92,7 @@ curl -X POST http://localhost:8082/predict \
   -d '{"sepal_length":5.1,"sepal_width":3.5,"petal_length":1.4,"petal_width":0.2}'
 ```
 
-**Result**: Model trained → Registered in MLFlow → Deployed to Production → Serving predictions
+For an already running service, call `POST /model/reload` and verify the run ID and version through `GET /model-info`.
 
 **View in MLFlow UI**: `kubectl port-forward svc/mlflow 5000:5000` → http://localhost:5000
 
@@ -334,7 +355,7 @@ pytest test_drift_detection.py -v
 
 ## 🔄 CI/CD
 
-GitHub Actions automatically builds and deploys on push to `main`. Configure these secrets:
+Pushes and pull requests run the offline checks. Deployment requires manually dispatching the workflow on `main` with `deploy` checked. It runs only after the checks pass. Configure these secrets for deployment.
 
 - `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_ZONE`
 - `GKE_CLUSTER_NAME`
@@ -348,7 +369,7 @@ See [.github/SETUP_SECRETS.md](.github/SETUP_SECRETS.md) for detailed setup inst
 
 ### Deployed Services
 
-The CI/CD pipeline automatically deploys:
+A manual deployment includes these services.
 - **Triton Inference Server** (YOLOv8)
 - **Backend** (YOLOv8 FastAPI service)
 - **MLFlow** (Experiment tracking)

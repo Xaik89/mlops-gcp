@@ -121,8 +121,8 @@ class TestPredictions:
             json=invalid_features
         )
         
-        # Should either reject or handle gracefully
-        assert response.status_code in [200, 400, 422, 500]
+        assert response.status_code == 422
+        assert any(error["loc"][-1] == "sepal_length" for error in response.json()["detail"])
     
     def test_missing_features(self):
         """Test prediction with missing features."""
@@ -166,7 +166,8 @@ class TestDriftEndpoints:
         
         data = response.json()
         assert "buffer_size" in data
-        assert "has_reference" in data
+        assert isinstance(data["has_reference"], bool)
+        assert data["status"] in {"success", "no_reference", "insufficient_data"}
 
 
 class TestLoadAndPerformance:

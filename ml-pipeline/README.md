@@ -124,19 +124,13 @@ python ml-pipeline/training/train_model.py \
 ### 4. Promote Model to Production
 
 ```bash
-# Manually promote specific version
+# Supply the exact version and matching run printed by the trainer.
 python ml-pipeline/deployment/promote_model.py \
   --model-name iris_classifier \
-  --version 2 \
+  --version "$MODEL_VERSION" \
+  --run-id "$RUN_ID" \
   --stage Production \
   --mlflow-uri http://localhost:5000
-
-# Auto-promote if better than current
-python ml-pipeline/deployment/promote_model.py \
-  --model-name iris_classifier \
-  --stage Production \
-  --mlflow-uri http://localhost:5000 \
-  --auto-promote
 ```
 
 ### 5. Deploy to ML Service
@@ -238,9 +232,7 @@ Models go through stages in MLFlow registry:
 
 ### Automatic Promotion
 
-The `promote_model.py` script can automatically promote models if they meet criteria:
-- Better accuracy than current production model
-- Minimum improvement threshold (default: 1%)
+The [shared promotion gate](training/promotion.py) requires the exact MLflow version and run ID. The first model must reach 80% accuracy. Subsequent models must improve by more than one percentage point on an identical holdout. Use one writer at a time. See the [lab constraints](../README.md#can-a-different-model-slip-through-after-evaluation).
 
 ## Monitoring & Drift Detection
 

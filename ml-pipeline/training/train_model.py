@@ -13,13 +13,18 @@ import mlflow
 import mlflow.sklearn
 from mlflow.tracking import MlflowClient
 
-from preprocess import (
+if not __package__:  # Also support python ml-pipeline/training/train_model.py
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from training.promotion import evaluate_candidate, holdout_id, promote_best_model
+from training.preprocess import (
     load_data_from_gcs,
     load_local_data,
     preprocess_data,
     validate_data_quality
 )
-from evaluate import (
+from training.evaluate import (
     evaluate_model,
     print_evaluation_report,
     plot_confusion_matrix,
@@ -40,7 +45,7 @@ def train_random_forest(X_train, y_train, X_test, y_test, experiment_name, run_n
         run_name: MLFlow run name (optional)
     
     Returns:
-        Best model and evaluation metrics
+        Best model, evaluation metrics and its registered (version, run_id) identity
     """
     # Set MLFlow experiment
     mlflow.set_experiment(experiment_name)
@@ -87,6 +92,7 @@ def train_random_forest(X_train, y_train, X_test, y_test, experiment_name, run_n
         mlflow.log_param("cv_folds", 5)
         mlflow.log_param("training_samples", len(X_train))
         mlflow.log_param("test_samples", len(X_test))
+        mlflow.log_param("holdout_sha256", holdout_id(X_test, y_test))
         
         # Evaluate on test set
         metrics = evaluate_model(best_model, X_test, y_test)
@@ -98,7 +104,7 @@ def train_random_forest(X_train, y_train, X_test, y_test, experiment_name, run_n
             'precision_macro': metrics['precision_macro'],
             'recall_macro': metrics['recall_macro'],
             'f1_macro': metrics['f1_macro'],
-            'roc_auc_ovr': metrics.get('roc_auc_ovr', 0.0),
+            **({'roc_auc_ovr': metrics['roc_auc_ovr']} if metrics['roc_auc_ovr'] is not None else {}),
             'cv_score': grid_search.best_score_
         })
         
@@ -122,17 +128,12 @@ def train_random_forest(X_train, y_train, X_test, y_test, experiment_name, run_n
         for name, importance in zip(feature_names, importances):
             mlflow.log_metric(f'feature_importance_{name}', float(importance))
         
-        # Log model
-        mlflow.sklearn.log_model(
-            best_model,
-            "model",
-            registered_model_name="iris_classifier"
-        )
-        
-        print("\nModel logged to MLFlow")
-        print(f"Run ID: {mlflow.active_run().info.run_id}")
-        
-        return best_model, metrics
+        run_id = mlflow.active_run().info.run_id
+        mlflow.sklearn.log_model(best_model, "model")
+        registered = mlflow.register_model(f"runs:/{run_id}/model", "iris_classifier")
+        identity = {"version": str(registered.version), "run_id": run_id}
+        print(f"Registered iris_classifier: {identity}")
+        return best_model, metrics, identity
 
 
 def train_multiple_models(X_train, y_train, X_test, y_test, experiment_name):
@@ -229,80 +230,6 @@ def train_multiple_models(X_train, y_train, X_test, y_test, experiment_name):
     return models_results, comparison
 
 
-def promote_best_model(model_name: str, threshold: float = 0.0):
-    """
-    Promote the best model to Production stage if it's better than current.
-    
-    Args:
-        model_name: Name of registered model
-        threshold: Minimum improvement threshold to promote
-    
-    Returns:
-        True if model was promoted
-    """
-    client = MlflowClient()
-    
-    try:
-        # Get all versions of the model
-        versions = client.search_model_versions(f"name='{model_name}'")
-        
-        if not versions:
-            print(f"No versions found for model {model_name}")
-            return False
-        
-        # Sort by version number (latest first)
-        versions = sorted(versions, key=lambda x: int(x.version), reverse=True)
-        latest_version = versions[0]
-        
-        print(f"\nLatest model version: {latest_version.version}")
-        
-        # Get current production model
-        production_versions = [v for v in versions if v.current_stage == "Production"]
-        
-        if not production_versions:
-            # No production model yet, promote latest
-            print("No production model exists, promoting latest version...")
-            client.transition_model_version_stage(
-                name=model_name,
-                version=latest_version.version,
-                stage="Production"
-            )
-            print(f"Promoted version {latest_version.version} to Production")
-            return True
-        
-        production_version = production_versions[0]
-        print(f"Current production version: {production_version.version}")
-        
-        # Compare metrics (simplified - in production, would fetch run metrics)
-        # For now, just promote if it's a newer version
-        if int(latest_version.version) > int(production_version.version):
-            print(f"Promoting newer version {latest_version.version} to Production...")
-            
-            # Archive old production model
-            client.transition_model_version_stage(
-                name=model_name,
-                version=production_version.version,
-                stage="Archived"
-            )
-            
-            # Promote new model
-            client.transition_model_version_stage(
-                name=model_name,
-                version=latest_version.version,
-                stage="Production"
-            )
-            
-            print(f"Successfully promoted version {latest_version.version} to Production")
-            return True
-        else:
-            print("Latest version is not better than production, keeping current production model")
-            return False
-    
-    except Exception as e:
-        print(f"Error promoting model: {e}")
-        return False
-
-
 def main():
     parser = argparse.ArgumentParser(description='Train Iris classifier with MLFlow')
     parser.add_argument('--data-path', type=str, default=None,
@@ -322,6 +249,8 @@ def main():
                         help='Random seed')
     
     args = parser.parse_args()
+    if args.promote and args.model_type != "random_forest":
+        parser.error("--promote requires the registered random_forest model")
     
     # Set MLFlow tracking URI
     mlflow.set_tracking_uri(args.mlflow_uri)
@@ -358,7 +287,7 @@ def main():
     
     # Train model(s)
     if args.model_type == 'random_forest':
-        model, metrics = train_random_forest(
+        model, metrics, identity = train_random_forest(
             X_train, y_train, X_test, y_test,
             args.experiment_name
         )
@@ -373,7 +302,11 @@ def main():
         print("\n" + "="*50)
         print("MODEL PROMOTION")
         print("="*50)
-        promote_best_model("iris_classifier")
+        client = MlflowClient()
+        decision = evaluate_candidate(client, "iris_classifier", **identity)
+        print(decision)
+        if not promote_best_model(client, decision):
+            print("Kept the current model")
     
     print("\n" + "="*50)
     print("TRAINING COMPLETE")

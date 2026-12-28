@@ -105,19 +105,22 @@ def get_drift_stats() -> Dict[str, Any]:
         Dictionary with drift statistics
     """
     with _buffer_lock:
-        if len(_prediction_buffer) < 30:
-            return {
-                "status": "insufficient_data",
-                "message": f"Need at least 30 samples, have {len(_prediction_buffer)}",
-                "data_drift_score": 0.0,
-                "concept_drift": False
-            }
-        
-        current_df = pd.DataFrame(list(_prediction_buffer))
-    
+        records = list(_prediction_buffer)
+
     with _reference_lock:
+        meta = {"buffer_size": len(records), "has_reference": _reference_data is not None}
+        if len(records) < 30:
+            return {
+                **meta,
+                "status": "insufficient_data",
+                "message": f"Need at least 30 samples, have {len(records)}",
+                "data_drift_score": 0.0,
+                "concept_drift": False,
+            }
+        current_df = pd.DataFrame(records)
         if _reference_data is None:
             return {
+                **meta,
                 "status": "no_reference",
                 "message": "No reference data set",
                 "data_drift_score": 0.0,
@@ -166,6 +169,7 @@ def get_drift_stats() -> Dict[str, Any]:
                             break
             
             return {
+                **meta,
                 "status": "success",
                 "data_drift_score": float(drift_score),
                 "n_drifted_features": int(n_drifted),
@@ -178,6 +182,7 @@ def get_drift_stats() -> Dict[str, Any]:
         except Exception as e:
             print(f"Error calculating drift: {e}")
             return {
+                **meta,
                 "status": "error",
                 "message": str(e),
                 "data_drift_score": 0.0,

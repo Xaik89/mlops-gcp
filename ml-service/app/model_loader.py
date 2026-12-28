@@ -1,10 +1,10 @@
 """
 MLFlow model loader for managing model versions.
 """
-import os
 import mlflow
+import mlflow.sklearn
 from mlflow.tracking import MlflowClient
-from typing import Optional, Dict, Any
+from typing import Dict, Any
 
 
 class ModelLoader:
@@ -24,6 +24,7 @@ class ModelLoader:
         self.model_stage = model_stage
         self.model = None
         self.model_version = None
+        self.run_id = None
         self.model_uri = None
         
         # Set MLFlow tracking URI
@@ -31,80 +32,27 @@ class ModelLoader:
         self.client = MlflowClient(mlflow_uri)
     
     def load_model(self) -> Any:
-        """
-        Load model from MLFlow registry.
-        
-        Returns:
-            Loaded model
-        """
-        try:
-            # Get latest model version for the specified stage
-            if self.model_stage and self.model_stage != "None":
-                model_versions = self.client.get_latest_versions(
-                    name=self.model_name,
-                    stages=[self.model_stage]
-                )
-                
-                if not model_versions:
-                    print(f"No model found in {self.model_stage} stage, trying latest version")
-                    model_versions = self.client.search_model_versions(
-                        f"name='{self.model_name}'"
-                    )
-                    
-                    if not model_versions:
-                        raise ValueError(f"No model versions found for {self.model_name}")
-                    
-                    # Get latest version
-                    model_versions = sorted(
-                        model_versions, 
-                        key=lambda x: int(x.version), 
-                        reverse=True
-                    )
-                
-                model_version = model_versions[0]
-            else:
-                # Get latest version regardless of stage
-                model_versions = self.client.search_model_versions(
-                    f"name='{self.model_name}'"
-                )
-                
-                if not model_versions:
-                    raise ValueError(f"No model versions found for {self.model_name}")
-                
-                model_versions = sorted(
-                    model_versions,
-                    key=lambda x: int(x.version),
-                    reverse=True
-                )
-                model_version = model_versions[0]
-            
-            self.model_version = model_version.version
-            self.model_uri = f"models:/{self.model_name}/{self.model_version}"
-            
-            print(f"Loading model: {self.model_uri}")
-            
-            # Load model
-            self.model = mlflow.sklearn.load_model(self.model_uri)
-            
-            print(f"Model loaded successfully: version {self.model_version}")
-            
-            return self.model
-        
-        except Exception as e:
-            print(f"Error loading model: {e}")
-            
-            # Try to load a default model if available
-            print("Attempting to load any available model...")
-            try:
-                # Just load latest run's model
-                self.model_uri = f"models:/{self.model_name}/latest"
-                self.model = mlflow.sklearn.load_model(self.model_uri)
-                self.model_version = "latest"
-                print("Loaded latest model")
-                return self.model
-            except:
-                raise ValueError(f"Could not load model {self.model_name}: {e}")
-    
+        """Resolve a named stage once and only load its exact registered version."""
+        if not self.model_stage or self.model_stage == "None":
+            raise ValueError("Specify a named model stage")
+        versions = self.client.get_latest_versions(
+            name=self.model_name, stages=[self.model_stage]
+        )
+        if len(versions) != 1:
+            raise ValueError(f"Expected one {self.model_stage} model")
+        selected = versions[0]
+        if (selected.current_stage != self.model_stage or selected.status != "READY"
+                or not selected.run_id or selected.name != self.model_name):
+            raise ValueError("Invalid registered model")
+        uri = f"models:/{self.model_name}/{selected.version}"
+        model = mlflow.sklearn.load_model(uri)
+        # A failed load must leave the previous instance and metadata intact.
+        self.model_uri = uri
+        self.model_version = str(selected.version)
+        self.run_id = selected.run_id
+        self.model = model
+        return model
+
     def get_model_info(self) -> Dict[str, Any]:
         """
         Get information about currently loaded model.
@@ -112,7 +60,7 @@ class ModelLoader:
         Returns:
             Dictionary with model information
         """
-        if not self.model:
+        if self.model is None:
             return {
                 "loaded": False,
                 "model_name": self.model_name,
@@ -123,6 +71,7 @@ class ModelLoader:
             "loaded": True,
             "model_name": self.model_name,
             "model_version": self.model_version,
+            "run_id": self.run_id,
             "model_stage": self.model_stage,
             "model_uri": self.model_uri,
             "mlflow_uri": self.mlflow_uri
